@@ -176,11 +176,8 @@ const EmailPreferencesSection: FC<EmailPreferencesSectionProps> = ({
               )}
             </Box>
             <EmailChannelList
-              onToggleChannelMuted={(checked, channelId) =>
-                updatePreferenceStatus(
-                  channelId,
-                  checked ? null : 'channel_muted'
-                )
+              onToggleChannelMuted={(channelId, status) =>
+                updatePreferenceStatus(channelId, status)
               }
               orgId={organization.id}
               preferences={channelPreferences}

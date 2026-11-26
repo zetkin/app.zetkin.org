@@ -9,7 +9,10 @@ import useEmailChannel from 'features/emails/hooks/useEmailChannel';
 import ZUIFuture from 'zui/ZUIFuture';
 
 type Props = {
-  onToggleChannelMuted: (checked: boolean, channelId: number) => void;
+  onToggleChannelMuted: (
+    channelId: number,
+    status: ZetkinPersonEmailChannelPreference['status']
+  ) => void;
   orgId: number;
   preferences: ZetkinPersonEmailChannelPreference[];
 };
@@ -17,7 +20,10 @@ type Props = {
 type EmailChannelListItemProps = {
   isFirst: boolean;
   isLast: boolean;
-  onToggleMuted: (checked: boolean, id: number) => void;
+  onToggleMuted: (
+    id: number,
+    status: ZetkinPersonEmailChannelPreference['status']
+  ) => void;
   orgId: number;
   preference: ZetkinPersonEmailChannelPreference;
 };
@@ -64,7 +70,15 @@ const EmailChannelListItem: FC<EmailChannelListItemProps> = ({
             fullWidth
             label={channel.title}
             labelPlacement="start"
-            onChange={(checked) => onToggleMuted(checked, channel.id)}
+            onChange={(checked) => {
+              let status: ZetkinPersonEmailChannelPreference['status'];
+              if (checked) {
+                status = preference.subscribed ? 'subscribed' : null;
+              } else {
+                status = 'channel_muted';
+              }
+              onToggleMuted(channel.id, status);
+            }}
           />
         </ListItem>
       )}

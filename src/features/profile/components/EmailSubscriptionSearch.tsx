@@ -109,7 +109,7 @@ const EmailSubscriptionSearch: FC<Props> = ({
                   (preference) => preference.channel_id === channel.id
                 );
                 const alreadySubscribed =
-                  preference && preference.status === 'subscribed';
+                  !!preference && !!preference.subscribed;
                 return (
                   <ListItem key={index} sx={{ paddingX: 2, paddingY: 0.5 }}>
                     <Box
