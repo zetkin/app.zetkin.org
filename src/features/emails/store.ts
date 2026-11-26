@@ -37,6 +37,7 @@ export interface EmailStoreSlice {
     RemoteList<PersonChannelPreference>
   >;
   channelsById: Record<number, RemoteItem<ZetkinEmailChannel>>;
+  channelList: RemoteList<ZetkinEmailChannel>;
   configList: RemoteList<ZetkinEmailConfig>;
   emailList: RemoteList<ZetkinEmail>;
   themeList: RemoteList<EmailTheme>;
@@ -53,6 +54,7 @@ export interface EmailStoreSlice {
 }
 
 const initialState: EmailStoreSlice = {
+  channelList: remoteList(),
   channelPreferencesByPersonId: {},
   channelsById: {},
   configList: remoteList(),
@@ -71,12 +73,28 @@ const emailsSlice = createSlice({
   initialState,
   name: 'emails',
   reducers: {
+    channelLoad: (state, action: PayloadAction<number>) => {
+      const channelId = action.payload;
+      state.channelsById[channelId] ||= remoteItem(channelId);
+      state.channelsById[channelId].isLoading = true;
+    },
     channelLoaded: (state, action: PayloadAction<ZetkinEmailChannel>) => {
       const channel = action.payload;
 
       state.channelsById[channel.id] ||= remoteItem(channel.id);
       state.channelsById[channel.id].data = channel;
       state.channelsById[channel.id].loaded = new Date().toISOString();
+    },
+    channelsError: (state, action: PayloadAction<string>) => {
+      state.channelList.error = action.payload;
+      state.channelList.isLoading = false;
+      state.channelList.loaded = new Date().toISOString();
+    },
+    channelsLoad: (state) => {
+      remoteListLoad(state.channelList);
+    },
+    channelsLoaded: (state, action: PayloadAction<ZetkinEmailChannel[]>) => {
+      state.channelList = remoteListLoaded(action.payload);
     },
     configCreate: (state) => {
       state.configList.isLoading = true;
@@ -223,15 +241,6 @@ const emailsSlice = createSlice({
       state.channelPreferencesByPersonId[personId].isLoading = false;
       state.channelPreferencesByPersonId[personId].loaded =
         new Date().toISOString();
-    },
-    personChannelPreferencesInvalidated: (
-      state,
-      action: PayloadAction<number>
-    ) => {
-      const personId = action.payload;
-      if (state.channelPreferencesByPersonId[personId]) {
-        state.channelPreferencesByPersonId[personId].isStale = true;
-      }
     },
     personChannelPreferencesLoad: (state, action: PayloadAction<number>) => {
       const personId = action.payload;
@@ -420,6 +429,10 @@ const emailsSlice = createSlice({
 
 export default emailsSlice;
 export const {
+  channelLoad,
+  channelsError,
+  channelsLoad,
+  channelsLoaded,
   channelLoaded,
   configCreate,
   configCreated,
@@ -440,7 +453,6 @@ export const {
   insightsLoad,
   insightsLoaded,
   personChannelPreferenceUpdated,
-  personChannelPreferencesInvalidated,
   personChannelPreferencesError,
   personChannelPreferencesLoad,
   personChannelPreferencesLoaded,

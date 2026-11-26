@@ -238,17 +238,12 @@ export type ZetkinEmailStats = {
   num_target_matches: number;
 };
 
-export type ZetkinPersonEmailChannelPreferenceStatus =
-  | 'channel_muted'
-  | 'has_received'
-  | 'no_relationship'
-  | 'subscribed';
-
 export type ZetkinPersonEmailChannelPreference = {
   channel_id: number;
+  last_received: string | null;
   muted: string | null; //Time muted, in ISO
   muted_by_user_id: number | null;
-  status: ZetkinPersonEmailChannelPreferenceStatus;
+  status: 'channel_muted' | 'subscribed' | null;
   subscribed: string | null;
   subscribed_by_user_id: number | null;
 };
@@ -262,14 +257,13 @@ export type ZetkinEmailChannel = {
   title: string;
 };
 
-export type ZetkinPersonOrgEmailPreferenceStatus = 'muted' | 'unmuted';
-
 export type ZetkinPersonOrgEmailPreferences = {
   org_muted: string | null;
   org_muted_by_user_id: number | null;
-  org_status: ZetkinPersonOrgEmailPreferenceStatus;
+  org_status: 'muted' | 'unmuted';
 };
 
-export type ZetkinPersonOrgEmailPreferencesPatchBody = {
-  org_status: ZetkinPersonOrgEmailPreferenceStatus;
-};
+export type ZetkinPersonOrgEmailPreferencesPatchBody = Pick<
+  ZetkinPersonOrgEmailPreferences,
+  'org_status'
+>;

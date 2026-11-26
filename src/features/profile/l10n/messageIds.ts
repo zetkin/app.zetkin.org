@@ -23,11 +23,22 @@ export default makeMessages('feat.profile', {
     merge: m('Merge with...'),
   },
   emailPreferences: {
+    addSubscription: {
+      button: m('Add subscription'),
+      listItem: {
+        alreadySubscribed: m('Subscribed'),
+        subscribeButton: m('Subscribe'),
+      },
+      noMatchesMessage: m<{ search: string }>('No channels matched {search}'),
+      searchInputLabel: m('Filter by channel name'),
+    },
     channels: {
       description: m<{ name: string }>(
         'Mute a channel to stop {name} from receiving mass emails sent through it.'
       ),
-      empty: m('This organization has no email channels yet.'),
+      empty: m<{ name: string }>(
+        '{name} has not received emails from any channels yet. You can add a subscription to make sure {name} will receive email from that channel in the future.'
+      ),
       status: {
         muted: m('Muted'),
         notSubscribed: m('Not subscribed'),

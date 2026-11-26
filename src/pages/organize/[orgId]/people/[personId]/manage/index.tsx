@@ -1,5 +1,5 @@
 import { GetServerSideProps } from 'next';
-import { Box, Grid } from '@mui/material';
+import { Grid } from '@mui/material';
 import { ThemeProvider } from '@mui/material/styles';
 import Head from 'next/head';
 
@@ -40,12 +40,12 @@ const PersonManagePage: PageWithLayout<PersonManagePageProps> = ({
         </title>
       </Head>
       <ThemeProvider theme={newTheme}>
-        <Grid container direction="row" spacing={6}>
+        <Grid container direction="row" spacing={3}>
           <Grid size={{ lg: 6, xs: 12 }}>
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-              <PersonEmailPreferencesCard orgId={orgId} person={person} />
-              <PersonDeleteCard orgId={orgId} person={person} />
-            </Box>
+            <PersonEmailPreferencesCard orgId={orgId} person={person} />
+          </Grid>
+          <Grid size={{ lg: 6, xs: 12 }}>
+            <PersonDeleteCard orgId={orgId} person={person} />
           </Grid>
         </Grid>
       </ThemeProvider>

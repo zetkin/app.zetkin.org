@@ -12,7 +12,6 @@ import ZUISection from 'zui/components/ZUISection';
 import ZUIText from 'zui/components/ZUIText';
 import { ZetkinOrganization, ZetkinPerson } from 'utils/types/zetkin';
 import {
-  ZetkinEmailChannel,
   ZetkinPersonEmailChannelPreference,
   ZetkinPersonOrgEmailPreferences,
 } from 'features/emails/types';
@@ -23,6 +22,8 @@ import EmailChannelList from 'features/profile/components/EmailChannelList';
 import useOrganization from 'features/organizations/hooks/useOrganization';
 import ZUIDivider from 'zui/components/ZUIDivider';
 import ZUIIcon from 'zui/components/ZUIIcon';
+import useAllOrgEmailChannels from 'features/emails/hooks/useAllOrgEmailChannels';
+import EmailSubscriptionSearch from './EmailSubscriptionSearch';
 
 type Props = {
   orgId: number;
@@ -33,12 +34,7 @@ const PersonEmailPreferencesCard: FC<Props> = ({ orgId, person }) => {
   const messages = useMessages(messageIds);
   const organizationFuture = useOrganization(orgId);
   const orgPreferencesFuture = usePersonOrgEmailPreferences(orgId, person.id);
-  const [channelPreferencesFuture, channelById] =
-    usePersonEmailChannelPreferences(orgId, person.id);
-
-  if (!Object.entries(channelById).length) {
-    return null;
-  }
+  const preferencesFuture = usePersonEmailChannelPreferences(orgId, person.id);
 
   return (
     <ZUIFutures
@@ -75,7 +71,7 @@ const PersonEmailPreferencesCard: FC<Props> = ({ orgId, person }) => {
         />
       }
       futures={{
-        channelPreferences: channelPreferencesFuture,
+        channelPreferences: preferencesFuture,
         orgPreferences: orgPreferencesFuture,
         organization: organizationFuture,
       }}
@@ -84,7 +80,6 @@ const PersonEmailPreferencesCard: FC<Props> = ({ orgId, person }) => {
       {({ data: { channelPreferences, orgPreferences, organization } }) => (
         <EmailPreferencesSection
           channelPreferences={channelPreferences}
-          channelsById={channelById}
           organization={organization}
           orgPreferences={orgPreferences}
           person={person}
@@ -96,7 +91,6 @@ const PersonEmailPreferencesCard: FC<Props> = ({ orgId, person }) => {
 
 type EmailPreferencesSectionProps = {
   channelPreferences: ZetkinPersonEmailChannelPreference[];
-  channelsById: Record<number, ZetkinEmailChannel>;
   orgPreferences: ZetkinPersonOrgEmailPreferences;
   organization: ZetkinOrganization;
   person: ZetkinPerson;
@@ -104,17 +98,17 @@ type EmailPreferencesSectionProps = {
 
 const EmailPreferencesSection: FC<EmailPreferencesSectionProps> = ({
   channelPreferences,
-  channelsById,
   organization,
   person,
   orgPreferences,
 }) => {
   const messages = useMessages(messageIds);
+  const allOrgChannels = useAllOrgEmailChannels(organization.id).data || [];
   const toggleOrgMuted = usePersonOrgEmailPreferencesMutations(
     organization.id,
     person.id
   );
-  const toggleChannelMuted = usePersonEmailChannelPreferencesMutations(
+  const updatePreferenceStatus = usePersonEmailChannelPreferencesMutations(
     organization.id,
     person.id
   );
@@ -175,15 +169,33 @@ const EmailPreferencesSection: FC<EmailPreferencesSectionProps> = ({
               )}
               {!hasChannels && (
                 <ZUIText color="secondary">
-                  {messages.emailPreferences.channels.empty()}
+                  {messages.emailPreferences.channels.empty({
+                    name: person.first_name,
+                  })}
                 </ZUIText>
               )}
             </Box>
             <EmailChannelList
-              channels={channelsById}
-              onToggleChannel={(checked, channelId) =>
-                toggleChannelMuted(!checked, channelId)
+              onToggleChannelMuted={(checked, channelId) =>
+                updatePreferenceStatus(
+                  channelId,
+                  checked ? null : 'channel_muted'
+                )
               }
+              orgId={organization.id}
+              preferences={channelPreferences}
+            />
+          </Box>
+          <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <EmailSubscriptionSearch
+              allChannels={allOrgChannels}
+              onSubscribeToChannel={(id) => {
+                try {
+                  updatePreferenceStatus(id, 'subscribed');
+                } catch {
+                  //TODO: Display error message?
+                }
+              }}
               preferences={channelPreferences}
             />
           </Box>
