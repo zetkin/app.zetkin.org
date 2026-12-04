@@ -14,14 +14,22 @@ export default makeMessages('feat.settings', {
           'Email channel {title} was created!'
         ),
         emailErrorMessage: m('Email is invalid'),
-        emailInputLabel: m('Sender email'),
-        senderInputLabel: m('Sender name'),
-        title: m('Create new email channel'),
+        emailInputLabel: m('Email'),
+        senderInputLabel: m('Name'),
+        title: m('Create channel'),
       },
       list: {
+        edit: m('Edit'),
         headers: {
-          senderEmail: m('Sender email'),
-          senderName: m('Sender name'),
+          email: m('Email'),
+          name: m('Name'),
+          title: m('Title'),
+          visibility: m('Visibility'),
+        },
+        untitledChannel: m('Untitled channel'),
+        visibility: {
+          public: m('Everyone'),
+          recipient_only: m('Recipients'),
         },
       },
       overview: {
@@ -29,6 +37,19 @@ export default makeMessages('feat.settings', {
           'These are the channels that you can select as sender when you create an email.'
         ),
         title: m('Channels'),
+      },
+      updateDialog: {
+        cancelButton: m('Cancel'),
+        emailInputLabel: m('Email'),
+        saveButton: m('Save'),
+        senderInputLabel: m('Name'),
+        title: m('Edit channel'),
+        updateErrorMessage: m(
+          'Something went wrong when updating the channel, please try again!'
+        ),
+        updateSuccessMessage: m<{ title: string }>(
+          'Email channel {title} was updated!'
+        ),
       },
     },
     themes: {

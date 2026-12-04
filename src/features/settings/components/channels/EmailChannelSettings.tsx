@@ -1,14 +1,11 @@
 import { FC, Fragment, useContext, useEffect, useState } from 'react';
 import {
-  Alert,
   Box,
   Button,
-  Dialog,
-  DialogContent,
   Divider,
   Skeleton,
   Stack,
-  TextField,
+  ThemeProvider,
   Typography,
 } from '@mui/material';
 import isEmail from 'validator/lib/isEmail';
@@ -19,27 +16,38 @@ import useChannels from 'features/emails/hooks/useChannels';
 import messageIds from 'features/settings/l10n/messageIds';
 import ZUISnackbarContext from 'zui/ZUISnackbarContext';
 import ZUIFuture from 'zui/ZUIFuture';
+import ZUIDialog from 'zui/ZUIDialog';
+import ZUITextField from 'zui/components/ZUITextField';
+import ZUIAlert from 'zui/components/ZUIAlert';
+import ZUIButton from 'zui/components/ZUIButton';
+import theme from 'zui/theme';
+import useUpdateChannel from 'features/emails/hooks/useUpdateChannel';
 
 const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
   const messages = useMessages(messageIds);
   const channelsFuture = useChannels(orgId);
   const createChannel = useCreateEmailChannel(orgId);
+  const updateChannel = useUpdateChannel(orgId);
 
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [emailValidationError, setEmailValidationError] = useState(false);
   const { showSnackbar } = useContext(ZUISnackbarContext);
   const [loading, setLoading] = useState(false);
-  const [errorCreating, setErrorCreating] = useState(false);
+  const [errorCreating, setErrorSubmitting] = useState(false);
 
   const [createChannelDialogOpen, setCreateChannelDialogOpen] = useState(false);
+  const [updateChannelDialogOpenFor, setUpdateChannelDialogOpenFor] = useState<
+    null | number
+  >(null);
 
   const closeDialog = () => {
     setCreateChannelDialogOpen(false);
+    setUpdateChannelDialogOpenFor(null);
     setSenderEmail('');
     setEmailValidationError(false);
     setSenderName('');
-    setErrorCreating(false);
+    setErrorSubmitting(false);
   };
 
   // Reset error state when retrying to type email
@@ -91,26 +99,82 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
               >
                 <Box sx={{ display: 'flex', padding: 2 }}>
                   <Typography sx={{ flex: 1 }} variant="h5">
-                    <Msg
-                      id={messageIds.email.channels.list.headers.senderName}
-                    />
+                    <Msg id={messageIds.email.channels.list.headers.title} />
+                  </Typography>
+                  <Typography sx={{ flex: 1 }} variant="h5">
+                    <Msg id={messageIds.email.channels.list.headers.name} />
+                  </Typography>
+                  <Typography sx={{ flex: 1 }} variant="h5">
+                    <Msg id={messageIds.email.channels.list.headers.email} />
                   </Typography>
                   <Typography sx={{ flex: 1 }} variant="h5">
                     <Msg
-                      id={messageIds.email.channels.list.headers.senderEmail}
+                      id={messageIds.email.channels.list.headers.visibility}
                     />
                   </Typography>
+                  <Box sx={{ flex: 0.5 }} />
                 </Box>
                 <Divider />
                 {channels.map((channel) => (
                   <Fragment key={channel.id}>
                     <Box sx={{ display: 'flex', padding: 2 }}>
-                      <Typography sx={{ flex: 1 }}>
+                      <Typography
+                        sx={{
+                          alignItems: 'center',
+                          display: 'flex',
+                          flex: 1,
+                        }}
+                      >
+                        {channel.title ??
+                          messages.email.channels.list.untitledChannel()}
+                      </Typography>
+                      <Typography
+                        sx={{
+                          alignItems: 'center',
+                          display: 'flex',
+                          flex: 1,
+                        }}
+                      >
                         {channel.sender_name}
                       </Typography>
-                      <Typography color="secondary" sx={{ flex: 1 }}>
+                      <Typography
+                        sx={{
+                          alignItems: 'center',
+                          display: 'flex',
+                          flex: 1,
+                        }}
+                      >
                         {channel.sender_email}
                       </Typography>
+                      <Typography
+                        sx={{
+                          alignItems: 'center',
+                          display: 'flex',
+                          flex: 1,
+                        }}
+                      >
+                        <Msg
+                          id={
+                            messageIds.email.channels.list.visibility[
+                              channel.published_status
+                            ]
+                          }
+                        />
+                      </Typography>
+                      <Box sx={{ flex: 0.5 }}>
+                        <Button
+                          onClick={() => {
+                            setSenderEmail(channel.sender_email);
+                            setEmailValidationError(false);
+                            setSenderName(channel.sender_name);
+                            setErrorSubmitting(false);
+                            setUpdateChannelDialogOpenFor(channel.id);
+                          }}
+                          variant="outlined"
+                        >
+                          <Msg id={messageIds.email.channels.list.edit} />
+                        </Button>
+                      </Box>
                     </Box>
                     <Divider />
                   </Fragment>
@@ -120,17 +184,17 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
           )}
         </ZUIFuture>
       </Box>
-      <Dialog
-        fullWidth
-        onClose={() => closeDialog()}
-        open={createChannelDialogOpen}
-      >
-        <DialogContent>
+      <ThemeProvider theme={theme}>
+        <ZUIDialog
+          onClose={closeDialog}
+          open={createChannelDialogOpen}
+          title={messages.email.channels.createDialog.title()}
+        >
           <form
             onSubmit={async (ev) => {
               ev.preventDefault();
 
-              setErrorCreating(false);
+              setErrorSubmitting(false);
 
               if (!isEmail(senderEmail)) {
                 setEmailValidationError(true);
@@ -152,68 +216,129 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                   })
                 );
               } catch {
-                setErrorCreating(true);
+                setErrorSubmitting(true);
               } finally {
                 setLoading(false);
               }
             }}
           >
-            <Stack sx={{ gap: 2 }}>
-              <Typography variant="h5">
-                <Msg id={messageIds.email.channels.createDialog.title} />
-              </Typography>
-              <TextField
-                fullWidth
+            <Stack sx={{ gap: 2, pt: 1 }}>
+              <ZUITextField
                 label={messages.email.channels.createDialog.senderInputLabel()}
-                onChange={(event) => {
-                  setSenderName(event.target.value);
-                }}
+                onChange={setSenderName}
+                required={true}
                 value={senderName}
               />
-              <TextField
+              <ZUITextField
                 error={emailValidationError}
-                fullWidth
                 helperText={
                   emailValidationError
                     ? messages.email.channels.createDialog.emailErrorMessage()
                     : undefined
                 }
                 label={messages.email.channels.createDialog.emailInputLabel()}
-                onChange={(event) => {
-                  setSenderEmail(event.target.value);
-                }}
+                onChange={setSenderEmail}
+                required={true}
                 value={senderEmail}
               />
               {errorCreating && (
-                <Alert severity="error">
-                  <Msg
-                    id={
-                      messageIds.email.channels.createDialog.createErrorMessage
-                    }
-                  />
-                </Alert>
+                <ZUIAlert
+                  severity={'error'}
+                  title={messages.email.channels.createDialog.createErrorMessage()}
+                />
               )}
               <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end' }}>
-                <Button onClick={() => closeDialog()}>
-                  <Msg
-                    id={messageIds.email.channels.createDialog.cancelButton}
-                  />
-                </Button>
-                <Button
+                <ZUIButton
+                  label={messages.email.channels.createDialog.cancelButton()}
+                  onClick={closeDialog}
+                />
+                <ZUIButton
+                  actionType="submit"
                   disabled={formIsIncomplete}
-                  loading={loading}
-                  type="submit"
-                  variant="contained"
-                >
-                  <Msg
-                    id={messageIds.email.channels.createDialog.createButton}
-                  />
-                </Button>
+                  isLoading={loading}
+                  label={messages.email.channels.createDialog.createButton()}
+                  variant="primary"
+                />
               </Box>
             </Stack>
           </form>
-        </DialogContent>
-      </Dialog>
+        </ZUIDialog>
+
+        <ZUIDialog
+          onClose={closeDialog}
+          open={typeof updateChannelDialogOpenFor === 'number'}
+          title={messages.email.channels.updateDialog.title()}
+        >
+          <form
+            onSubmit={async (ev) => {
+              ev.preventDefault();
+
+              if (typeof updateChannelDialogOpenFor !== 'number') {
+                setErrorSubmitting(true);
+                return;
+              }
+
+              setErrorSubmitting(false);
+
+              if (!isEmail(senderEmail)) {
+                setEmailValidationError(true);
+                return;
+              }
+
+              try {
+                setLoading(true);
+                await updateChannel(updateChannelDialogOpenFor, {
+                  sender_name: senderName,
+                });
+                closeDialog();
+                showSnackbar(
+                  'success',
+                  messages.email.channels.updateDialog.updateSuccessMessage({
+                    title: senderName,
+                  })
+                );
+              } catch {
+                setErrorSubmitting(true);
+              } finally {
+                setLoading(false);
+              }
+            }}
+          >
+            <Stack sx={{ gap: 2, pt: 1 }}>
+              <ZUITextField
+                label={messages.email.channels.updateDialog.senderInputLabel()}
+                onChange={setSenderName}
+                required={true}
+                value={senderName}
+              />
+              <ZUITextField
+                disabled={true}
+                label={messages.email.channels.updateDialog.emailInputLabel()}
+                value={senderEmail}
+              />
+              {errorCreating && (
+                <ZUIAlert
+                  severity={'error'}
+                  title={messages.email.channels.updateDialog.updateErrorMessage()}
+                />
+              )}
+              <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end' }}>
+                <ZUIButton
+                  label={messages.email.channels.updateDialog.cancelButton()}
+                  onClick={closeDialog}
+                />
+                <ZUIButton
+                  actionType="submit"
+                  disabled={formIsIncomplete}
+                  isLoading={loading}
+                  label={messages.email.channels.updateDialog.saveButton()}
+                  variant="primary"
+                />
+              </Box>
+            </Stack>
+          </form>
+        </ZUIDialog>
+      </ThemeProvider>
     </>
   );
 };
