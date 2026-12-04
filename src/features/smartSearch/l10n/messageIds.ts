@@ -87,9 +87,9 @@ export default makeMessages('feat.smartSearch', {
       },
       channel_subscription: {
         description: m(
-          'Find people based on which email channels they subscribe to.'
+          'Find people who subscribe - or do not subscribe - to email channels.'
         ),
-        title: m('Channel subscriptions'),
+        title: m('Based on their channel subscriptions'),
       },
       email_blacklist: {
         description: m(

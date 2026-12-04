@@ -120,7 +120,7 @@ export default function filterGalleryPattern(
   } else if (slug === FILTER_TYPE.EMAIL_CLICK) {
     pattern = PATTERN_TEMPLATES.pattern14;
   } else if (slug === FILTER_TYPE.CHANNEL_SUBSCRIPTION) {
-    pattern = PATTERN_TEMPLATES.pattern14;
+    pattern = PATTERN_TEMPLATES.pattern6;
   } else if (slug === FILTER_TYPE.JOURNEY) {
     pattern = PATTERN_TEMPLATES.pattern16;
   } else if (slug === FILTER_TYPE.AREA) {
