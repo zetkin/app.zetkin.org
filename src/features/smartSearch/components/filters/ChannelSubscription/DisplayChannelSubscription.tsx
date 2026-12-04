@@ -2,7 +2,6 @@ import { Box, Chip } from '@mui/material';
 
 import { Msg } from 'core/i18n';
 import { useNumericRouteParams } from 'core/hooks';
-import useEmailConfigs from 'features/emails/hooks/useEmailConfigs';
 import {
   ChannelSubscriptionFilterConfig,
   OPERATION,
@@ -10,7 +9,8 @@ import {
 } from 'features/smartSearch/components/types';
 import messageIds from 'features/smartSearch/l10n/messageIds';
 import UnderlinedMsg from '../../UnderlinedMsg';
-import { ZetkinEmailConfig } from 'utils/types/zetkin';
+import useEmailChannels from 'features/emails/hooks/useEmailChannels';
+import { ZetkinEmailChannel } from 'features/emails/types';
 
 const localMessageIds = messageIds.filters.channelSubscription;
 
@@ -22,7 +22,7 @@ const DisplayChannelSubscription = ({
   filter,
 }: DisplayChannelSubscriptionProps): JSX.Element => {
   const { orgId } = useNumericRouteParams();
-  const channels = useEmailConfigs(orgId).data || [];
+  const channels = useEmailChannels(orgId).data || [];
   const op = filter.op || OPERATION.ADD;
   const channelIds = filter.config.channels || [];
   const scope = channelIds.length
@@ -35,10 +35,13 @@ const DisplayChannelSubscription = ({
       ? 'notSubscribed'
       : 'subscribed';
 
-  const selectedChannels = channelIds.reduce((acc: ZetkinEmailConfig[], id) => {
-    const channel = channels.find((channel) => channel.id === id);
-    return channel ? acc.concat(channel) : acc;
-  }, []);
+  const selectedChannels = channelIds.reduce(
+    (acc: ZetkinEmailChannel[], id) => {
+      const channel = channels.find((channel) => channel.id === id);
+      return channel ? acc.concat(channel) : acc;
+    },
+    []
+  );
 
   return (
     <Msg
@@ -49,20 +52,32 @@ const DisplayChannelSubscription = ({
           scope === 'anyChannel' ? null : (
             <Box
               sx={{
-                alignItems: 'start',
-                display: 'inline-flex',
+                display: 'flex',
                 flexWrap: 'wrap',
                 gap: 1,
+                paddingTop: 1,
               }}
             >
-              {selectedChannels.map((channel) => (
-                <Chip
-                  key={channel.id}
-                  label={channel.sender_name}
-                  size="small"
-                  variant="outlined"
-                />
-              ))}
+              {selectedChannels
+                .concat([
+                  ...selectedChannels,
+                  ...selectedChannels,
+                  ...selectedChannels,
+                  ...selectedChannels,
+                  ...selectedChannels,
+                  ...selectedChannels,
+                  ...selectedChannels,
+                  ...selectedChannels,
+                  ...selectedChannels,
+                ])
+                .map((channel) => (
+                  <Chip
+                    key={channel.id}
+                    label={channel.sender_name}
+                    size="small"
+                    variant="outlined"
+                  />
+                ))}
             </Box>
           ),
         operatorSelect: (
