@@ -35,7 +35,7 @@ import useCreateAreaAssignment from 'features/areaAssignments/hooks/useCreateAre
 import useFeature from 'utils/featureFlags/useFeature';
 import { AREA_ASSIGNMENTS, TASKS } from 'utils/featureFlags';
 import areaAssignmentMessageIds from 'features/areaAssignments/l10n/messageIds';
-import useEmailConfigs from 'features/emails/hooks/useEmailConfigs';
+import useChannels from 'features/emails/hooks/useChannels';
 import EventShiftModal from 'features/calendar/components/EventShiftModal';
 import ZUISnackbarContext from 'zui/ZUISnackbarContext';
 
@@ -78,7 +78,7 @@ const ProjectActionButtons: React.FunctionComponent<
   const { deleteProject, updateProject } = useProject(orgId, project.id);
   const { createEmail } = useCreateEmail(orgId);
   const themes = useEmailThemes(orgId).data || [];
-  const configs = useEmailConfigs(orgId).data || [];
+  const configs = useChannels(orgId).data || [];
 
   const getDefaultEventDates = (): [Date, Date] => {
     const defaultStart = new Date();

@@ -23,7 +23,7 @@ import ZUIEllipsisMenu from 'zui/ZUIEllipsisMenu';
 import ChangeProjectDialog from '../../projects/components/ChangeProjectDialog';
 import useCreateEmailFromEventParticipants from 'features/events/hooks/useCreateEmailFromEventParticipants';
 import useEmailThemes from 'features/emails/hooks/useEmailThemes';
-import useEmailConfigs from 'features/emails/hooks/useEmailConfigs';
+import useChannels from 'features/emails/hooks/useChannels';
 
 interface EventActionButtonsProps {
   event: ZetkinEvent;
@@ -43,7 +43,7 @@ const EventActionButtons: React.FunctionComponent<EventActionButtonsProps> = ({
   const [isMoveDialogOpen, setIsMoveDialogOpen] = useState(false);
 
   const themes = useEmailThemes(orgId).data || [];
-  const configs = useEmailConfigs(orgId).data || [];
+  const configs = useChannels(orgId).data || [];
   const createEmailFromEventParticipants =
     useCreateEmailFromEventParticipants();
 

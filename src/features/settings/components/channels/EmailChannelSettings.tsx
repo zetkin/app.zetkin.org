@@ -13,18 +13,16 @@ import {
 } from '@mui/material';
 import isEmail from 'validator/lib/isEmail';
 
+import useCreateEmailChannel from 'features/emails/hooks/useCreateChannel';
 import { Msg, useMessages } from 'core/i18n';
-import useEmailConfigs from 'features/emails/hooks/useEmailConfigs';
+import useChannels from 'features/emails/hooks/useChannels';
 import messageIds from 'features/settings/l10n/messageIds';
 import ZUISnackbarContext from 'zui/ZUISnackbarContext';
 import ZUIFuture from 'zui/ZUIFuture';
-import { ZetkinEmailConfig } from 'utils/types/zetkin';
-import { IFuture } from 'core/caching/futures';
-import useCreateEmailChannel from 'features/settings/hooks/useCreateEmailChannel';
 
 const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
   const messages = useMessages(messageIds);
-  const channelsFuture: IFuture<ZetkinEmailConfig[]> = useEmailConfigs(orgId);
+  const channelsFuture = useChannels(orgId);
   const createChannel = useCreateEmailChannel(orgId);
 
   const [senderName, setSenderName] = useState('');
@@ -142,9 +140,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
               try {
                 setLoading(true);
                 await createChannel({
-                  config: {},
                   domain: senderEmail.split('@')[1],
-                  no_reply: false,
                   sender_email: senderEmail,
                   sender_name: senderName,
                 });

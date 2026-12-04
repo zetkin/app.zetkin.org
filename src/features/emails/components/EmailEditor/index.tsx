@@ -18,7 +18,7 @@ import { Msg, useMessages } from 'core/i18n';
 import zetkinBlocksToEditorjsBlocks from 'features/emails/utils/zetkinBlocksToEditorjsBlocks';
 import { ZetkinEmail, ZetkinEmailPostBody } from 'utils/types/zetkin';
 import useDebounce from 'utils/hooks/useDebounce';
-import useEmailConfigs from 'features/emails/hooks/useEmailConfigs';
+import useChannels from 'features/emails/hooks/useChannels';
 
 const EmailEditorFrontend = dynamic(() => import('./EmailEditorFrontend'), {
   ssr: false,
@@ -35,7 +35,7 @@ const EmailEditor: FC<EmailEditorProps> = ({ email, onSave }) => {
   const apiRef = useRef<EditorJS | null>(null);
   const [selectedBlockIndex, setSelectedBlockIndex] = useState(0);
   const [subject, setSubject] = useState(email.subject || '');
-  const configs = useEmailConfigs(email.organization.id).data || [email.config];
+  const configs = useChannels(email.organization.id).data || [email.config];
 
   const zetkinInitialContent = email.content
     ? JSON.parse(email.content)
