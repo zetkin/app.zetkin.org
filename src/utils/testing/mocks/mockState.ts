@@ -59,6 +59,7 @@ export default function mockState(overrides?: RootState) {
       insightsByEmailId: {},
       linksByEmailId: {},
       orgEmailPreferencesByPersonId: {},
+      recipientsByEmailId: {},
       statsById: {},
       themeEditorValue: {
         block_attributes: '',
