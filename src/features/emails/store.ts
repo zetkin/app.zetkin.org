@@ -8,9 +8,6 @@ import {
   ZetkinPersonEmailChannelPreference,
   ZetkinPersonOrgEmailPreferences,
   DeliveryLogRecipient,
-  EmailInsights,
-  EmailTheme,
-  ZetkinEmailStats,
 } from './types';
 import {
   RemoteItem,
@@ -288,6 +285,7 @@ const emailsSlice = createSlice({
         data: { ...preferences, id: personId },
         loaded: new Date().toISOString(),
       });
+    },
     recipientsError: (state, action: PayloadAction<[number, string]>) => {
       const [emailId, error] = action.payload;
       const recipients = state.recipientsByEmailId[emailId];

@@ -52,6 +52,7 @@ export default function mockState(overrides?: RootState) {
       potentialDuplicatesList: remoteList(),
     },
     emails: {
+      channelList: remoteList(),
       channelPreferencesByPersonId: {},
       channelsById: {},
       configList: remoteList(),
