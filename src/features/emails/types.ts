@@ -249,3 +249,13 @@ export type ZetkinEmailStats = {
   num_sent: number;
   num_target_matches: number;
 };
+
+export type ZetkinEmailChannel = {
+  description: string | null;
+  double_opt_in: boolean;
+  id: number;
+  organization_id: number;
+  published: string | null;
+  sender_name: string;
+  title: string;
+};

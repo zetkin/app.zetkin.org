@@ -4,6 +4,7 @@ import {
   DeliveryLogRecipient,
   EmailInsights,
   EmailTheme,
+  ZetkinEmailChannel,
   ZetkinEmailStats,
 } from './types';
 import {
@@ -11,6 +12,8 @@ import {
   remoteItem,
   RemoteList,
   remoteList,
+  remoteListLoad,
+  remoteListLoaded,
 } from 'utils/storeUtils';
 import { ZetkinEmail, ZetkinEmailConfig, ZetkinLink } from 'utils/types/zetkin';
 
@@ -20,6 +23,7 @@ type SerializedError = {
 };
 
 export interface EmailStoreSlice {
+  channelList: RemoteList<ZetkinEmailChannel>;
   configList: RemoteList<ZetkinEmailConfig>;
   emailList: RemoteList<ZetkinEmail>;
   themeList: RemoteList<EmailTheme>;
@@ -33,6 +37,7 @@ export interface EmailStoreSlice {
 }
 
 const initialState: EmailStoreSlice = {
+  channelList: remoteList(),
   configList: remoteList(),
   emailList: remoteList(),
   insightsByEmailId: {},
@@ -49,6 +54,17 @@ const emailsSlice = createSlice({
   initialState,
   name: 'emails',
   reducers: {
+    channelsError: (state, action: PayloadAction<string>) => {
+      state.channelList.error = action.payload;
+      state.channelList.isLoading = false;
+      state.channelList.loaded = new Date().toISOString();
+    },
+    channelsLoad: (state) => {
+      remoteListLoad(state.channelList);
+    },
+    channelsLoaded: (state, action: PayloadAction<ZetkinEmailChannel[]>) => {
+      state.channelList = remoteListLoaded(action.payload);
+    },
     configCreate: (state) => {
       state.configList.isLoading = true;
     },
@@ -340,6 +356,9 @@ const emailsSlice = createSlice({
 
 export default emailsSlice;
 export const {
+  channelsError,
+  channelsLoad,
+  channelsLoaded,
   configCreate,
   configCreated,
   configsLoad,
