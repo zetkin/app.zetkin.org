@@ -6,6 +6,9 @@ export default makeMessages('feat.settings', {
       addChannel: m('Create new channel'),
       createDialog: {
         cancelButton: m('Cancel'),
+        channelDescriptionLabel: m('Description'),
+        channelTitleLabel: m('Title'),
+        channelVisibilityLabel: m('Visibility'),
         createButton: m('Create'),
         createErrorMessage: m(
           'Something went wrong when creating the channel, please try again!'
@@ -27,10 +30,6 @@ export default makeMessages('feat.settings', {
           visibility: m('Visibility'),
         },
         untitledChannel: m('Untitled channel'),
-        visibility: {
-          public: m('Everyone'),
-          recipient_only: m('Recipients'),
-        },
       },
       overview: {
         description: m(
@@ -40,6 +39,9 @@ export default makeMessages('feat.settings', {
       },
       updateDialog: {
         cancelButton: m('Cancel'),
+        channelDescriptionLabel: m('Description'),
+        channelTitleLabel: m('Title'),
+        channelVisibilityLabel: m('Visibility'),
         emailInputLabel: m('Email'),
         saveButton: m('Save'),
         senderInputLabel: m('Name'),
@@ -50,6 +52,10 @@ export default makeMessages('feat.settings', {
         updateSuccessMessage: m<{ title: string }>(
           'Email channel {title} was updated!'
         ),
+      },
+      visibilityLabel: {
+        public: m('Everyone'),
+        recipient_only: m('Recipients'),
       },
     },
     themes: {

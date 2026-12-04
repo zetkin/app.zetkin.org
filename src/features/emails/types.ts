@@ -250,9 +250,18 @@ export type ZetkinEmailStats = {
   num_target_matches: number;
 };
 
-export type ZetkinChannelPublishedStatus = 'public' | 'recipient_only';
+export const zetkinChannelPublishedStatuses = [
+  'public',
+  'recipient_only',
+] as const;
 
-export type ZetkinChannelArchivedStatus = 'active' | 'archived';
+export type ZetkinChannelPublishedStatus =
+  (typeof zetkinChannelPublishedStatuses)[number];
+
+export const zetkinChannelArchivedStatuses = ['active', 'archived'];
+
+export type ZetkinChannelArchivedStatus =
+  (typeof zetkinChannelArchivedStatuses)[number];
 
 export type ZetkinChannel = {
   archived?: string;
