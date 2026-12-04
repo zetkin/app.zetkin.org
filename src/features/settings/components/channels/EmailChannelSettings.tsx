@@ -9,6 +9,7 @@ import {
   Typography,
 } from '@mui/material';
 import isEmail from 'validator/lib/isEmail';
+import { Archive } from '@mui/icons-material';
 
 import useCreateEmailChannel from 'features/emails/hooks/useCreateChannel';
 import { Msg, useMessages } from 'core/i18n';
@@ -27,6 +28,7 @@ import {
   zetkinChannelPublishedStatuses,
 } from 'features/emails/types';
 import ZUIRadioGroup from 'zui/components/ZUIRadioGroup';
+import ZUIText from 'zui/components/ZUIText';
 
 const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
   const messages = useMessages(messageIds);
@@ -43,20 +45,29 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
   const [emailValidationError, setEmailValidationError] = useState(false);
   const { showSnackbar } = useContext(ZUISnackbarContext);
   const [loading, setLoading] = useState(false);
-  const [errorCreating, setErrorSubmitting] = useState(false);
+  const [errorSubmitting, setErrorSubmitting] = useState(false);
+  const [errorArchiving, setErrorArchiving] = useState(false);
 
   const [createChannelDialogOpen, setCreateChannelDialogOpen] = useState(false);
   const [updateChannelDialogOpenFor, setUpdateChannelDialogOpenFor] = useState<
     null | number
   >(null);
+  const [archiveChannelDialogOpen, setArchiveChannelDialogOpen] =
+    useState(false);
+
+  const closeArchiveDialog = () => {
+    setArchiveChannelDialogOpen(false);
+  };
 
   const closeDialog = () => {
     setCreateChannelDialogOpen(false);
     setUpdateChannelDialogOpenFor(null);
+    setArchiveChannelDialogOpen(false);
     setSenderEmail('');
     setEmailValidationError(false);
     setSenderName('');
     setErrorSubmitting(false);
+    setErrorArchiving(false);
     setChannelVisibility('public');
     setChannelTitle('');
     setChannelDescription('');
@@ -283,7 +294,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 required={true}
                 value={senderEmail}
               />
-              {errorCreating && (
+              {errorSubmitting && (
                 <ZUIAlert
                   severity={'error'}
                   title={messages.email.channels.createDialog.createErrorMessage()}
@@ -383,27 +394,96 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 label={messages.email.channels.updateDialog.emailInputLabel()}
                 value={senderEmail}
               />
-              {errorCreating && (
+              {errorSubmitting && (
                 <ZUIAlert
                   severity={'error'}
                   title={messages.email.channels.updateDialog.updateErrorMessage()}
                 />
               )}
-              <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end' }}>
+              <Box
+                sx={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                }}
+              >
                 <ZUIButton
-                  label={messages.email.channels.updateDialog.cancelButton()}
-                  onClick={closeDialog}
+                  label={messages.email.channels.updateDialog.archiveButton()}
+                  onClick={() => setArchiveChannelDialogOpen(true)}
+                  startIcon={Archive}
+                  variant="destructive"
                 />
-                <ZUIButton
-                  actionType="submit"
-                  disabled={formIsIncomplete}
-                  isLoading={loading}
-                  label={messages.email.channels.updateDialog.saveButton()}
-                  variant="primary"
-                />
+                <Box sx={{ display: 'flex', gap: 1 }}>
+                  <ZUIButton
+                    label={messages.email.channels.updateDialog.cancelButton()}
+                    onClick={closeDialog}
+                  />
+                  <ZUIButton
+                    actionType="submit"
+                    disabled={formIsIncomplete}
+                    isLoading={loading}
+                    label={messages.email.channels.updateDialog.saveButton()}
+                    variant="primary"
+                  />
+                </Box>
               </Box>
             </Stack>
           </form>
+        </ZUIDialog>
+        <ZUIDialog
+          onClose={closeArchiveDialog}
+          open={archiveChannelDialogOpen}
+          title={messages.email.channels.archiveDialog.title()}
+        >
+          <ZUIText>
+            <Msg id={messageIds.email.channels.archiveDialog.description} />
+          </ZUIText>
+          {errorArchiving && (
+            <ZUIAlert
+              severity={'error'}
+              title={messages.email.channels.archiveDialog.archiveErrorMessage()}
+            />
+          )}
+          <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end' }}>
+            <ZUIButton
+              label={messages.email.channels.archiveDialog.cancelButton()}
+              onClick={closeArchiveDialog}
+            />
+            <ZUIButton
+              isLoading={loading}
+              label={messages.email.channels.archiveDialog.archiveButton()}
+              onClick={async (ev) => {
+                ev.preventDefault();
+
+                if (typeof updateChannelDialogOpenFor !== 'number') {
+                  setErrorArchiving(true);
+                  return;
+                }
+
+                setErrorArchiving(false);
+
+                try {
+                  setLoading(true);
+                  await updateChannel(updateChannelDialogOpenFor, {
+                    archived_status: 'archived',
+                  });
+                  closeDialog();
+                  showSnackbar(
+                    'success',
+                    messages.email.channels.archiveDialog.archiveSuccessMessage(
+                      {
+                        title: channelTitle,
+                      }
+                    )
+                  );
+                } catch {
+                  setErrorArchiving(true);
+                } finally {
+                  setLoading(false);
+                }
+              }}
+              variant="destructive"
+            />
+          </Box>
         </ZUIDialog>
       </ThemeProvider>
     </>

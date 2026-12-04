@@ -4,6 +4,20 @@ export default makeMessages('feat.settings', {
   email: {
     channels: {
       addChannel: m('Create new channel'),
+      archiveDialog: {
+        archiveButton: m('Archive'),
+        archiveErrorMessage: m(
+          'Something went wrong when archiving the channel, please try again!'
+        ),
+        archiveSuccessMessage: m<{ title: string }>(
+          'Email channel {title} was archived!'
+        ),
+        cancelButton: m('Cancel'),
+        description: m(
+          'Archiving a channel will make it inaccessible for future use in emails. Are you sure you want to archive this channel?'
+        ),
+        title: m('Archive channel'),
+      },
       createDialog: {
         cancelButton: m('Cancel'),
         channelDescriptionLabel: m('Description'),
@@ -38,6 +52,7 @@ export default makeMessages('feat.settings', {
         title: m('Channels'),
       },
       updateDialog: {
+        archiveButton: m('Archive'),
         cancelButton: m('Cancel'),
         channelDescriptionLabel: m('Description'),
         channelTitleLabel: m('Title'),
