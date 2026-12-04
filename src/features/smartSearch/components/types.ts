@@ -183,7 +183,7 @@ export interface ChannelSubscriptionFilterConfig {
 export interface EmailBlacklistFilterConfig {
   operator: 'blacklisted';
   organizations?: FilterConfigOrgOptions;
-  reason: 'unsub_org' | 'any';
+  reason: 'unsub_org' | 'bounce' | 'any';
 }
 export interface EmailClickFilterConfig {
   after?: string;
