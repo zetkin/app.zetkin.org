@@ -9,7 +9,7 @@ import {
   useTheme,
 } from '@mui/material';
 import EditorJS, { OutputBlockData, OutputData } from '@editorjs/editorjs';
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, useEffect, useMemo, useRef, useState } from 'react';
 
 import editorjsBlocksToZetkinBlocks from 'features/emails/utils/editorjsBlocksToZetkinBlocks';
 import EmailSettings from './EmailSettings';
@@ -35,7 +35,16 @@ const EmailEditor: FC<EmailEditorProps> = ({ email, onSave }) => {
   const apiRef = useRef<EditorJS | null>(null);
   const [selectedBlockIndex, setSelectedBlockIndex] = useState(0);
   const [subject, setSubject] = useState(email.subject || '');
-  const configs = useChannels(email.organization.id).data || [email.config];
+  const activeChannels = useChannels(email.organization.id).data;
+  const channels = useMemo(() => {
+    if (!activeChannels) {
+      return [email.config];
+    }
+    if (!activeChannels.some((c) => c.id === email.config.id)) {
+      return [email.config, ...activeChannels];
+    }
+    return activeChannels;
+  }, [activeChannels, email.config]);
 
   const zetkinInitialContent = email.content
     ? JSON.parse(email.content)
@@ -102,9 +111,9 @@ const EmailEditor: FC<EmailEditorProps> = ({ email, onSave }) => {
                   size="small"
                   value={email.config.id}
                 >
-                  {configs.map((config) => (
-                    <MenuItem key={config.id} value={config.id}>
-                      {`${config.sender_name} (${config.sender_email})`}
+                  {channels.map((channel) => (
+                    <MenuItem key={channel.id} value={channel.id}>
+                      {`${channel.sender_name} (${channel.sender_email})`}
                     </MenuItem>
                   ))}
                 </TextField>
