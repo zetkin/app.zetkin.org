@@ -5,7 +5,13 @@ import {
   ZetkinPersonNativeFields,
 } from 'utils/types/zetkin';
 
+export type ZetkinJoinFormChannel = {
+  channel_id: number;
+  prechecked: boolean;
+};
+
 export type ZetkinJoinForm = {
+  channels: ZetkinJoinFormChannel[];
   description: string;
   embeddable: boolean;
   fields: string[];
@@ -56,7 +62,12 @@ type EmbeddedJoinFormDataField =
   | { l: string; s: string; t: CUSTOM_FIELD_TYPE }
   | { e: EnumChoice[]; l: string; s: string; t: CUSTOM_FIELD_TYPE.ENUM };
 
+export type EmbeddedJoinFormChannel = ZetkinJoinFormChannel & {
+  title: string;
+};
+
 export type EmbeddedJoinFormData = {
+  channels?: EmbeddedJoinFormChannel[];
   fields: EmbeddedJoinFormDataField[];
   formId: number;
   orgId: number;

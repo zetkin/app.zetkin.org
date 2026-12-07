@@ -5,7 +5,7 @@ import IApiClient from 'core/api/client/IApiClient';
 import { makeRPCDef } from 'core/rpc/types';
 import { EmbeddedJoinFormData, ZetkinJoinForm } from '../types';
 import { NATIVE_PERSON_FIELDS } from 'features/views/components/types';
-import { ZetkinCustomField } from 'utils/types/zetkin';
+import { ZetkinCustomField, ZetkinEmailConfig } from 'utils/types/zetkin';
 
 const paramsSchema = z.object({
   formId: z.number(),
@@ -43,7 +43,25 @@ async function handle(params: Params, apiClient: IApiClient): Promise<Result> {
       )
     : [];
 
+  const configuredChannels = joinForm.channels ?? [];
+  const emailConfigs = configuredChannels.length
+    ? await apiClient.get<ZetkinEmailConfig[]>(
+        `/api/orgs/${orgId}/emails/configs`
+      )
+    : [];
+
   const data: EmbeddedJoinFormData = {
+    channels: configuredChannels.map((channel) => {
+      const emailConfig = emailConfigs.find(
+        (config) => config.id === channel.channel_id
+      );
+
+      return {
+        channel_id: channel.channel_id,
+        prechecked: channel.prechecked,
+        title: emailConfig?.sender_name ?? emailConfig?.sender_email ?? '',
+      };
+    }),
     fields: joinForm.fields.map((slug) => {
       const isNative = nativeSlugs.includes(slug);
 

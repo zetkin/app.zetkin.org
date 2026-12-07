@@ -35,7 +35,11 @@ export default async function Page({ params, searchParams }: PageProps) {
 
     return (
       <div>
-        <EmbeddedJoinForm encrypted={formDataStr} fields={formDataObj.fields} />
+        <EmbeddedJoinForm
+          channels={formDataObj.channels ?? []}
+          encrypted={formDataStr}
+          fields={formDataObj.fields}
+        />
         {searchParams.stylesheet && (
           <style nonce={nonce}>{`@import url(${sanitizeUrl(
             searchParams.stylesheet

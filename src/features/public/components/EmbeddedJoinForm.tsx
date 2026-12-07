@@ -10,6 +10,7 @@ import { FC, useEffect } from 'react';
 import { useFormState } from 'react-dom';
 
 import {
+  EmbeddedJoinFormChannel,
   EmbeddedJoinFormData,
   EmbeddedJoinFormStatus,
 } from 'features/joinForms/types';
@@ -20,11 +21,12 @@ import messageIds from 'features/joinForms/l10n/messageIds';
 import { CUSTOM_FIELD_TYPE } from 'utils/types/zetkin';
 
 type Props = {
+  channels: EmbeddedJoinFormChannel[];
   encrypted: string;
   fields: EmbeddedJoinFormData['fields'];
 };
 
-const EmbeddedJoinForm: FC<Props> = ({ encrypted, fields }) => {
+const EmbeddedJoinForm: FC<Props> = ({ channels, encrypted, fields }) => {
   const globalMessages = useMessages(globalMessageIds);
 
   const [status, action] = useFormState<EmbeddedJoinFormStatus, FormData>(
@@ -113,6 +115,19 @@ const EmbeddedJoinForm: FC<Props> = ({ encrypted, fields }) => {
               );
             }
           })}
+          {channels.map((channel) => (
+            <div key={channel.channel_id} className="zetkin-joinform__field">
+              <label>
+                <input
+                  defaultChecked={channel.prechecked}
+                  name="__channel_subscriptions"
+                  type="checkbox"
+                  value={channel.channel_id}
+                />{' '}
+                {channel.title}
+              </label>
+            </div>
+          ))}
           <button className="zetkin-joinform__submit-button" type="submit">
             <Msg id={messageIds.embedding.submitButton} />
           </button>
