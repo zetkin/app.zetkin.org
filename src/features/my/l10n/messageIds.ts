@@ -51,6 +51,7 @@ export default makeMessages('feat.home', {
   },
   myOrgs: {
     followButton: m('Follow'),
+    manageEmailSettingsButton: m('Email Settings'),
     organizeButton: m('Organize'),
     unfollowButton: m('Unfollow'),
   },

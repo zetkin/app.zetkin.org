@@ -60,6 +60,15 @@ const MyOrgsListItem: FC<Props> = ({ membership }) => {
     );
   }
 
+  actions.push(
+    <ZUIButton
+      key="emailSettings"
+      href={`/o/${organization.id}/subscriptions`}
+      label={messages.myOrgs.manageEmailSettingsButton()}
+      variant="tertiary"
+    />
+  );
+
   return (
     <ZUIItemCard
       actions={actions}
