@@ -26,10 +26,10 @@ const AllEventsPage: FC = () => {
       }
     >
       {user && (
-        <>
+        <Box display={'flex'} flexDirection="column" gap={2} mt={2}>
           <AppPreferences user={user} />
           <AccountSettings user={user} />
-        </>
+        </Box>
       )}
     </Suspense>
   );
