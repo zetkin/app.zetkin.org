@@ -8,7 +8,7 @@ import AppPreferences from 'features/my/components/AppPreferences';
 import AccountSettings from 'features/my/components/AccountSettings';
 import ZUILogoLoadingIndicator from 'zui/ZUILogoLoadingIndicator';
 
-const AllEventsPage: FC = () => {
+const SettingsPage: FC = () => {
   const user = useCurrentUser();
 
   return (
@@ -35,4 +35,4 @@ const AllEventsPage: FC = () => {
   );
 };
 
-export default AllEventsPage;
+export default SettingsPage;
