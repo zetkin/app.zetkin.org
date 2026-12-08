@@ -80,6 +80,13 @@ export default makeMessages('feat.home', {
         saveButton: m('Save & reload'),
       },
     },
+    email: {
+      description: m<{ link: JSX.Element }>(
+        'To see and adjust what emails you receive, go to the {link} and manage your email preferences per organization.'
+      ),
+      link: m('My Organizations tab'),
+      title: m('Email subscriptions'),
+    },
   },
   tabs: {
     feed: m('All events'),
