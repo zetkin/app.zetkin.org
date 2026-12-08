@@ -52,10 +52,14 @@ export default function mockState(overrides?: RootState) {
       potentialDuplicatesList: remoteList(),
     },
     emails: {
+      channelList: remoteList(),
+      channelPreferencesByPersonId: {},
+      channelsById: {},
       configList: remoteList(),
       emailList: remoteList(),
       insightsByEmailId: {},
       linksByEmailId: {},
+      orgEmailPreferencesByPersonId: {},
       recipientsByEmailId: {},
       statsById: {},
       themeEditorValue: {
