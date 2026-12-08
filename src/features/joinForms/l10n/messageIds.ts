@@ -16,6 +16,19 @@ export default makeMessages('feat.joinForms', {
     submitButton: m('Submit'),
   },
   formPane: {
+    channels: {
+      empty: m('There are no email channels in this organization yet.'),
+      helperText: m(
+        'Choose which email channels people can subscribe to when they submit this form.'
+      ),
+      precheckedHelperText: m(
+        'Selected channels will be checked by default on the form.'
+      ),
+      precheckedLabel: m('Pre-checked channels'),
+      selectLabel: m('Channels'),
+      title: m('Email subscriptions'),
+      unknownChannel: m<{ id: number }>('Channel #{id}'),
+    },
     labels: {
       addField: m('Add field'),
       description: m('Description'),

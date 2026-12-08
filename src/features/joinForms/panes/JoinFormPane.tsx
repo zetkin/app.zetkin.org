@@ -1,4 +1,4 @@
-import { FC, HTMLAttributes } from 'react';
+import { FC, HTMLAttributes, useState } from 'react';
 import {
   Autocomplete,
   Box,
@@ -9,14 +9,23 @@ import {
 } from '@mui/material';
 
 import globalMessageIds from 'core/i18n/messageIds';
+import HomeThemeProvider from 'features/my/components/HomeThemeProvider';
 import messageIds from '../l10n/messageIds';
 import { NATIVE_PERSON_FIELDS } from 'features/views/components/types';
 import PaneHeader from 'utils/panes/PaneHeader';
 import useCustomFields from 'features/profile/hooks/useCustomFields';
+import useDebounce from 'utils/hooks/useDebounce';
+import useEmailConfigs from 'features/emails/hooks/useEmailConfigs';
 import useJoinForm from '../hooks/useJoinForm';
 import useJoinFormMutations from '../hooks/useJoinFormMutations';
 import { useMessages } from 'core/i18n';
-import useDebounce from 'utils/hooks/useDebounce';
+import { ZetkinJoinFormChannel } from '../types';
+import ZUIAutocomplete from 'zui/components/ZUIAutocomplete';
+import ZUICheckboxGroup from 'zui/components/ZUICheckboxGroup';
+import ZUIColumn from 'zui/components/ZUIColumn';
+import ZUIFuture from 'zui/ZUIFuture';
+import ZUISection from 'zui/components/ZUISection';
+import ZUIText from 'zui/components/ZUIText';
 
 type Props = {
   formId: number;
@@ -30,6 +39,11 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
   const messages = useMessages(messageIds);
   const globalMessages = useMessages(globalMessageIds);
   const customFields = useCustomFields(orgId);
+  const channelsFuture = useEmailConfigs(orgId);
+  const [localChannels, setLocalChannels] = useState<{
+    channels: ZetkinJoinFormChannel[];
+    formId: number;
+  } | null>(null);
 
   const nativePersonFields = Object.values(NATIVE_PERSON_FIELDS).filter(
     (field) =>
@@ -43,6 +57,16 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
 
   if (!joinForm) {
     return null;
+  }
+
+  const formChannels =
+    localChannels?.formId === formId
+      ? localChannels.channels
+      : (joinForm.channels ?? []);
+
+  function updateChannels(channels: ZetkinJoinFormChannel[]) {
+    setLocalChannels({ channels, formId });
+    updateFormDebounced({ channels });
   }
 
   function slugToLabel(slug: string): string {
@@ -182,6 +206,110 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
           label={messages.formPane.labels.shareWithSuborgs()}
         />
       </Box>
+      <HomeThemeProvider>
+        <ZUISection
+          renderContent={() => (
+            <ZUIFuture future={channelsFuture}>
+              {(channels) => {
+                const channelOptions = [
+                  ...channels.map((channel) => ({
+                    label: channel.sender_name,
+                    subtitle: channel.sender_email,
+                    value: String(channel.id),
+                  })),
+                  ...formChannels
+                    .filter(
+                      (formChannel) =>
+                        !channels.some(
+                          (channel) => channel.id === formChannel.channel_id
+                        )
+                    )
+                    .map((formChannel) => ({
+                      label: messages.formPane.channels.unknownChannel({
+                        id: formChannel.channel_id,
+                      }),
+                      subtitle: '',
+                      value: String(formChannel.channel_id),
+                    })),
+                ];
+
+                if (channelOptions.length === 0) {
+                  return (
+                    <ZUIText>{messages.formPane.channels.empty()}</ZUIText>
+                  );
+                }
+
+                const selectedOptions = channelOptions.filter((option) =>
+                  formChannels.some(
+                    (channel) => String(channel.channel_id) === option.value
+                  )
+                );
+
+                const precheckedOptions = selectedOptions.map((option) => {
+                  const formChannel = formChannels.find(
+                    (channel) => String(channel.channel_id) === option.value
+                  );
+
+                  return {
+                    checked: formChannel?.prechecked ?? false,
+                    label: option.subtitle
+                      ? `${option.label} (${option.subtitle})`
+                      : option.label,
+                    onChange: (newCheckedState: boolean) => {
+                      updateChannels(
+                        formChannels.map((channel) =>
+                          String(channel.channel_id) === option.value
+                            ? { ...channel, prechecked: newCheckedState }
+                            : channel
+                        )
+                      );
+                    },
+                  };
+                });
+
+                return (
+                  <ZUIColumn>
+                    <ZUIAutocomplete
+                      checkboxes
+                      fullWidth
+                      label={messages.formPane.channels.selectLabel()}
+                      multiple={true}
+                      onChange={(newOptions) => {
+                        updateChannels(
+                          newOptions.map((option) => {
+                            const existing = formChannels.find(
+                              (channel) =>
+                                String(channel.channel_id) === option.value
+                            );
+
+                            return (
+                              existing ?? {
+                                channel_id: Number(option.value),
+                                prechecked: false,
+                              }
+                            );
+                          })
+                        );
+                      }}
+                      options={channelOptions}
+                      value={selectedOptions}
+                    />
+                    {selectedOptions.length > 0 && (
+                      <ZUICheckboxGroup
+                        helperText={messages.formPane.channels.precheckedHelperText()}
+                        label={messages.formPane.channels.precheckedLabel()}
+                        options={precheckedOptions}
+                      />
+                    )}
+                  </ZUIColumn>
+                );
+              }}
+            </ZUIFuture>
+          )}
+          subtitle={messages.formPane.channels.helperText()}
+          title={messages.formPane.channels.title()}
+        />
+      </HomeThemeProvider>
     </>
   );
 };
