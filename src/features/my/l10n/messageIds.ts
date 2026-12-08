@@ -50,10 +50,19 @@ export default makeMessages('feat.home', {
     privacyPolicy: m('Privacy policy'),
   },
   myOrgs: {
-    followButton: m('Follow'),
-    manageEmailSettingsButton: m('Email Settings'),
-    organizeButton: m('Organize'),
-    unfollowButton: m('Unfollow'),
+    connected: {
+      followButton: m('Follow'),
+      label: m('Connected to'),
+      organizeButton: m('Organize'),
+      unfollowButton: m('Unfollow'),
+    },
+    manageEmailSettingsButton: m('Email preferences'),
+    notYetConnected: {
+      connectButton: m('Connect'),
+      label: m(
+        'Not connected to yet (these organizations have sent emails to you)'
+      ),
+    },
   },
   settings: {
     accountSettings: {
