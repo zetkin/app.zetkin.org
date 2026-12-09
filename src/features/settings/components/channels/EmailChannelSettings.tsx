@@ -195,7 +195,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                             setChannelTitle(channel.title ?? '');
                             setChannelDescription(channel.description ?? '');
                           }}
-                          variant="outlined"
+                          variant="text"
                         >
                           <Msg id={messageIds.email.channels.list.edit} />
                         </Button>
