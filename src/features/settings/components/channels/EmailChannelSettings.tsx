@@ -213,16 +213,6 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
         <ZUIModal
           onClose={closeDialog}
           open={createChannelDialogOpen}
-          primaryButton={{
-            actionType: 'submit',
-            disabled: formIsIncomplete,
-            isLoading: loading,
-            label: messages.email.channels.dialogs.createDialog.createButton(),
-          }}
-          secondaryButton={{
-            label: messages.email.channels.dialogs.cancelButton(),
-            onClick: closeDialog,
-          }}
           size="medium"
           title={messages.email.channels.dialogs.createDialog.title()}
         >
@@ -316,6 +306,20 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                   title={messages.email.channels.dialogs.createDialog.createErrorMessage()}
                 />
               )}
+              <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end' }}>
+                <ZUIButton
+                  label={messages.email.channels.dialogs.cancelButton()}
+                  onClick={closeDialog}
+                  variant="secondary"
+                />
+                <ZUIButton
+                  actionType="submit"
+                  disabled={formIsIncomplete}
+                  isLoading={loading}
+                  label={messages.email.channels.dialogs.createDialog.createButton()}
+                  variant="primary"
+                />
+              </Box>
             </Stack>
           </form>
         </ZUIModal>
