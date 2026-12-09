@@ -77,6 +77,12 @@ const emailsSlice = createSlice({
         remoteItem(channel.id, { data: channel })
       );
     },
+    channelUpdate: (state) => {
+      state.activeChannelsList.isLoading = true;
+    },
+    channelUpdateError: (state) => {
+      state.activeChannelsList.isLoading = false;
+    },
     channelUpdated: (state, action: PayloadAction<ZetkinChannel>) => {
       const channel = action.payload;
       if (channel.archived_status === 'archived') {
@@ -368,6 +374,8 @@ export const {
   activeChannelsLoad,
   activeChannelsError,
   activeChannelsLoaded,
+  channelUpdate,
+  channelUpdateError,
   channelUpdated,
   emailCreate,
   emailCreated,

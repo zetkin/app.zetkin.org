@@ -21,9 +21,8 @@ export default function useCreateChannel(orgId: number) {
           body
         );
         dispatch(channelCreated(newChannel));
-      } catch (e) {
+      } finally {
         dispatch(channelCreateError());
-        throw e;
       }
     },
     [apiClient, dispatch, orgId]
