@@ -16,13 +16,15 @@ import { ZetkinChannel } from 'features/emails/types';
 export default function useChannels(orgId: number): IFuture<ZetkinChannel[]> {
   const apiClient = useApiClient();
   const dispatch = useAppDispatch();
-  const configList = useAppSelector((state) => state.emails.activeChannelsList);
+  const channelsList = useAppSelector(
+    (state) => state.emails.activeChannelsList
+  );
 
-  return loadListIfNecessary(configList, dispatch, {
+  return loadListIfNecessary(channelsList, dispatch, {
     actionOnError: (err) => activeChannelsError(serializeError(err)),
     actionOnLoad: () => activeChannelsLoad(),
     actionOnSuccess: (items) => activeChannelsLoaded(items),
-    loader: async () =>
+    loader: () =>
       apiClient.get<ZetkinChannel[]>(
         `/api2/orgs/${orgId}/channels?archived_status=active`
       ),

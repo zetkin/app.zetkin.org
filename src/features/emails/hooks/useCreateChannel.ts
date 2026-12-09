@@ -6,21 +6,21 @@ import {
   channelCreated,
   channelCreateError,
 } from 'features/emails/store';
-import { ZetkinChannel, ZetkinChannelCreateBody } from 'features/emails/types';
+import { ZetkinChannel, ZetkinChannelPostBody } from 'features/emails/types';
 
 export default function useCreateChannel(orgId: number) {
   const dispatch = useAppDispatch();
   const apiClient = useApiClient();
 
   return useCallback(
-    async (body: ZetkinChannelCreateBody) => {
+    async (body: ZetkinChannelPostBody) => {
       try {
         dispatch(channelCreate());
-        const newConfig = await apiClient.post<ZetkinChannel>(
+        const newChannel = await apiClient.post<ZetkinChannel>(
           `/api2/orgs/${orgId}/channels`,
           body
         );
-        dispatch(channelCreated(newConfig));
+        dispatch(channelCreated(newChannel));
       } catch (e) {
         dispatch(channelCreateError());
         throw e;

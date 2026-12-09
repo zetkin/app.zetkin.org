@@ -78,7 +78,7 @@ const ProjectActionButtons: React.FunctionComponent<
   const { deleteProject, updateProject } = useProject(orgId, project.id);
   const { createEmail } = useCreateEmail(orgId);
   const themes = useEmailThemes(orgId).data || [];
-  const configs = useChannels(orgId).data || [];
+  const channels = useChannels(orgId).data || [];
 
   const getDefaultEventDates = (): [Date, Date] => {
     const defaultStart = new Date();
@@ -200,7 +200,7 @@ const ProjectActionButtons: React.FunctionComponent<
     });
   }
 
-  if (configs.length && themes.length > 0) {
+  if (channels.length && themes.length > 0) {
     menuItems.push({
       icon: <EmailOutlined />,
       label: projectMessages.createButton.createEmail(),
@@ -209,7 +209,7 @@ const ProjectActionButtons: React.FunctionComponent<
         try {
           await createEmail({
             campaign_id: projectId,
-            config_id: configs[0].id,
+            config_id: channels[0].id,
             theme_id: themes[0].id,
             title: projectMessages.form.createEmail.newEmail(),
           });

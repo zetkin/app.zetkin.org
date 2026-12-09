@@ -278,7 +278,7 @@ export type ZetkinChannel = {
   title?: string;
 };
 
-export type ZetkinChannelUpdateBody = Partial<
+export type ZetkinChannelPatchBody = Partial<
   Pick<
     ZetkinChannel,
     | 'title'
@@ -289,7 +289,7 @@ export type ZetkinChannelUpdateBody = Partial<
   >
 >;
 
-export type ZetkinChannelCreateBody = Pick<
+export type ZetkinChannelPostBody = Pick<
   ZetkinChannel,
   'domain' | 'title' | 'description' | 'sender_name' | 'sender_email'
 > & {

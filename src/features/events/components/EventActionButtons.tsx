@@ -43,7 +43,7 @@ const EventActionButtons: React.FunctionComponent<EventActionButtonsProps> = ({
   const [isMoveDialogOpen, setIsMoveDialogOpen] = useState(false);
 
   const themes = useEmailThemes(orgId).data || [];
-  const configs = useChannels(orgId).data || [];
+  const channels = useChannels(orgId).data || [];
   const createEmailFromEventParticipants =
     useCreateEmailFromEventParticipants();
 
@@ -208,7 +208,7 @@ const EventActionButtons: React.FunctionComponent<EventActionButtonsProps> = ({
               },
               startIcon: <Delete />,
             },
-            ...(configs.length && themes.length > 0
+            ...(channels.length && themes.length > 0
               ? [
                   {
                     label: (
