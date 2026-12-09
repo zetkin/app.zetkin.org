@@ -56,7 +56,10 @@ export default makeMessages('feat.settings', {
         cancelButton: m('Cancel'),
         channelDescriptionLabel: m('Description'),
         channelTitleLabel: m('Title'),
-        channelVisibilityLabel: m('Visibility'),
+        channelVisibilityDescription: m(
+          'When unchecked, the channel is only visible in the email settings of people who have received an email from it.'
+        ),
+        channelVisibilityLabel: m('Show channel to everyone'),
         emailInputLabel: m('Email'),
         saveButton: m('Save'),
         senderInputLabel: m('Name'),

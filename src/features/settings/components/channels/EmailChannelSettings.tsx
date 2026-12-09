@@ -23,12 +23,8 @@ import ZUIAlert from 'zui/components/ZUIAlert';
 import ZUIButton from 'zui/components/ZUIButton';
 import theme from 'zui/theme';
 import useUpdateChannel from 'features/emails/hooks/useUpdateChannel';
-import {
-  ZetkinChannelPublishedStatus,
-  zetkinChannelPublishedStatuses,
-} from 'features/emails/types';
-import ZUIRadioGroup from 'zui/components/ZUIRadioGroup';
 import ZUIText from 'zui/components/ZUIText';
+import ZUICheckbox from 'zui/components/ZUICheckbox';
 
 const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
   const messages = useMessages(messageIds);
@@ -38,8 +34,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
 
   const [channelTitle, setChannelTitle] = useState('');
   const [channelDescription, setChannelDescription] = useState('');
-  const [channelVisibility, setChannelVisibility] =
-    useState<ZetkinChannelPublishedStatus>('public');
+  const [channelPublic, setChannelPublic] = useState(true);
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
   const [emailValidationError, setEmailValidationError] = useState(false);
@@ -68,7 +63,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
     setSenderName('');
     setErrorSubmitting(false);
     setErrorArchiving(false);
-    setChannelVisibility('public');
+    setChannelPublic(true);
     setChannelTitle('');
     setChannelDescription('');
   };
@@ -194,7 +189,9 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                             setSenderName(channel.sender_name);
                             setErrorSubmitting(false);
                             setUpdateChannelDialogOpenFor(channel.id);
-                            setChannelVisibility(channel.published_status);
+                            setChannelPublic(
+                              channel.published_status === 'public'
+                            );
                             setChannelTitle(channel.title ?? '');
                             setChannelDescription(channel.description ?? '');
                           }}
@@ -245,7 +242,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 await createChannel({
                   description: channelDescription,
                   domain: senderEmail.split('@')[1],
-                  published_status: channelVisibility,
+                  published_status: channelPublic ? 'public' : 'recipient_only',
                   sender_email: senderEmail,
                   sender_name: senderName,
                   title: channelTitle,
@@ -265,17 +262,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
             }}
             style={{ width: '100%' }}
           >
-            <Stack sx={{ gap: 2, pt: 1 }}>
-              <ZUIRadioGroup
-                label={messages.email.channels.updateDialog.channelVisibilityLabel()}
-                onChange={setChannelVisibility}
-                options={zetkinChannelPublishedStatuses.map((value) => ({
-                  label: messages.email.channels.visibilityLabel[value](),
-                  value: value,
-                }))}
-                orientation="horizontal"
-                value={channelVisibility}
-              />
+            <Stack sx={{ gap: 2, pt: 2 }}>
               <ZUITextField
                 label={messages.email.channels.createDialog.channelTitleLabel()}
                 onChange={setChannelTitle}
@@ -306,6 +293,21 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 required={true}
                 value={senderEmail}
               />
+              <Box>
+                <ZUICheckbox
+                  checked={channelPublic}
+                  label={messages.email.channels.updateDialog.channelVisibilityLabel()}
+                  onChange={setChannelPublic}
+                />
+                <ZUIText variant="bodySmRegular">
+                  <Msg
+                    id={
+                      messageIds.email.channels.updateDialog
+                        .channelVisibilityDescription
+                    }
+                  />
+                </ZUIText>
+              </Box>
               {errorSubmitting && (
                 <ZUIAlert
                   severity={'error'}
@@ -342,7 +344,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 setLoading(true);
                 await updateChannel(updateChannelDialogOpenFor, {
                   description: channelDescription,
-                  published_status: channelVisibility,
+                  published_status: channelPublic ? 'public' : 'recipient_only',
                   sender_name: senderName,
                   title: channelTitle,
                 });
@@ -361,17 +363,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
             }}
             style={{ width: '100%' }}
           >
-            <Stack sx={{ gap: 2, pt: 1 }}>
-              <ZUIRadioGroup
-                label={messages.email.channels.updateDialog.channelVisibilityLabel()}
-                onChange={setChannelVisibility}
-                options={zetkinChannelPublishedStatuses.map((value) => ({
-                  label: messages.email.channels.visibilityLabel[value](),
-                  value: value,
-                }))}
-                orientation="horizontal"
-                value={channelVisibility}
-              />
+            <Stack sx={{ gap: 2, pt: 2 }}>
               <ZUITextField
                 label={messages.email.channels.updateDialog.channelTitleLabel()}
                 onChange={setChannelTitle}
@@ -395,6 +387,21 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 label={messages.email.channels.updateDialog.emailInputLabel()}
                 value={senderEmail}
               />
+              <Box>
+                <ZUICheckbox
+                  checked={channelPublic}
+                  label={messages.email.channels.updateDialog.channelVisibilityLabel()}
+                  onChange={setChannelPublic}
+                />
+                <ZUIText variant="bodySmRegular">
+                  <Msg
+                    id={
+                      messageIds.email.channels.updateDialog
+                        .channelVisibilityDescription
+                    }
+                  />
+                </ZUIText>
+              </Box>
               {errorSubmitting && (
                 <ZUIAlert
                   severity={'error'}
