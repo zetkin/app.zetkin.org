@@ -78,6 +78,7 @@ const ModalContent: FC<ModalContentProps> = ({
       >
         {secondaryButton && (
           <ZUIButton
+            disabled={secondaryButton.disabled}
             href={
               'href' in secondaryButton && !!secondaryButton.href
                 ? secondaryButton.href
@@ -87,11 +88,12 @@ const ModalContent: FC<ModalContentProps> = ({
             onClick={
               'onClick' in secondaryButton ? secondaryButton.onClick : undefined
             }
-            variant="secondary"
+            variant={secondaryButton.variant ?? 'secondary'}
           />
         )}
         {primaryButton && (
           <ZUIButton
+            disabled={primaryButton.disabled}
             href={
               'href' in primaryButton && !!primaryButton.href
                 ? primaryButton.href
@@ -102,7 +104,7 @@ const ModalContent: FC<ModalContentProps> = ({
             onClick={
               'onClick' in primaryButton ? primaryButton.onClick : undefined
             }
-            variant="primary"
+            variant={primaryButton.variant ?? 'primary'}
           />
         )}
       </Box>

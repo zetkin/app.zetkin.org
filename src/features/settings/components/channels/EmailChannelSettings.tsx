@@ -11,13 +11,13 @@ import {
 import isEmail from 'validator/lib/isEmail';
 import { Archive } from '@mui/icons-material';
 
+import ZUIModal from 'zui/components/ZUIModal';
 import useCreateEmailChannel from 'features/emails/hooks/useCreateChannel';
 import { Msg, useMessages } from 'core/i18n';
 import useChannels from 'features/emails/hooks/useChannels';
 import messageIds from 'features/settings/l10n/messageIds';
 import ZUISnackbarContext from 'zui/ZUISnackbarContext';
 import ZUIFuture from 'zui/ZUIFuture';
-import ZUIDialog from 'zui/ZUIDialog';
 import ZUITextField from 'zui/components/ZUITextField';
 import ZUIAlert from 'zui/components/ZUIAlert';
 import ZUIButton from 'zui/components/ZUIButton';
@@ -213,9 +213,20 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
         </ZUIFuture>
       </Box>
       <ThemeProvider theme={theme}>
-        <ZUIDialog
+        <ZUIModal
           onClose={closeDialog}
           open={createChannelDialogOpen}
+          primaryButton={{
+            actionType: 'submit',
+            disabled: formIsIncomplete,
+            isLoading: loading,
+            label: messages.email.channels.createDialog.createButton(),
+          }}
+          secondaryButton={{
+            label: messages.email.channels.createDialog.cancelButton(),
+            onClick: closeDialog,
+          }}
+          size="medium"
           title={messages.email.channels.createDialog.title()}
         >
           <form
@@ -252,6 +263,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 setLoading(false);
               }
             }}
+            style={{ width: '100%' }}
           >
             <Stack sx={{ gap: 2, pt: 1 }}>
               <ZUIRadioGroup
@@ -300,26 +312,14 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                   title={messages.email.channels.createDialog.createErrorMessage()}
                 />
               )}
-              <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end' }}>
-                <ZUIButton
-                  label={messages.email.channels.createDialog.cancelButton()}
-                  onClick={closeDialog}
-                />
-                <ZUIButton
-                  actionType="submit"
-                  disabled={formIsIncomplete}
-                  isLoading={loading}
-                  label={messages.email.channels.createDialog.createButton()}
-                  variant="primary"
-                />
-              </Box>
             </Stack>
           </form>
-        </ZUIDialog>
+        </ZUIModal>
 
-        <ZUIDialog
+        <ZUIModal
           onClose={closeDialog}
           open={typeof updateChannelDialogOpenFor === 'number'}
+          size="medium"
           title={messages.email.channels.updateDialog.title()}
         >
           <form
@@ -359,6 +359,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 setLoading(false);
               }
             }}
+            style={{ width: '100%' }}
           >
             <Stack sx={{ gap: 2, pt: 1 }}>
               <ZUIRadioGroup
@@ -416,6 +417,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                   <ZUIButton
                     label={messages.email.channels.updateDialog.cancelButton()}
                     onClick={closeDialog}
+                    variant="secondary"
                   />
                   <ZUIButton
                     actionType="submit"
@@ -428,10 +430,46 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
               </Box>
             </Stack>
           </form>
-        </ZUIDialog>
-        <ZUIDialog
+        </ZUIModal>
+        <ZUIModal
           onClose={closeArchiveDialog}
           open={archiveChannelDialogOpen}
+          primaryButton={{
+            isLoading: loading,
+            label: messages.email.channels.archiveDialog.archiveButton(),
+            onClick: async () => {
+              if (typeof updateChannelDialogOpenFor !== 'number') {
+                setErrorArchiving(true);
+                return;
+              }
+
+              setErrorArchiving(false);
+
+              try {
+                setLoading(true);
+                await updateChannel(updateChannelDialogOpenFor, {
+                  archived_status: 'archived',
+                });
+                closeDialog();
+                showSnackbar(
+                  'success',
+                  messages.email.channels.archiveDialog.archiveSuccessMessage({
+                    title: channelTitle,
+                  })
+                );
+              } catch {
+                setErrorArchiving(true);
+              } finally {
+                setLoading(false);
+              }
+            },
+            variant: 'destructive',
+          }}
+          secondaryButton={{
+            label: messages.email.channels.archiveDialog.cancelButton(),
+            onClick: closeArchiveDialog,
+          }}
+          size="small"
           title={messages.email.channels.archiveDialog.title()}
         >
           <ZUIText>
@@ -443,48 +481,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
               title={messages.email.channels.archiveDialog.archiveErrorMessage()}
             />
           )}
-          <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end' }}>
-            <ZUIButton
-              label={messages.email.channels.archiveDialog.cancelButton()}
-              onClick={closeArchiveDialog}
-            />
-            <ZUIButton
-              isLoading={loading}
-              label={messages.email.channels.archiveDialog.archiveButton()}
-              onClick={async (ev) => {
-                ev.preventDefault();
-
-                if (typeof updateChannelDialogOpenFor !== 'number') {
-                  setErrorArchiving(true);
-                  return;
-                }
-
-                setErrorArchiving(false);
-
-                try {
-                  setLoading(true);
-                  await updateChannel(updateChannelDialogOpenFor, {
-                    archived_status: 'archived',
-                  });
-                  closeDialog();
-                  showSnackbar(
-                    'success',
-                    messages.email.channels.archiveDialog.archiveSuccessMessage(
-                      {
-                        title: channelTitle,
-                      }
-                    )
-                  );
-                } catch {
-                  setErrorArchiving(true);
-                } finally {
-                  setLoading(false);
-                }
-              }}
-              variant="destructive"
-            />
-          </Box>
-        </ZUIDialog>
+        </ZUIModal>
       </ThemeProvider>
     </>
   );

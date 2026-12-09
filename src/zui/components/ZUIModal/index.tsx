@@ -4,9 +4,12 @@ import { useMediaQuery, useTheme } from '@mui/material';
 import { ZUISize } from '../types';
 import MobileModal from './MobileModal';
 import DesktopModal from './DesktopModal';
+import { ZUIButtonProps, ZUIButtonVariant } from 'zui/components/ZUIButton';
 
 type ButtonBase = {
+  disabled?: boolean;
   label: string;
+  variant?: ZUIButtonVariant;
 };
 
 type OnClickButton = ButtonBase & {
@@ -16,6 +19,10 @@ type OnClickButton = ButtonBase & {
 
 type HrefButton = ButtonBase & {
   href: string;
+};
+
+type ActionTypeButton = ButtonBase & {
+  actionType: ZUIButtonProps['actionType'];
 };
 
 export type ZUIModalProps = {
@@ -46,12 +53,12 @@ export type ZUIModalProps = {
   /**
    * The primary action button in the modal header.
    */
-  primaryButton?: OnClickButton | HrefButton;
+  primaryButton?: OnClickButton | HrefButton | ActionTypeButton;
 
   /**
    * The secondary action button in the modal header.
    */
-  secondaryButton?: OnClickButton | HrefButton;
+  secondaryButton?: OnClickButton | HrefButton | ActionTypeButton;
 
   /**
    * The size of the modal.
