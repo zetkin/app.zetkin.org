@@ -4,36 +4,50 @@ export default makeMessages('feat.settings', {
   email: {
     channels: {
       addChannel: m('Create new channel'),
-      archiveDialog: {
+      dialogs: {
         archiveButton: m('Archive'),
-        archiveErrorMessage: m(
-          'Something went wrong when archiving the channel, please try again!'
-        ),
-        archiveSuccessMessage: m<{ title: string }>(
-          'Email channel {title} was archived!'
-        ),
-        cancelButton: m('Cancel'),
-        description: m(
-          'Archiving a channel will make it inaccessible for future use in emails. Are you sure you want to archive this channel?'
-        ),
-        title: m('Archive channel'),
-      },
-      createDialog: {
+        archiveDialog: {
+          archiveErrorMessage: m(
+            'Something went wrong when archiving the channel, please try again!'
+          ),
+          archiveSuccessMessage: m<{ title: string }>(
+            'Email channel {title} was archived!'
+          ),
+          description: m(
+            'Archiving a channel will make it inaccessible for future use in emails. Are you sure you want to archive this channel?'
+          ),
+          title: m('Archive channel'),
+        },
         cancelButton: m('Cancel'),
         channelDescriptionLabel: m('Description'),
         channelTitleLabel: m('Title'),
-        channelVisibilityLabel: m('Visibility'),
-        createButton: m('Create'),
-        createErrorMessage: m(
-          'Something went wrong when creating the channel, please try again!'
+        channelVisibilityDescription: m(
+          'When unchecked, the channel is only visible in the email settings of people who have received an email from it.'
         ),
-        createSuccessMessage: m<{ title: string }>(
-          'Email channel {title} was created!'
-        ),
+        channelVisibilityLabel: m('Show channel to everyone'),
+        createDialog: {
+          createButton: m('Create'),
+          createErrorMessage: m(
+            'Something went wrong when creating the channel, please try again!'
+          ),
+          createSuccessMessage: m<{ title: string }>(
+            'Email channel {title} was created!'
+          ),
+          title: m('Create channel'),
+        },
         emailErrorMessage: m('Email is invalid'),
         emailInputLabel: m('Email'),
         senderInputLabel: m('Name'),
-        title: m('Create channel'),
+        updateDialog: {
+          saveButton: m('Save'),
+          title: m('Edit channel'),
+          updateErrorMessage: m(
+            'Something went wrong when updating the channel, please try again!'
+          ),
+          updateSuccessMessage: m<{ title: string }>(
+            'Email channel {title} was updated!'
+          ),
+        },
       },
       list: {
         edit: m('Edit'),
@@ -50,26 +64,6 @@ export default makeMessages('feat.settings', {
           'These are the channels that you can select as sender when you create an email.'
         ),
         title: m('Channels'),
-      },
-      updateDialog: {
-        archiveButton: m('Archive'),
-        cancelButton: m('Cancel'),
-        channelDescriptionLabel: m('Description'),
-        channelTitleLabel: m('Title'),
-        channelVisibilityDescription: m(
-          'When unchecked, the channel is only visible in the email settings of people who have received an email from it.'
-        ),
-        channelVisibilityLabel: m('Show channel to everyone'),
-        emailInputLabel: m('Email'),
-        saveButton: m('Save'),
-        senderInputLabel: m('Name'),
-        title: m('Edit channel'),
-        updateErrorMessage: m(
-          'Something went wrong when updating the channel, please try again!'
-        ),
-        updateSuccessMessage: m<{ title: string }>(
-          'Email channel {title} was updated!'
-        ),
       },
       visibilityLabel: {
         public: m('Everyone'),

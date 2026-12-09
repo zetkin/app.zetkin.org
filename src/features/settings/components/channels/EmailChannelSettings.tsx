@@ -217,14 +217,14 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
             actionType: 'submit',
             disabled: formIsIncomplete,
             isLoading: loading,
-            label: messages.email.channels.createDialog.createButton(),
+            label: messages.email.channels.dialogs.createDialog.createButton(),
           }}
           secondaryButton={{
-            label: messages.email.channels.createDialog.cancelButton(),
+            label: messages.email.channels.dialogs.cancelButton(),
             onClick: closeDialog,
           }}
           size="medium"
-          title={messages.email.channels.createDialog.title()}
+          title={messages.email.channels.dialogs.createDialog.title()}
         >
           <form
             onSubmit={async (ev) => {
@@ -250,9 +250,11 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 closeDialog();
                 showSnackbar(
                   'success',
-                  messages.email.channels.createDialog.createSuccessMessage({
-                    title: channelTitle,
-                  })
+                  messages.email.channels.dialogs.createDialog.createSuccessMessage(
+                    {
+                      title: channelTitle,
+                    }
+                  )
                 );
               } catch {
                 setErrorSubmitting(true);
@@ -264,19 +266,19 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
           >
             <Stack sx={{ gap: 2, pt: 2 }}>
               <ZUITextField
-                label={messages.email.channels.createDialog.channelTitleLabel()}
+                label={messages.email.channels.dialogs.channelTitleLabel()}
                 onChange={setChannelTitle}
                 required={true}
                 value={channelTitle}
               />
               <ZUITextField
-                label={messages.email.channels.createDialog.channelDescriptionLabel()}
+                label={messages.email.channels.dialogs.channelDescriptionLabel()}
                 multiline={true}
                 onChange={setChannelDescription}
                 value={channelDescription}
               />
               <ZUITextField
-                label={messages.email.channels.createDialog.senderInputLabel()}
+                label={messages.email.channels.dialogs.senderInputLabel()}
                 onChange={setSenderName}
                 required={true}
                 value={senderName}
@@ -285,10 +287,10 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 error={emailValidationError}
                 helperText={
                   emailValidationError
-                    ? messages.email.channels.createDialog.emailErrorMessage()
+                    ? messages.email.channels.dialogs.emailErrorMessage()
                     : undefined
                 }
-                label={messages.email.channels.createDialog.emailInputLabel()}
+                label={messages.email.channels.dialogs.emailInputLabel()}
                 onChange={setSenderEmail}
                 required={true}
                 value={senderEmail}
@@ -296,13 +298,13 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
               <Box>
                 <ZUICheckbox
                   checked={channelPublic}
-                  label={messages.email.channels.updateDialog.channelVisibilityLabel()}
+                  label={messages.email.channels.dialogs.channelVisibilityLabel()}
                   onChange={setChannelPublic}
                 />
                 <ZUIText variant="bodySmRegular">
                   <Msg
                     id={
-                      messageIds.email.channels.updateDialog
+                      messageIds.email.channels.dialogs
                         .channelVisibilityDescription
                     }
                   />
@@ -311,7 +313,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
               {errorSubmitting && (
                 <ZUIAlert
                   severity={'error'}
-                  title={messages.email.channels.createDialog.createErrorMessage()}
+                  title={messages.email.channels.dialogs.createDialog.createErrorMessage()}
                 />
               )}
             </Stack>
@@ -322,7 +324,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
           onClose={closeDialog}
           open={typeof updateChannelDialogOpenFor === 'number'}
           size="medium"
-          title={messages.email.channels.updateDialog.title()}
+          title={messages.email.channels.dialogs.updateDialog.title()}
         >
           <form
             onSubmit={async (ev) => {
@@ -351,9 +353,11 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 closeDialog();
                 showSnackbar(
                   'success',
-                  messages.email.channels.updateDialog.updateSuccessMessage({
-                    title: channelTitle,
-                  })
+                  messages.email.channels.dialogs.updateDialog.updateSuccessMessage(
+                    {
+                      title: channelTitle,
+                    }
+                  )
                 );
               } catch {
                 setErrorSubmitting(true);
@@ -365,38 +369,38 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
           >
             <Stack sx={{ gap: 2, pt: 2 }}>
               <ZUITextField
-                label={messages.email.channels.updateDialog.channelTitleLabel()}
+                label={messages.email.channels.dialogs.channelTitleLabel()}
                 onChange={setChannelTitle}
                 required={true}
                 value={channelTitle}
               />
               <ZUITextField
-                label={messages.email.channels.updateDialog.channelDescriptionLabel()}
+                label={messages.email.channels.dialogs.channelDescriptionLabel()}
                 multiline={true}
                 onChange={setChannelDescription}
                 value={channelDescription}
               />
               <ZUITextField
-                label={messages.email.channels.updateDialog.senderInputLabel()}
+                label={messages.email.channels.dialogs.senderInputLabel()}
                 onChange={setSenderName}
                 required={true}
                 value={senderName}
               />
               <ZUITextField
                 disabled={true}
-                label={messages.email.channels.updateDialog.emailInputLabel()}
+                label={messages.email.channels.dialogs.emailInputLabel()}
                 value={senderEmail}
               />
               <Box>
                 <ZUICheckbox
                   checked={channelPublic}
-                  label={messages.email.channels.updateDialog.channelVisibilityLabel()}
+                  label={messages.email.channels.dialogs.channelVisibilityLabel()}
                   onChange={setChannelPublic}
                 />
                 <ZUIText variant="bodySmRegular">
                   <Msg
                     id={
-                      messageIds.email.channels.updateDialog
+                      messageIds.email.channels.dialogs
                         .channelVisibilityDescription
                     }
                   />
@@ -405,7 +409,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
               {errorSubmitting && (
                 <ZUIAlert
                   severity={'error'}
-                  title={messages.email.channels.updateDialog.updateErrorMessage()}
+                  title={messages.email.channels.dialogs.updateDialog.updateErrorMessage()}
                 />
               )}
               <Box
@@ -415,14 +419,14 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 }}
               >
                 <ZUIButton
-                  label={messages.email.channels.updateDialog.archiveButton()}
+                  label={messages.email.channels.dialogs.archiveButton()}
                   onClick={() => setArchiveChannelDialogOpen(true)}
                   startIcon={Archive}
                   variant="destructive"
                 />
                 <Box sx={{ display: 'flex', gap: 1 }}>
                   <ZUIButton
-                    label={messages.email.channels.updateDialog.cancelButton()}
+                    label={messages.email.channels.dialogs.cancelButton()}
                     onClick={closeDialog}
                     variant="secondary"
                   />
@@ -430,7 +434,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                     actionType="submit"
                     disabled={formIsIncomplete}
                     isLoading={loading}
-                    label={messages.email.channels.updateDialog.saveButton()}
+                    label={messages.email.channels.dialogs.updateDialog.saveButton()}
                     variant="primary"
                   />
                 </Box>
@@ -443,7 +447,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
           open={archiveChannelDialogOpen}
           primaryButton={{
             isLoading: loading,
-            label: messages.email.channels.archiveDialog.archiveButton(),
+            label: messages.email.channels.dialogs.archiveButton(),
             onClick: async () => {
               if (typeof updateChannelDialogOpenFor !== 'number') {
                 setErrorArchiving(true);
@@ -460,9 +464,11 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 closeDialog();
                 showSnackbar(
                   'success',
-                  messages.email.channels.archiveDialog.archiveSuccessMessage({
-                    title: channelTitle,
-                  })
+                  messages.email.channels.dialogs.archiveDialog.archiveSuccessMessage(
+                    {
+                      title: channelTitle,
+                    }
+                  )
                 );
               } catch {
                 setErrorArchiving(true);
@@ -473,19 +479,21 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
             variant: 'destructive',
           }}
           secondaryButton={{
-            label: messages.email.channels.archiveDialog.cancelButton(),
+            label: messages.email.channels.dialogs.cancelButton(),
             onClick: closeArchiveDialog,
           }}
           size="small"
-          title={messages.email.channels.archiveDialog.title()}
+          title={messages.email.channels.dialogs.archiveDialog.title()}
         >
           <ZUIText>
-            <Msg id={messageIds.email.channels.archiveDialog.description} />
+            <Msg
+              id={messageIds.email.channels.dialogs.archiveDialog.description}
+            />
           </ZUIText>
           {errorArchiving && (
             <ZUIAlert
               severity={'error'}
-              title={messages.email.channels.archiveDialog.archiveErrorMessage()}
+              title={messages.email.channels.dialogs.archiveDialog.archiveErrorMessage()}
             />
           )}
         </ZUIModal>
