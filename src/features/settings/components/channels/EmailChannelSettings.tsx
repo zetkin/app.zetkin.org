@@ -268,6 +268,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 value={channelDescription}
               />
               <ZUITextField
+                helperText={messages.email.channels.dialogs.senderInputDescription()}
                 label={messages.email.channels.dialogs.senderInputLabel()}
                 onChange={setSenderName}
                 required={true}
@@ -275,11 +276,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
               />
               <ZUITextField
                 error={emailValidationError}
-                helperText={
-                  emailValidationError
-                    ? messages.email.channels.dialogs.emailErrorMessage()
-                    : undefined
-                }
+                helperText={messages.email.channels.dialogs.emailInputDescription()}
                 label={messages.email.channels.dialogs.emailInputLabel()}
                 onChange={setSenderEmail}
                 required={true}
@@ -304,6 +301,12 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 <ZUIAlert
                   severity={'error'}
                   title={messages.email.channels.dialogs.createDialog.createErrorMessage()}
+                />
+              )}
+              {emailValidationError && (
+                <ZUIAlert
+                  severity={'error'}
+                  title={messages.email.channels.dialogs.emailErrorMessage()}
                 />
               )}
               <Box sx={{ display: 'flex', gap: 1, justifyContent: 'flex-end' }}>
@@ -385,6 +388,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
                 value={channelDescription}
               />
               <ZUITextField
+                helperText={messages.email.channels.dialogs.senderInputDescription()}
                 label={messages.email.channels.dialogs.senderInputLabel()}
                 onChange={setSenderName}
                 required={true}
@@ -392,6 +396,7 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
               />
               <ZUITextField
                 disabled={true}
+                helperText={messages.email.channels.dialogs.emailInputDescription()}
                 label={messages.email.channels.dialogs.emailInputLabel()}
                 value={senderEmail}
               />

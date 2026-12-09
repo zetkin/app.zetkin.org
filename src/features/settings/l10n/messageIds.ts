@@ -36,7 +36,11 @@ export default makeMessages('feat.settings', {
           title: m('Create channel'),
         },
         emailErrorMessage: m('Email is invalid'),
+        emailInputDescription: m('The email address emails are sent from.'),
         emailInputLabel: m('Email'),
+        senderInputDescription: m(
+          'The name of the sender displayed in emails.'
+        ),
         senderInputLabel: m('Name'),
         updateDialog: {
           saveButton: m('Save'),
