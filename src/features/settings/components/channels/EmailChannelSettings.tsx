@@ -494,17 +494,19 @@ const EmailChannelSettings: FC<{ orgId: number }> = ({ orgId }) => {
           size="small"
           title={messages.email.channels.dialogs.archiveDialog.title()}
         >
-          <ZUIText>
-            <Msg
-              id={messageIds.email.channels.dialogs.archiveDialog.description}
-            />
-          </ZUIText>
-          {errorArchiving && (
-            <ZUIAlert
-              severity={'error'}
-              title={messages.email.channels.dialogs.archiveDialog.archiveErrorMessage()}
-            />
-          )}
+          <Stack sx={{ gap: 2, pt: 2 }}>
+            <ZUIText>
+              <Msg
+                id={messageIds.email.channels.dialogs.archiveDialog.description}
+              />
+            </ZUIText>
+            {errorArchiving && (
+              <ZUIAlert
+                severity={'error'}
+                title={messages.email.channels.dialogs.archiveDialog.archiveErrorMessage()}
+              />
+            )}
+          </Stack>
         </ZUIModal>
       </ThemeProvider>
     </>
