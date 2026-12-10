@@ -21,8 +21,9 @@ export default function useUpdateChannel(orgId: number) {
           body
         );
         dispatch(channelUpdated(updatedChannel));
-      } finally {
+      } catch (e) {
         dispatch(channelUpdateError());
+        throw e;
       }
     },
     [apiClient, dispatch, orgId]
