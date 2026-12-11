@@ -21,6 +21,7 @@ export default makeMessages('feat.joinForms', {
   formPane: {
     channels: {
       empty: m('There are no email channels in this organization yet.'),
+      requiredHelperText: m('At least one channel must remain selected.'),
       selectLabel: m('Subscribe to email channels'),
       unknownChannel: m<{ id: number }>('Channel #{id}'),
     },

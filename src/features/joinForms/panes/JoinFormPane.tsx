@@ -58,8 +58,13 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
       ? localChannels.channels
       : (joinForm.channels ?? []);
   const formFields = joinForm.fields;
+  const requiresChannelSubscription = joinForm.requires_channel_subscription;
 
   function updateChannels(channels: ZetkinJoinFormChannel[]) {
+    if (requiresChannelSubscription && channels.length === 0) {
+      return;
+    }
+
     setLocalChannels({ channels, formId });
 
     const needsEmailField =
@@ -226,11 +231,31 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
               helperText={
                 channelOptions.length === 0
                   ? messages.formPane.channels.empty()
-                  : undefined
+                  : requiresChannelSubscription && formChannels.length === 1
+                    ? messages.formPane.channels.requiredHelperText()
+                    : undefined
               }
               label={messages.formPane.channels.selectLabel()}
             />
           )}
+          renderTags={(tagValue, getTagProps) =>
+            tagValue.map((option, index) => {
+              const { key, ...tagProps } = getTagProps({ index });
+
+              return (
+                <Chip
+                  key={key}
+                  label={channelLabel(option)}
+                  {...tagProps}
+                  onDelete={
+                    requiresChannelSubscription && tagValue.length === 1
+                      ? undefined
+                      : tagProps.onDelete
+                  }
+                />
+              );
+            })
+          }
           value={selectedChannelIds}
         />
       </Box>
@@ -238,7 +263,7 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
         <FormControlLabel
           control={
             <Checkbox
-              checked={joinForm.requires_channel_subscription}
+              checked={requiresChannelSubscription}
               disabled={formChannels.length === 0}
               onChange={(evt) =>
                 updateFormDebounced({
