@@ -68,44 +68,52 @@ const ModalContent: FC<ModalContentProps> = ({
           {children}
         </Box>
       )}
-      <Box
-        sx={{
-          display: 'flex',
-          gap: '1rem',
-          justifyContent: 'flex-end',
-          paddingTop: '1.25rem',
-        }}
-      >
-        {secondaryButton && (
-          <ZUIButton
-            href={
-              'href' in secondaryButton && !!secondaryButton.href
-                ? secondaryButton.href
-                : undefined
-            }
-            label={secondaryButton.label}
-            onClick={
-              'onClick' in secondaryButton ? secondaryButton.onClick : undefined
-            }
-            variant="secondary"
-          />
-        )}
-        {primaryButton && (
-          <ZUIButton
-            href={
-              'href' in primaryButton && !!primaryButton.href
-                ? primaryButton.href
-                : undefined
-            }
-            isLoading={'isLoading' in primaryButton && primaryButton.isLoading}
-            label={primaryButton.label}
-            onClick={
-              'onClick' in primaryButton ? primaryButton.onClick : undefined
-            }
-            variant="primary"
-          />
-        )}
-      </Box>
+      {(primaryButton || secondaryButton) && (
+        <Box
+          sx={{
+            display: 'flex',
+            gap: '1rem',
+            justifyContent: 'flex-end',
+            paddingTop: '1.25rem',
+          }}
+        >
+          {secondaryButton && (
+            <ZUIButton
+              disabled={secondaryButton.disabled}
+              href={
+                'href' in secondaryButton && !!secondaryButton.href
+                  ? secondaryButton.href
+                  : undefined
+              }
+              label={secondaryButton.label}
+              onClick={
+                'onClick' in secondaryButton
+                  ? secondaryButton.onClick
+                  : undefined
+              }
+              variant={secondaryButton.variant ?? 'secondary'}
+            />
+          )}
+          {primaryButton && (
+            <ZUIButton
+              disabled={primaryButton.disabled}
+              href={
+                'href' in primaryButton && !!primaryButton.href
+                  ? primaryButton.href
+                  : undefined
+              }
+              isLoading={
+                'isLoading' in primaryButton && primaryButton.isLoading
+              }
+              label={primaryButton.label}
+              onClick={
+                'onClick' in primaryButton ? primaryButton.onClick : undefined
+              }
+              variant={primaryButton.variant ?? 'primary'}
+            />
+          )}
+        </Box>
+      )}
     </Box>
   );
 };

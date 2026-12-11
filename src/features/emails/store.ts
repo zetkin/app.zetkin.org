@@ -4,15 +4,18 @@ import {
   DeliveryLogRecipient,
   EmailInsights,
   EmailTheme,
+  ZetkinChannel,
   ZetkinEmailStats,
 } from './types';
 import {
   RemoteItem,
   remoteItem,
+  remoteItemDeleted,
+  remoteItemUpdated,
   RemoteList,
   remoteList,
 } from 'utils/storeUtils';
-import { ZetkinEmail, ZetkinEmailConfig, ZetkinLink } from 'utils/types/zetkin';
+import { ZetkinEmail, ZetkinLink } from 'utils/types/zetkin';
 
 type SerializedError = {
   message: string;
@@ -20,7 +23,7 @@ type SerializedError = {
 };
 
 export interface EmailStoreSlice {
-  configList: RemoteList<ZetkinEmailConfig>;
+  activeChannelsList: RemoteList<ZetkinChannel>;
   emailList: RemoteList<ZetkinEmail>;
   themeList: RemoteList<EmailTheme>;
   linksByEmailId: Record<number, RemoteList<ZetkinLink>>;
@@ -33,7 +36,7 @@ export interface EmailStoreSlice {
 }
 
 const initialState: EmailStoreSlice = {
-  configList: remoteList(),
+  activeChannelsList: remoteList(),
   emailList: remoteList(),
   insightsByEmailId: {},
   linksByEmailId: {},
@@ -49,20 +52,45 @@ const emailsSlice = createSlice({
   initialState,
   name: 'emails',
   reducers: {
-    configCreate: (state) => {
-      state.configList.isLoading = true;
+    activeChannelsError: (state, action: PayloadAction<string>) => {
+      state.activeChannelsList.error = action.payload;
+      state.activeChannelsList.isLoading = false;
+      state.activeChannelsList.loaded = new Date().toISOString();
     },
-    configCreated: (state, action: PayloadAction<ZetkinEmailConfig>) => {
-      const config = action.payload;
-      state.configList.isLoading = false;
-      state.configList.items.push(remoteItem(config.id, { data: config }));
+    activeChannelsLoad: (state) => {
+      state.activeChannelsList.isLoading = true;
     },
-    configsLoad: (state) => {
-      state.configList.isLoading = true;
+    activeChannelsLoaded: (state, action: PayloadAction<ZetkinChannel[]>) => {
+      state.activeChannelsList = remoteList(action.payload);
+      state.activeChannelsList.loaded = new Date().toISOString();
     },
-    configsLoaded: (state, action: PayloadAction<ZetkinEmailConfig[]>) => {
-      state.configList = remoteList(action.payload);
-      state.configList.loaded = new Date().toISOString();
+    channelCreate: (state) => {
+      state.activeChannelsList.isLoading = true;
+    },
+    channelCreateError: (state) => {
+      state.activeChannelsList.isLoading = false;
+    },
+    channelCreated: (state, action: PayloadAction<ZetkinChannel>) => {
+      const channel = action.payload;
+      state.activeChannelsList.isLoading = false;
+      state.activeChannelsList.items.push(
+        remoteItem(channel.id, { data: channel })
+      );
+    },
+    channelUpdate: (state) => {
+      state.activeChannelsList.isLoading = true;
+    },
+    channelUpdateError: (state) => {
+      state.activeChannelsList.isLoading = false;
+    },
+    channelUpdated: (state, action: PayloadAction<ZetkinChannel>) => {
+      const channel = action.payload;
+      if (channel.archived_status === 'archived') {
+        remoteItemDeleted(state.activeChannelsList, channel.id);
+        return;
+      }
+
+      remoteItemUpdated(state.activeChannelsList, channel);
     },
     emailCreate: (state) => {
       state.emailList.isLoading = true;
@@ -340,10 +368,15 @@ const emailsSlice = createSlice({
 
 export default emailsSlice;
 export const {
-  configCreate,
-  configCreated,
-  configsLoad,
-  configsLoaded,
+  channelCreate,
+  channelCreateError,
+  channelCreated,
+  activeChannelsLoad,
+  activeChannelsError,
+  activeChannelsLoaded,
+  channelUpdate,
+  channelUpdateError,
+  channelUpdated,
   emailCreate,
   emailCreated,
   emailCreatedNoRedirect,
