@@ -1,6 +1,6 @@
 'use client';
 
-import { FC, useEffect } from 'react';
+import { FC, useEffect, useState } from 'react';
 // Type definitions for the new experimental stuff like useFormState in
 // react-dom are lagging behind the implementation so it's necessary to silence
 // the TypeScript error about the lack of type definitions here in order to
@@ -24,10 +24,17 @@ type Props = {
   channels: EmbeddedJoinFormChannel[];
   encrypted: string;
   fields: EmbeddedJoinFormData['fields'];
+  requiresChannelSubscription: boolean;
 };
 
-const EmbeddedJoinForm: FC<Props> = ({ channels, encrypted, fields }) => {
+const EmbeddedJoinForm: FC<Props> = ({
+  channels,
+  encrypted,
+  fields,
+  requiresChannelSubscription,
+}) => {
   const globalMessages = useMessages(globalMessageIds);
+  const [missingSubscription, setMissingSubscription] = useState(false);
 
   const [status, action] = useFormState<EmbeddedJoinFormStatus, FormData>(
     submitJoinForm,
@@ -52,7 +59,23 @@ const EmbeddedJoinForm: FC<Props> = ({ channels, encrypted, fields }) => {
   return (
     <div>
       {status == 'editing' && (
-        <form action={actionWhileTrickingTypescript}>
+        <form
+          action={actionWhileTrickingTypescript}
+          onChange={() => setMissingSubscription(false)}
+          onSubmit={(evt) => {
+            if (requiresChannelSubscription) {
+              const formData = new FormData(evt.currentTarget);
+              const selectedChannels = formData.getAll(
+                '__channel_subscriptions'
+              );
+
+              if (selectedChannels.length === 0) {
+                evt.preventDefault();
+                setMissingSubscription(true);
+              }
+            }
+          }}
+        >
           <input name="__joinFormData" type="hidden" value={encrypted} />
           {fields.map((field) => {
             const isCustom = 'l' in field;
@@ -119,7 +142,7 @@ const EmbeddedJoinForm: FC<Props> = ({ channels, encrypted, fields }) => {
             <div key={channel.channel_id} className="zetkin-joinform__field">
               <label>
                 <input
-                  defaultChecked={channel.prechecked}
+                  defaultChecked
                   name="__channel_subscriptions"
                   type="checkbox"
                   value={channel.channel_id}
@@ -128,6 +151,11 @@ const EmbeddedJoinForm: FC<Props> = ({ channels, encrypted, fields }) => {
               </label>
             </div>
           ))}
+          {missingSubscription && (
+            <p className="zetkin-joinform__error">
+              <Msg id={messageIds.embedding.missingChannelSubscription} />
+            </p>
+          )}
           <button className="zetkin-joinform__submit-button" type="submit">
             <Msg id={messageIds.embedding.submitButton} />
           </button>

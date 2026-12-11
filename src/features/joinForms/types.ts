@@ -7,7 +7,8 @@ import {
 
 export type ZetkinJoinFormChannel = {
   channel_id: number;
-  prechecked: boolean;
+  description?: string | null;
+  title?: string | null;
 };
 
 export type ZetkinJoinForm = {
@@ -22,6 +23,7 @@ export type ZetkinJoinForm = {
     title: string;
   };
   renderable: boolean;
+  requires_channel_subscription: boolean;
   requires_email_verification: boolean;
   submit_token: string;
   tags: {
@@ -62,7 +64,9 @@ type EmbeddedJoinFormDataField =
   | { l: string; s: string; t: CUSTOM_FIELD_TYPE }
   | { e: EnumChoice[]; l: string; s: string; t: CUSTOM_FIELD_TYPE.ENUM };
 
-export type EmbeddedJoinFormChannel = ZetkinJoinFormChannel & {
+export type EmbeddedJoinFormChannel = {
+  channel_id: number;
+  description: string | null;
   title: string;
 };
 
@@ -71,6 +75,7 @@ export type EmbeddedJoinFormData = {
   fields: EmbeddedJoinFormDataField[];
   formId: number;
   orgId: number;
+  requiresChannelSubscription?: boolean;
   token: string;
 };
 

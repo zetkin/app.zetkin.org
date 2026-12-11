@@ -12,26 +12,22 @@ export default makeMessages('feat.joinForms', {
     delete: m('Delete'),
     formSubmitted: m('Form submitted'),
     linkCopied: m('Embed URL copied.'),
+    missingChannelSubscription: m(
+      'Select at least one email channel to subscribe to.'
+    ),
     openLink: m('Visit now'),
     submitButton: m('Submit'),
   },
   formPane: {
     channels: {
       empty: m('There are no email channels in this organization yet.'),
-      helperText: m(
-        'Choose which email channels people can subscribe to when they submit this form.'
-      ),
-      precheckedHelperText: m(
-        'Selected channels will be checked by default on the form.'
-      ),
-      precheckedLabel: m('Pre-checked channels'),
-      selectLabel: m('Channels'),
-      title: m('Email subscriptions'),
+      selectLabel: m('Subscribe to email channels'),
       unknownChannel: m<{ id: number }>('Channel #{id}'),
     },
     labels: {
       addField: m('Add field'),
       description: m('Description'),
+      requireChannelSubscription: m('Require at least 1 subscription'),
       requireEmailVerification: m('Require e-mail verification'),
       shareWithSuborgs: m('Share with sub-organizations'),
       title: m('Title'),

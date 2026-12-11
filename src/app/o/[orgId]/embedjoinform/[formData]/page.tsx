@@ -39,6 +39,9 @@ export default async function Page({ params, searchParams }: PageProps) {
           channels={formDataObj.channels ?? []}
           encrypted={formDataStr}
           fields={formDataObj.fields}
+          requiresChannelSubscription={
+            formDataObj.requiresChannelSubscription ?? false
+          }
         />
         {searchParams.stylesheet && (
           <style nonce={nonce}>{`@import url(${sanitizeUrl(
@@ -52,6 +55,11 @@ export default async function Page({ params, searchParams }: PageProps) {
             }
 
             .zetkin-joinform__field {
+              margin-bottom: 1rem;
+            }
+
+            .zetkin-joinform__error {
+              color: #c00;
               margin-bottom: 1rem;
             }
 
