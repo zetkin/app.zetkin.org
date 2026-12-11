@@ -5,9 +5,11 @@ import {
   EmailTheme,
   ZetkinEmailChannel,
   ZetkinEmailStats,
-  ZetkinPersonEmailChannelPreference,
-  ZetkinPersonOrgEmailPreferences,
+  ZetkinEmailChannelPreference,
   DeliveryLogRecipient,
+  ZetkinEmailOrgPreference,
+  EmailOrgPreferenceWithId,
+  EmailChannelPreferenceWithId,
 } from './types';
 import {
   RemoteItem,
@@ -25,17 +27,10 @@ type SerializedError = {
   name: string;
 };
 
-type PersonOrgEmailPreferences = ZetkinPersonOrgEmailPreferences & {
-  id: number;
-};
-type PersonChannelPreference = ZetkinPersonEmailChannelPreference & {
-  id: number;
-};
-
 export interface EmailStoreSlice {
   channelPreferencesByPersonId: Record<
     number,
-    RemoteList<PersonChannelPreference>
+    RemoteList<EmailChannelPreferenceWithId>
   >;
   channelsById: Record<number, RemoteItem<ZetkinEmailChannel>>;
   channelList: RemoteList<ZetkinEmailChannel>;
@@ -43,9 +38,14 @@ export interface EmailStoreSlice {
   emailList: RemoteList<ZetkinEmail>;
   themeList: RemoteList<EmailTheme>;
   linksByEmailId: Record<number, RemoteList<ZetkinLink>>;
+  myOrgPreferenceList: RemoteList<EmailOrgPreferenceWithId>;
+  myChannelPreferencesByOrgId: Record<
+    number,
+    RemoteList<EmailChannelPreferenceWithId>
+  >;
   orgEmailPreferencesByPersonId: Record<
     number,
-    RemoteItem<PersonOrgEmailPreferences>
+    RemoteItem<EmailOrgPreferenceWithId>
   >;
   recipientsByEmailId: Record<number, RemoteList<DeliveryLogRecipient>>;
   statsById: Record<number, RemoteItem<ZetkinEmailStats>>;
@@ -63,6 +63,8 @@ const initialState: EmailStoreSlice = {
   emailList: remoteList(),
   insightsByEmailId: {},
   linksByEmailId: {},
+  myChannelPreferencesByOrgId: {},
+  myOrgPreferenceList: remoteList(),
   orgEmailPreferencesByPersonId: {},
   recipientsByEmailId: {},
   statsById: {},
@@ -224,9 +226,54 @@ const emailsSlice = createSlice({
         loaded: new Date().toISOString(),
       });
     },
+    myChannelPreferencesError: (
+      state,
+      action: PayloadAction<[number, string]>
+    ) => {
+      const [orgId, error] = action.payload;
+      state.myChannelPreferencesByOrgId[orgId].isLoading = false;
+      state.myChannelPreferencesByOrgId[orgId].loaded =
+        new Date().toISOString();
+      state.myChannelPreferencesByOrgId[orgId].error = error;
+    },
+    myChannelPreferencesLoad: (state, action: PayloadAction<number>) => {
+      const orgId = action.payload;
+      state.myChannelPreferencesByOrgId[orgId] = remoteListLoad(
+        state.myChannelPreferencesByOrgId[orgId]
+      );
+    },
+    myChannelPreferencesLoaded: (
+      state,
+      action: PayloadAction<[number, ZetkinEmailChannelPreference[]]>
+    ) => {
+      const [orgId, channelPreferences] = action.payload;
+      state.myChannelPreferencesByOrgId[orgId] = remoteListLoaded(
+        channelPreferences.map((preference) => ({
+          id: preference.channel_id,
+          ...preference,
+        }))
+      );
+    },
+    myOrgPreferencesError: (state, action: PayloadAction<unknown>) => {
+      state.myOrgPreferenceList.isLoading = false;
+      state.myOrgPreferenceList.loaded = new Date().toISOString();
+      state.myOrgPreferenceList.error = action.payload;
+    },
+    myOrgPreferencesLoad: (state) => {
+      state.myOrgPreferenceList = remoteListLoad(state.myOrgPreferenceList);
+    },
+    myOrgPreferencesLoaded: (
+      state,
+      action: PayloadAction<ZetkinEmailOrgPreference[]>
+    ) => {
+      const orgPrefs = action.payload;
+      state.myOrgPreferenceList = remoteListLoaded(
+        orgPrefs.map((zetkinPref) => ({ id: zetkinPref.org_id, ...zetkinPref }))
+      );
+    },
     personChannelPreferenceUpdated: (
       state,
-      action: PayloadAction<[number, ZetkinPersonEmailChannelPreference]>
+      action: PayloadAction<[number, ZetkinEmailChannelPreference]>
     ) => {
       const [personId, pref] = action.payload;
       remoteItemUpdated(state.channelPreferencesByPersonId[personId], {
@@ -253,7 +300,7 @@ const emailsSlice = createSlice({
     },
     personChannelPreferencesLoaded: (
       state,
-      action: PayloadAction<[number, ZetkinPersonEmailChannelPreference[]]>
+      action: PayloadAction<[number, ZetkinEmailChannelPreference[]]>
     ) => {
       const [personId, preferences] = action.payload;
       state.channelPreferencesByPersonId[personId] = remoteListLoaded(
@@ -278,7 +325,7 @@ const emailsSlice = createSlice({
     },
     personOrgEmailPreferencesLoaded: (
       state,
-      action: PayloadAction<[number, ZetkinPersonOrgEmailPreferences]>
+      action: PayloadAction<[number, ZetkinEmailOrgPreference]>
     ) => {
       const [personId, preferences] = action.payload;
       state.orgEmailPreferencesByPersonId[personId] = remoteItem(personId, {
@@ -482,6 +529,12 @@ export const {
   personOrgEmailPreferencesError,
   personOrgEmailPreferencesLoad,
   personOrgEmailPreferencesLoaded,
+  myOrgPreferencesError,
+  myOrgPreferencesLoad,
+  myOrgPreferencesLoaded,
+  myChannelPreferencesError,
+  myChannelPreferencesLoad,
+  myChannelPreferencesLoaded,
   recipientsError,
   recipientsLoad,
   recipientsLoaded,

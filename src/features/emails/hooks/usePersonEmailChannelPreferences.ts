@@ -1,9 +1,6 @@
 import { loadListIfNecessary } from 'core/caching/cacheUtils';
 import { useApiClient, useAppDispatch, useAppSelector } from 'core/hooks';
-import {
-  ZetkinEmailChannel,
-  ZetkinPersonEmailChannelPreference,
-} from '../types';
+import { ZetkinEmailChannel, ZetkinEmailChannelPreference } from '../types';
 import {
   channelLoaded,
   personChannelPreferencesError,
@@ -30,7 +27,7 @@ export default function usePersonEmailChannelPreferences(
       personChannelPreferencesLoaded([personId, preferences]),
     loader: async () => {
       const response = await apiClient.getEnvelope<
-        ZetkinPersonEmailChannelPreference[],
+        ZetkinEmailChannelPreference[],
         { channels: Record<string, ZetkinEmailChannel> }
       >(`/api2/orgs/${orgId}/people/${personId}/email_preferences/channels`);
       Object.values(response.related.channels).forEach((channel) => {

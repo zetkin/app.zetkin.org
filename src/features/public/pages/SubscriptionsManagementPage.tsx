@@ -19,40 +19,21 @@ import { useMessages } from 'core/i18n';
 import useAllOrgEmailChannels from 'features/emails/hooks/useAllOrgEmailChannels';
 import usePersonOrgEmailPreferencesMutations from 'features/emails/hooks/usePersonEmailPreferencesMutations';
 import EmailChannelList from 'features/profile/components/EmailChannelList';
-import useMembership from 'features/organizations/hooks/useMembership';
 import usePersonEmailChannelPreferencesMutations from 'features/emails/hooks/usePersonEmailChannelPreferencesMutations';
 import ZUIFutures from 'zui/ZUIFutures';
-import ZUIFuture from 'zui/ZUIFuture';
 import messageIds from '../l10n/messageIds';
 import mockPerson from 'utils/testing/mocks/mockPerson';
-import { ZetkinPersonEmailChannelPreference } from 'features/emails/types';
 import ZUIIcon from 'zui/components/ZUIIcon';
 import ZUIDivider from 'zui/components/ZUIDivider';
+import useMyEmailChannelPreferences from 'features/emails/hooks/useMyEmailChannelPreferences';
+import useMyEmailOrgPreferences from 'features/emails/hooks/useMyEmailOrgPreferences';
+import ZUILink from 'zui/components/ZUILink';
 
 type Props = {
   organization: ZetkinOrganization;
 };
 
 const SubscriptionsManagementPage: FC<Props> = ({ organization }) => {
-  const membershipFuture = useMembership(organization.id);
-
-  return (
-    <ZUIFuture future={membershipFuture}>
-      {(membership) => {
-        if (!membership) {
-          //TODO: Some kind of error message?
-          return null;
-        }
-
-        return <Page organization={organization} />;
-      }}
-    </ZUIFuture>
-  );
-};
-
-const Page: FC<{
-  organization: ZetkinOrganization;
-}> = ({ organization }) => {
   const messages = useMessages(messageIds);
   const allOrgChannelsFuture = useAllOrgEmailChannels(organization.id);
   const toggleOrgMuted = usePersonOrgEmailPreferencesMutations(
@@ -68,32 +49,10 @@ const Page: FC<{
 
   const [isLoadingOrgMuteStatus, setIsLoadingOrgMuteStatus] = useState(false);
 
-  const orgPreferences = {
-    org_muted: null,
-    org_muted_by_user_id: null,
-    org_status: 'unmuted',
-  };
-
-  const channelPreferences: ZetkinPersonEmailChannelPreference[] = [
-    {
-      channel_id: 12,
-      last_received: null,
-      muted: null,
-      muted_by_user_id: null,
-      status: 'subscribed',
-      subscribed: 'sdsdfsdf',
-      subscribed_by_user_id: 34,
-    },
-    {
-      channel_id: 145,
-      last_received: 'werwer',
-      muted: 'ww9rirewi',
-      muted_by_user_id: 23,
-      status: 'channel_muted',
-      subscribed: 'sdsdfsdf',
-      subscribed_by_user_id: 34,
-    },
-  ];
+  const orgPreferencesFuture = useMyEmailOrgPreferences();
+  const channelPreferencesFuture = useMyEmailChannelPreferences(
+    organization.id
+  );
 
   return (
     <Box
@@ -121,10 +80,17 @@ const Page: FC<{
         <ZUIFutures
           futures={{
             allOrgChannels: allOrgChannelsFuture,
+            channelPreferences: channelPreferencesFuture,
+            orgPreferences: orgPreferencesFuture,
           }}
         >
-          {({ data: { allOrgChannels } }) => {
-            const orgMuted = orgPreferences.org_status === 'muted';
+          {({
+            data: { allOrgChannels, channelPreferences, orgPreferences },
+          }) => {
+            const currentOrgPreference = orgPreferences.find(
+              (preference) => preference.org_id === organization.id
+            );
+            const orgMuted = currentOrgPreference?.org_status === 'muted';
             const hasChannels = channelPreferences.length > 0;
 
             if (orgMuted) {
@@ -258,11 +224,7 @@ const Page: FC<{
                         </Box>
                         <ZUIDivider />
                         <List sx={{ paddingY: 0 }}>
-                          {[
-                            ...allOrgChannels,
-                            ...allOrgChannels,
-                            ...allOrgChannels,
-                          ].map((channel) => (
+                          {allOrgChannels.map((channel) => (
                             <ListItem
                               key={channel.id}
                               divider
@@ -291,12 +253,7 @@ const Page: FC<{
                                   }
                                 />
                               </Box>
-                              {
-                                <ZUIText>
-                                  This is the channel description, it is there
-                                  sometimes and sometimes its not
-                                </ZUIText>
-                              }
+                              <ZUIText>{channel.description}</ZUIText>
                               <Box
                                 sx={{
                                   display: 'flex',
@@ -307,9 +264,7 @@ const Page: FC<{
                                 <ZUIButton
                                   label={messages.subscriptionManagement.addSubscription.listItem.subscribeButton()}
                                   onClick={() => {
-                                    //something
-                                    /*  onSubscribeToChannel(channel.id);
-                                setSubscriptionsMenuAnchorEl(null); */
+                                    //TODO: Subscribe to the channel
                                   }}
                                   startIcon={Notifications}
                                   variant="secondary"
@@ -321,6 +276,12 @@ const Page: FC<{
                       </Box>
                     </Box>
                   </Box>
+                )}
+                renderRightHeaderContent={() => (
+                  <ZUIText variant="bodySmRegular">
+                    Go
+                    <ZUILink href="/my/orgs" text="here" /> to find all orgs
+                  </ZUIText>
                 )}
                 subtitle={person.email || ''}
                 title={messages.subscriptionManagement.title()}

@@ -3,8 +3,8 @@ import { useCallback } from 'react';
 import { useApiClient, useAppDispatch } from 'core/hooks';
 import { personOrgEmailPreferencesLoaded } from '../store';
 import {
-  ZetkinPersonOrgEmailPreferences,
-  ZetkinPersonOrgEmailPreferencesPatchBody,
+  ZetkinEmailOrgPreference,
+  ZetkinEmailOrgPreferencePatchBody,
 } from '../types';
 
 export default function usePersonOrgEmailPreferencesMutations(
@@ -17,8 +17,8 @@ export default function usePersonOrgEmailPreferencesMutations(
   return useCallback(
     async (mute: boolean) => {
       const preferences = await apiClient.patch<
-        ZetkinPersonOrgEmailPreferences,
-        ZetkinPersonOrgEmailPreferencesPatchBody
+        ZetkinEmailOrgPreference,
+        ZetkinEmailOrgPreferencePatchBody
       >(`/api2/orgs/${orgId}/people/${personId}/email_preferences`, {
         org_status: mute ? 'muted' : 'unmuted',
       });

@@ -1,7 +1,7 @@
 import { loadItemIfNecessary } from 'core/caching/cacheUtils';
 import { IFuture } from 'core/caching/futures';
 import { useApiClient, useAppDispatch, useAppSelector } from 'core/hooks';
-import { ZetkinPersonOrgEmailPreferences } from '../types';
+import { ZetkinEmailOrgPreference } from '../types';
 import {
   personOrgEmailPreferencesError,
   personOrgEmailPreferencesLoad,
@@ -11,7 +11,7 @@ import {
 export default function usePersonOrgEmailPreferences(
   orgId: number,
   personId: number
-): IFuture<ZetkinPersonOrgEmailPreferences> {
+): IFuture<ZetkinEmailOrgPreference> {
   const apiClient = useApiClient();
   const dispatch = useAppDispatch();
   const preferencesItem = useAppSelector(
@@ -24,7 +24,7 @@ export default function usePersonOrgEmailPreferences(
     actionOnSuccess: (preferences) =>
       personOrgEmailPreferencesLoaded([personId, preferences]),
     loader: () =>
-      apiClient.get<ZetkinPersonOrgEmailPreferences>(
+      apiClient.get<ZetkinEmailOrgPreference>(
         `/api2/orgs/${orgId}/people/${personId}/email_preferences`
       ),
   });

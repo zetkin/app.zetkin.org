@@ -59,6 +59,7 @@ export default function mockState(overrides?: RootState) {
       emailList: remoteList(),
       insightsByEmailId: {},
       linksByEmailId: {},
+      myOrgPreferenceList: remoteList(),
       orgEmailPreferencesByPersonId: {},
       recipientsByEmailId: {},
       statsById: {},
