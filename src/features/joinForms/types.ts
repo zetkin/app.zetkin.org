@@ -5,7 +5,14 @@ import {
   ZetkinPersonNativeFields,
 } from 'utils/types/zetkin';
 
+export type ZetkinJoinFormChannel = {
+  channel_id: number;
+  description?: string | null;
+  title?: string | null;
+};
+
 export type ZetkinJoinForm = {
+  channels: ZetkinJoinFormChannel[];
   description: string;
   embeddable: boolean;
   fields: string[];
@@ -16,6 +23,7 @@ export type ZetkinJoinForm = {
     title: string;
   };
   renderable: boolean;
+  requires_channel_subscription: boolean;
   requires_email_verification: boolean;
   submit_token: string;
   tags: {
@@ -37,7 +45,14 @@ export type ZetkinJoinFormPostBody =
 
 export type ZetkinJoinSubmission = {
   accepted: string | null;
+  channels: {
+    channel_id: number;
+    description: string | null;
+    subscribed: boolean;
+    title: string;
+  }[];
   form: {
+    fields: string[];
     id: number;
     title: string;
   };
@@ -56,10 +71,18 @@ type EmbeddedJoinFormDataField =
   | { l: string; s: string; t: CUSTOM_FIELD_TYPE }
   | { e: EnumChoice[]; l: string; s: string; t: CUSTOM_FIELD_TYPE.ENUM };
 
+export type EmbeddedJoinFormChannel = {
+  channel_id: number;
+  description: string | null;
+  title: string;
+};
+
 export type EmbeddedJoinFormData = {
+  channels?: EmbeddedJoinFormChannel[];
   fields: EmbeddedJoinFormDataField[];
   formId: number;
   orgId: number;
+  requiresChannelSubscription?: boolean;
   token: string;
 };
 

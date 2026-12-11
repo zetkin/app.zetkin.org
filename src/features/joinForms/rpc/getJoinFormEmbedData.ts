@@ -43,7 +43,16 @@ async function handle(params: Params, apiClient: IApiClient): Promise<Result> {
       )
     : [];
 
+  const configuredChannels = joinForm.channels ?? [];
+
   const data: EmbeddedJoinFormData = {
+    channels: configuredChannels.map((configuredChannel) => {
+      return {
+        channel_id: configuredChannel.channel_id,
+        description: configuredChannel.description ?? null,
+        title: configuredChannel.title ?? '',
+      };
+    }),
     fields: joinForm.fields.map((slug) => {
       const isNative = nativeSlugs.includes(slug);
 
@@ -71,6 +80,8 @@ async function handle(params: Params, apiClient: IApiClient): Promise<Result> {
     }),
     formId: formId,
     orgId: orgId,
+    requiresChannelSubscription:
+      joinForm.requires_channel_subscription ?? false,
     token: joinForm.submit_token,
   };
 
