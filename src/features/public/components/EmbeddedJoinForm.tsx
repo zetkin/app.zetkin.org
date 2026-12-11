@@ -138,19 +138,38 @@ const EmbeddedJoinForm: FC<Props> = ({
               );
             }
           })}
-          {channels.map((channel) => (
-            <div key={channel.channel_id} className="zetkin-joinform__field">
+          {channels.length > 0 && (
+            <div className="zetkin-joinform__field zetkin-joinform__channels">
               <label>
-                <input
-                  defaultChecked
-                  name="__channel_subscriptions"
-                  type="checkbox"
-                  value={channel.channel_id}
-                />{' '}
-                {channel.title}
+                {requiresChannelSubscription ? (
+                  <Msg id={messageIds.embedding.channelSubscriptionRequired} />
+                ) : (
+                  <Msg id={messageIds.embedding.channelSubscriptionOptional} />
+                )}
               </label>
+              {channels.map((channel) => (
+                <div
+                  key={channel.channel_id}
+                  className="zetkin-joinform__channel"
+                >
+                  <label>
+                    <input
+                      defaultChecked
+                      name="__channel_subscriptions"
+                      type="checkbox"
+                      value={channel.channel_id}
+                    />{' '}
+                    {channel.title}
+                  </label>
+                  {channel.description && (
+                    <div className="zetkin-joinform__channel-description">
+                      {channel.description}
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
-          ))}
+          )}
           {missingSubscription && (
             <p className="zetkin-joinform__error">
               <Msg id={messageIds.embedding.missingChannelSubscription} />

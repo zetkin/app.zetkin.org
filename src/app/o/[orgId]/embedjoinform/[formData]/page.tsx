@@ -58,6 +58,23 @@ export default async function Page({ params, searchParams }: PageProps) {
               margin-bottom: 1rem;
             }
 
+            .zetkin-joinform__channels {
+              margin-top: 1rem;
+            }
+
+            .zetkin-joinform__channel {
+              margin-top: 1rem;
+            }
+
+            .zetkin-joinform__channel label {
+              display: block;
+            }
+
+            .zetkin-joinform__channel-description {
+              margin-left: 1.75rem;
+              margin-top: 0.25rem;
+            }
+
             .zetkin-joinform__error {
               color: #c00;
               margin-bottom: 1rem;
@@ -71,6 +88,7 @@ export default async function Page({ params, searchParams }: PageProps) {
             }
 
             .zetkin-joinform__submit-button {
+              margin-top: 1.5rem;
               border-width: 0;
               font-size: 1.5rem;
               background-color: black;

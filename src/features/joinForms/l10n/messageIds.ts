@@ -8,6 +8,8 @@ export default makeMessages('feat.joinForms', {
     warning: m<{ title: string }>('Are you sure you want to delete "{title}"?'),
   },
   embedding: {
+    channelSubscriptionOptional: m('Choose an email subscription'),
+    channelSubscriptionRequired: m('Choose at least one email subscription'),
     copyLink: m('Copy embed URL'),
     delete: m('Delete'),
     formSubmitted: m('Form submitted'),
