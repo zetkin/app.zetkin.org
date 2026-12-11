@@ -45,7 +45,14 @@ export type ZetkinJoinFormPostBody =
 
 export type ZetkinJoinSubmission = {
   accepted: string | null;
+  channels: {
+    channel_id: number;
+    description: string | null;
+    subscribed: boolean;
+    title: string;
+  }[];
   form: {
+    fields: string[];
     id: number;
     title: string;
   };

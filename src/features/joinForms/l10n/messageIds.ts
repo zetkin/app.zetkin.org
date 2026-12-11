@@ -54,6 +54,9 @@ export default makeMessages('feat.joinForms', {
     allForms: m('All forms'),
     allStatuses: m('All'),
     approveButton: m('Approve'),
+    channels: {
+      title: m('Email channel subscriptions'),
+    },
     form: m('Form'),
     rejectButton: m('Reject'),
   },
