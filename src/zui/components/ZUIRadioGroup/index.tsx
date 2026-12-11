@@ -10,10 +10,10 @@ import { useId } from 'react';
 
 import { ZUIOrientation, ZUIPlacement, ZUISize } from '../types';
 
-type Option = {
+type Option<OptionType extends string = string> = {
   disabled?: boolean;
   label: string;
-  value: string;
+  value: OptionType;
 };
 
 const sizes: Record<ZUISize, string> = {
@@ -22,7 +22,7 @@ const sizes: Record<ZUISize, string> = {
   small: '1.25rem',
 };
 
-interface ZUIRadioButtonProps {
+interface ZUIRadioButtonProps<OptionType extends string = string> {
   orientation?: ZUIOrientation;
 
   /**
@@ -44,14 +44,14 @@ interface ZUIRadioButtonProps {
   /**
    * Fires when a radio is selected.
    */
-  onChange: (newValue: Option['value']) => void;
+  onChange: (newValue: OptionType) => void;
 
   /**
    * The options to select from.
    * Should be an array of objects with a label and a value,
    * and an optional boolean for if it is disabled (defaults to false).
    */
-  options: Option[];
+  options: Option<OptionType>[];
 
   /**
    * Small, medium or large. Only affects the size of the radios.
@@ -65,7 +65,7 @@ interface ZUIRadioButtonProps {
   value: Option['value'];
 }
 
-const ZUIRadioGroup = ({
+const ZUIRadioGroup = <OptionType extends string = string>({
   orientation = 'vertical',
   disabled,
   error,
@@ -76,7 +76,7 @@ const ZUIRadioGroup = ({
   options,
   size = 'medium',
   value,
-}: ZUIRadioButtonProps) => {
+}: ZUIRadioButtonProps<OptionType>) => {
   const labelId = useId();
   const helperTextId = useId();
 
@@ -108,7 +108,7 @@ const ZUIRadioGroup = ({
         aria-describedby={helperTextId}
         aria-labelledby={labelId}
         onChange={(e) => {
-          onChange(e.target.value);
+          onChange(e.target.value as OptionType);
         }}
         row={orientation === 'horizontal'}
         sx={{

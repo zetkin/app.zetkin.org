@@ -37,6 +37,7 @@ import SmokeJoinForm from '../../mockData/orgs/KPD/joinForms/SmokeJoinForm';
 import SmokeLocation from '../../mockData/orgs/KPD/areas/SmokeLocation';
 import SpeakToFriend from '../../mockData/orgs/KPD/projects/ReferendumSignatures/tasks/SpeakToFriend';
 import WelcomeNewMembers from '../../mockData/orgs/KPD/projects/WelcomeNewMembers';
+import SmokeChannel from '../../mockData/orgs/KPD/projects/ReferendumSignatures/emails/SmokeChannel';
 
 const SESSION_PASSWORD = 'thisispasswordandshouldbelongerthan32characters';
 const ORG_ID = KPD.id;
@@ -543,6 +544,11 @@ export function setupSmokeApiMocks(moxy: NextWorkerFixtures['moxy']) {
         num_successful_visits: 0,
         num_visits: 0,
       },
+    },
+  });
+  moxy.setMock('/v2/orgs/1/channels', 'get', {
+    data: {
+      data: [SmokeChannel],
     },
   });
 }
