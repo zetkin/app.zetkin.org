@@ -35,7 +35,14 @@ export default async function Page({ params, searchParams }: PageProps) {
 
     return (
       <div>
-        <EmbeddedJoinForm encrypted={formDataStr} fields={formDataObj.fields} />
+        <EmbeddedJoinForm
+          channels={formDataObj.channels ?? []}
+          encrypted={formDataStr}
+          fields={formDataObj.fields}
+          requiresChannelSubscription={
+            formDataObj.requiresChannelSubscription ?? false
+          }
+        />
         {searchParams.stylesheet && (
           <style nonce={nonce}>{`@import url(${sanitizeUrl(
             searchParams.stylesheet
@@ -51,6 +58,28 @@ export default async function Page({ params, searchParams }: PageProps) {
               margin-bottom: 1rem;
             }
 
+            .zetkin-joinform__channels {
+              margin-top: 1rem;
+            }
+
+            .zetkin-joinform__channel {
+              margin-top: 1rem;
+            }
+
+            .zetkin-joinform__channel label {
+              display: block;
+            }
+
+            .zetkin-joinform__channel-description {
+              margin-left: 1.75rem;
+              margin-top: 0.25rem;
+            }
+
+            .zetkin-joinform__error {
+              color: #c00;
+              margin-bottom: 1rem;
+            }
+
             .zetkin-joinform__field input[type=text], .zetkin-joinform__field select {
               width: 100%;
               max-width: 600px;
@@ -59,6 +88,7 @@ export default async function Page({ params, searchParams }: PageProps) {
             }
 
             .zetkin-joinform__submit-button {
+              margin-top: 1.5rem;
               border-width: 0;
               font-size: 1.5rem;
               background-color: black;
