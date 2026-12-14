@@ -292,6 +292,8 @@ export default makeMessages('feat.emails', {
     ),
   },
   urlCard: {
+    copied: m('Copied!'),
+    copy: m('Copy'),
     nowAccepting: m('Everyone can view the email at this link'),
     open: m('Public view'),
     preview: m('Future direct link'),
