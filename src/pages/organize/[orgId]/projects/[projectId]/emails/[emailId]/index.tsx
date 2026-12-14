@@ -1,7 +1,9 @@
 import { Box, Grid, ThemeProvider } from '@mui/material';
 import Head from 'next/head';
 import { GetServerSideProps } from 'next';
+import { useState } from 'react';
 
+import SmartSearchDialog from 'features/smartSearch/components/SmartSearchDialog';
 import EmailLayout from 'features/emails/layout/EmailLayout';
 import EmailTargets from 'features/emails/components/EmailTargets';
 import EmailTargetsBlocked from 'features/emails/components/EmailTargetsBlocked';
@@ -45,6 +47,7 @@ const EmailPage: PageWithLayout = () => {
     numSent,
   } = useEmailStats(orgId, emailId);
   const emailState = useEmailState(orgId, emailId);
+  const [queryDialogOpen, setQueryDialogOpen] = useState(false);
 
   const onServer = useServerSide();
 
@@ -61,10 +64,10 @@ const EmailPage: PageWithLayout = () => {
       <ThemeProvider theme={theme}>
         <Box>
           <EmailTargets
-            email={email}
             isLoading={mutating.includes('locked')}
             isLocked={isLocked}
             isTargeted={isTargeted}
+            onOpenQueryDialog={() => setQueryDialogOpen(true)}
             onToggleLocked={() => updateEmail({ locked: !email.locked })}
             readyTargets={readyTargets}
             state={emailState}
@@ -97,6 +100,17 @@ const EmailPage: PageWithLayout = () => {
           </Grid>
         </Box>
       </ThemeProvider>
+      {queryDialogOpen && (
+        <SmartSearchDialog
+          onDialogClose={() => setQueryDialogOpen(false)}
+          onSave={(query) => {
+            updateTargets(query);
+            setQueryDialogOpen(false);
+          }}
+          query={email?.target}
+          readOnly={isLocked}
+        />
+      )}
     </>
   );
 };
