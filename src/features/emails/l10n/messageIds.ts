@@ -12,7 +12,6 @@ export default makeMessages('feat.emails', {
   },
   channels: {
     changeButton: m('Change channel'),
-    title: m(''),
   },
   deliveryLog: {
     columns: {
