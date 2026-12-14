@@ -15,8 +15,8 @@ import {
 } from 'features/smartSearch/components/types';
 import messageIds from 'features/smartSearch/l10n/messageIds';
 import { Msg } from 'core/i18n';
-import { ZetkinEmailChannel } from 'features/emails/types';
-import useEmailChannels from 'features/emails/hooks/useEmailChannels';
+import { ZetkinChannel } from 'features/emails/types';
+import useChannels from 'features/emails/hooks/useChannels';
 
 const localMessageIds = messageIds.filters.channelSubscription;
 
@@ -48,7 +48,7 @@ const ChannelSubscription = ({
   onSubmit,
 }: ChannelSubscriptionProps): JSX.Element => {
   const { orgId } = useNumericRouteParams();
-  const channels = useEmailChannels(orgId).data || [];
+  const channels = useChannels(orgId).data || [];
   const { filter, setConfig, setOp } =
     useSmartSearchFilter<ChannelSubscriptionFilterConfig>(initialFilter, {
       operator: 'subscribed',
@@ -56,7 +56,7 @@ const ChannelSubscription = ({
   const [scope, setScope] = useState<ChannelScope>(getScope(filter.config));
 
   const selectedChannels = (filter.config.channels || []).reduce(
-    (acc: ZetkinEmailChannel[], id) => {
+    (acc: ZetkinChannel[], id) => {
       const channel = channels.find((channel) => channel.id === id);
       return channel ? acc.concat(channel) : acc;
     },
@@ -93,7 +93,7 @@ const ChannelSubscription = ({
     });
   };
 
-  const handleChannelDelete = (channel: ZetkinEmailChannel) => {
+  const handleChannelDelete = (channel: ZetkinChannel) => {
     setConfig({
       ...filter.config,
       channels: filter.config.channels?.filter((id) => id !== channel.id),
