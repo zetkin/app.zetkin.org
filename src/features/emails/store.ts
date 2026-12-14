@@ -14,8 +14,6 @@ import {
   remoteItemUpdated,
   RemoteList,
   remoteList,
-  remoteListLoad,
-  remoteListLoaded,
 } from 'utils/storeUtils';
 import { ZetkinEmail, ZetkinLink } from 'utils/types/zetkin';
 
