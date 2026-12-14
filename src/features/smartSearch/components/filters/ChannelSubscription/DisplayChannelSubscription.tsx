@@ -55,26 +55,14 @@ const DisplayChannelSubscription = ({
                 paddingTop: 1,
               }}
             >
-              {selectedChannels
-                .concat([
-                  ...selectedChannels,
-                  ...selectedChannels,
-                  ...selectedChannels,
-                  ...selectedChannels,
-                  ...selectedChannels,
-                  ...selectedChannels,
-                  ...selectedChannels,
-                  ...selectedChannels,
-                  ...selectedChannels,
-                ])
-                .map((channel) => (
-                  <Chip
-                    key={channel.id}
-                    label={channel.sender_name}
-                    size="small"
-                    variant="outlined"
-                  />
-                ))}
+              {selectedChannels.map((channel) => (
+                <Chip
+                  key={channel.id}
+                  label={channel.sender_name}
+                  size="small"
+                  variant="outlined"
+                />
+              ))}
             </Box>
           ),
         operatorSelect: (
