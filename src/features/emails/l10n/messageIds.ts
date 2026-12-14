@@ -11,6 +11,7 @@ export default makeMessages('feat.emails', {
     unsubscribed: m('Unsubscribed'),
   },
   channels: {
+    changeButton: m('Change channel'),
     title: m(''),
   },
   deliveryLog: {

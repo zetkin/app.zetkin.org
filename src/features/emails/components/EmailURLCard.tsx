@@ -44,6 +44,7 @@ const EmailURLCard = ({ isOpen, orgId, emailId }: EmailURLCardProps) => {
 
   return (
     <ZUISection
+      fullHeight
       renderContent={() => (
         <>
           <Box sx={{ display: 'flex', gap: 1 }}>

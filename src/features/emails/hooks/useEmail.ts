@@ -12,8 +12,11 @@ import { futureToObject } from 'core/caching/futures';
 import { useApiClient, useAppDispatch, useAppSelector } from 'core/hooks';
 import { ZetkinEmail, ZetkinQuery } from 'utils/types/zetkin';
 
-type ZetkinEmailPatchBody = Partial<Omit<ZetkinEmail, 'locked'>> & {
+type ZetkinEmailPatchBody = Partial<
+  Omit<ZetkinEmail, 'locked' | 'config' | 'theme'>
+> & {
   campaign_id?: number;
+  config_id?: number;
   locked?: boolean;
   theme_id?: number;
 };

@@ -17,6 +17,7 @@ import { useNumericRouteParams } from 'core/hooks';
 import useServerSide from 'core/useServerSide';
 import EmailURLCard from 'features/emails/components/EmailURLCard';
 import theme from 'zui/theme';
+import EmailChannelSection from 'features/emails/components/EmailChannelSection';
 
 export const getServerSideProps: GetServerSideProps = scaffold(
   async () => {
@@ -64,7 +65,10 @@ const EmailPage: PageWithLayout = () => {
       <ThemeProvider theme={theme}>
         <Box>
           <Grid columnSpacing={1} container rowSpacing={1}>
-            <Grid size={{ md: 6 }}>
+            <Grid size={{ md: 4.5 }}>
+              <EmailChannelSection email={email} />
+            </Grid>
+            <Grid size={{ md: 4.5 }}>
               <EmailTargets
                 isLoading={mutating.includes('locked')}
                 isLocked={isLocked}
@@ -77,7 +81,7 @@ const EmailPage: PageWithLayout = () => {
                 updateTargets={updateTargets}
               />
             </Grid>
-            <Grid size={{ md: 6 }}>
+            <Grid size={{ md: 3 }}>
               <EmailURLCard
                 emailId={emailId}
                 isOpen={emailState == EmailState.SENT}
