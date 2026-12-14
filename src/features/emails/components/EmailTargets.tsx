@@ -5,7 +5,6 @@ import { FC } from 'react';
 import { EmailState } from '../hooks/useEmailState';
 import messageIds from '../l10n/messageIds';
 import { useMessages } from 'core/i18n';
-import { ZetkinQuery } from 'utils/types/zetkin';
 import ZUISection from 'zui/components/ZUISection';
 import ZUIText from 'zui/components/ZUIText';
 import ZUIAlert from 'zui/components/ZUIAlert';
@@ -20,7 +19,6 @@ interface EmailTargetsProps {
   readyTargets: number;
   state: EmailState;
   targets: number;
-  updateTargets: (filter_spec: Pick<ZetkinQuery, 'filter_spec'>) => void;
 }
 
 const EmailTargets: FC<EmailTargetsProps> = ({

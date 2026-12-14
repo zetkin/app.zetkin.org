@@ -18,6 +18,11 @@ import useServerSide from 'core/useServerSide';
 import EmailURLCard from 'features/emails/components/EmailURLCard';
 import theme from 'zui/theme';
 import EmailChannelSection from 'features/emails/components/EmailChannelSection';
+import {
+  ChannelSubscriptionFilterConfig,
+  FILTER_TYPE,
+  OPERATION,
+} from 'features/smartSearch/components/types';
 
 export const getServerSideProps: GetServerSideProps = scaffold(
   async () => {
@@ -66,7 +71,26 @@ const EmailPage: PageWithLayout = () => {
         <Box>
           <Grid columnSpacing={1} container rowSpacing={1}>
             <Grid size={{ md: 4.5 }}>
-              <EmailChannelSection email={email} />
+              <EmailChannelSection
+                email={email}
+                onChangeChannel={(channelId) => {
+                  updateEmail({ config_id: channelId });
+                  const filterConfig: ChannelSubscriptionFilterConfig = {
+                    channels: [channelId],
+                    condition: 'all',
+                    operator: 'subscribed',
+                  };
+                  updateTargets({
+                    filter_spec: [
+                      {
+                        config: filterConfig,
+                        op: OPERATION.ADD,
+                        type: FILTER_TYPE.CHANNEL_SUBSCRIPTION,
+                      },
+                    ],
+                  });
+                }}
+              />
             </Grid>
             <Grid size={{ md: 4.5 }}>
               <EmailTargets
@@ -78,7 +102,6 @@ const EmailPage: PageWithLayout = () => {
                 readyTargets={readyTargets}
                 state={emailState}
                 targets={numTargetMatches}
-                updateTargets={updateTargets}
               />
             </Grid>
             <Grid size={{ md: 3 }}>

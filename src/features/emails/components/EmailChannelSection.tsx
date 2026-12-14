@@ -7,20 +7,18 @@ import ZUISection from 'zui/components/ZUISection';
 import ZUIText from 'zui/components/ZUIText';
 import useChannels from '../hooks/useChannels';
 import { ZetkinEmail } from 'utils/types/zetkin';
-import useEmail from '../hooks/useEmail';
 import { useMessages } from 'core/i18n';
 import messageIds from '../l10n/messageIds';
 
 type Props = {
   email: ZetkinEmail;
+  onChangeChannel: (channelId: number) => void;
 };
 
-const EmailChannelSection: FC<Props> = ({ email }) => {
+const EmailChannelSection: FC<Props> = ({ email, onChangeChannel }) => {
   const messages = useMessages(messageIds);
   const [channelMenuAnchorEl, setChannelMenuAnchorEl] =
     useState<HTMLButtonElement | null>(null);
-
-  const { updateEmail } = useEmail(email.organization.id, email.id);
 
   const channels = useChannels(email.organization.id).data || [];
   const currentChannel = channels.find(
@@ -48,11 +46,7 @@ const EmailChannelSection: FC<Props> = ({ email }) => {
         anchorEl={channelMenuAnchorEl}
         menuItems={channels.map((channel) => ({
           label: channel.title || 'notitle',
-          onClick: () => {
-            updateEmail({
-              config_id: channel.id,
-            });
-          },
+          onClick: () => onChangeChannel(channel.id),
         }))}
         onClose={() => setChannelMenuAnchorEl(null)}
       />
