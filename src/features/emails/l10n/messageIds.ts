@@ -295,8 +295,8 @@ export default makeMessages('feat.emails', {
     nowAccepting: m('Everyone can view the email at this link'),
     open: m('Public view'),
     preview: m('Future direct link'),
-    previewPortal: m('Preview email'),
-    visitPortal: m('Visit email'),
+    previewPortal: m<{ icon: JSX.Element }>('{icon} Preview email'),
+    visitPortal: m<{ icon: JSX.Element }>('{icon} Visit email'),
     willAccept: m('Everyone will be able to view the email at this link'),
   },
   varDefaults: {

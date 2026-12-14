@@ -63,23 +63,27 @@ const EmailPage: PageWithLayout = () => {
       </Head>
       <ThemeProvider theme={theme}>
         <Box>
-          <EmailTargets
-            isLoading={mutating.includes('locked')}
-            isLocked={isLocked}
-            isTargeted={isTargeted}
-            onOpenQueryDialog={() => setQueryDialogOpen(true)}
-            onToggleLocked={() => updateEmail({ locked: !email.locked })}
-            readyTargets={readyTargets}
-            state={emailState}
-            targets={numTargetMatches}
-            updateTargets={updateTargets}
-          />
-          <EmailURLCard
-            emailId={emailId}
-            isOpen={emailState == EmailState.SENT}
-            orgId={orgId}
-          />
-          <Grid columnSpacing={1} container>
+          <Grid columnSpacing={1} container rowSpacing={1}>
+            <Grid size={{ md: 6 }}>
+              <EmailTargets
+                isLoading={mutating.includes('locked')}
+                isLocked={isLocked}
+                isTargeted={isTargeted}
+                onOpenQueryDialog={() => setQueryDialogOpen(true)}
+                onToggleLocked={() => updateEmail({ locked: !email.locked })}
+                readyTargets={readyTargets}
+                state={emailState}
+                targets={numTargetMatches}
+                updateTargets={updateTargets}
+              />
+            </Grid>
+            <Grid size={{ md: 6 }}>
+              <EmailURLCard
+                emailId={emailId}
+                isOpen={emailState == EmailState.SENT}
+                orgId={orgId}
+              />
+            </Grid>
             <Grid size={{ md: 6 }}>
               <EmailTargetsBlocked
                 blacklisted={numBlocked.blacklisted}

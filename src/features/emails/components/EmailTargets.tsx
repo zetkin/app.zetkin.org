@@ -67,6 +67,7 @@ const EmailTargets: FC<EmailTargetsProps> = ({
   return (
     <ZUISection
       dataPoint={isLocked ? targets : undefined}
+      fullHeight
       renderContent={() => (
         <Box
           alignItems="flex-start"
