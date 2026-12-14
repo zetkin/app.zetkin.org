@@ -4,31 +4,74 @@ export default makeMessages('feat.settings', {
   email: {
     channels: {
       addChannel: m('Create new channel'),
-      createDialog: {
+      dialogs: {
+        archiveButton: m('Archive'),
+        archiveDialog: {
+          archiveErrorMessage: m(
+            'Something went wrong when archiving the channel, please try again!'
+          ),
+          archiveSuccessMessage: m<{ title: string }>(
+            'Email channel {title} was archived!'
+          ),
+          description: m(
+            'Archiving a channel will make it inaccessible for future use in emails. Are you sure you want to archive this channel?'
+          ),
+          title: m('Archive channel'),
+        },
         cancelButton: m('Cancel'),
-        createButton: m('Create'),
-        createErrorMessage: m(
-          'Something went wrong when creating the channel, please try again!'
+        channelDescriptionLabel: m('Description'),
+        channelTitleLabel: m('Title'),
+        channelVisibilityDescription: m(
+          'When unchecked, the channel is only visible in the email settings of people who have received an email from it.'
         ),
-        createSuccessMessage: m<{ title: string }>(
-          'Email channel {title} was created!'
-        ),
+        channelVisibilityLabel: m('Show channel to everyone'),
+        createDialog: {
+          createButton: m('Create'),
+          createErrorMessage: m(
+            'Something went wrong when creating the channel, please try again!'
+          ),
+          createSuccessMessage: m<{ title: string }>(
+            'Email channel {title} was created!'
+          ),
+          title: m('Create channel'),
+        },
         emailErrorMessage: m('Email is invalid'),
-        emailInputLabel: m('Sender email'),
-        senderInputLabel: m('Sender name'),
-        title: m('Create new email channel'),
+        emailInputDescription: m('The email address emails are sent from.'),
+        emailInputLabel: m('Email'),
+        senderInputDescription: m(
+          'The name of the sender displayed in emails.'
+        ),
+        senderInputLabel: m('Name'),
+        updateDialog: {
+          saveButton: m('Save'),
+          title: m('Edit channel'),
+          updateErrorMessage: m(
+            'Something went wrong when updating the channel, please try again!'
+          ),
+          updateSuccessMessage: m<{ title: string }>(
+            'Email channel {title} was updated!'
+          ),
+        },
       },
       list: {
+        edit: m('Edit'),
         headers: {
-          senderEmail: m('Sender email'),
-          senderName: m('Sender name'),
+          email: m('Email'),
+          name: m('Name'),
+          title: m('Title'),
+          visibility: m('Visibility'),
         },
+        untitledChannel: m('Untitled channel'),
       },
       overview: {
         description: m(
           'These are the channels that you can select as sender when you create an email.'
         ),
         title: m('Channels'),
+      },
+      visibilityLabel: {
+        public: m('Everyone'),
+        recipient_only: m('Recipients'),
       },
     },
     themes: {

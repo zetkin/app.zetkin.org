@@ -35,7 +35,7 @@ import useCreateAreaAssignment from 'features/areaAssignments/hooks/useCreateAre
 import useFeature from 'utils/featureFlags/useFeature';
 import { AREA_ASSIGNMENTS, TASKS } from 'utils/featureFlags';
 import areaAssignmentMessageIds from 'features/areaAssignments/l10n/messageIds';
-import useEmailConfigs from 'features/emails/hooks/useEmailConfigs';
+import useChannels from 'features/emails/hooks/useChannels';
 import EventShiftModal from 'features/calendar/components/EventShiftModal';
 import ZUISnackbarContext from 'zui/ZUISnackbarContext';
 
@@ -78,7 +78,7 @@ const ProjectActionButtons: React.FunctionComponent<
   const { deleteProject, updateProject } = useProject(orgId, project.id);
   const { createEmail } = useCreateEmail(orgId);
   const themes = useEmailThemes(orgId).data || [];
-  const configs = useEmailConfigs(orgId).data || [];
+  const channels = useChannels(orgId).data || [];
 
   const getDefaultEventDates = (): [Date, Date] => {
     const defaultStart = new Date();
@@ -200,7 +200,7 @@ const ProjectActionButtons: React.FunctionComponent<
     });
   }
 
-  if (configs.length && themes.length > 0) {
+  if (channels.length && themes.length > 0) {
     menuItems.push({
       icon: <EmailOutlined />,
       label: projectMessages.createButton.createEmail(),
@@ -209,7 +209,7 @@ const ProjectActionButtons: React.FunctionComponent<
         try {
           await createEmail({
             campaign_id: projectId,
-            config_id: configs[0].id,
+            config_id: channels[0].id,
             theme_id: themes[0].id,
             title: projectMessages.form.createEmail.newEmail(),
           });

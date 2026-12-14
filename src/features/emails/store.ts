@@ -4,18 +4,20 @@ import {
   DeliveryLogRecipient,
   EmailInsights,
   EmailTheme,
-  ZetkinEmailChannel,
+  ZetkinChannel,
   ZetkinEmailStats,
 } from './types';
 import {
   RemoteItem,
   remoteItem,
+  remoteItemDeleted,
+  remoteItemUpdated,
   RemoteList,
   remoteList,
   remoteListLoad,
   remoteListLoaded,
 } from 'utils/storeUtils';
-import { ZetkinEmail, ZetkinEmailConfig, ZetkinLink } from 'utils/types/zetkin';
+import { ZetkinEmail, ZetkinLink } from 'utils/types/zetkin';
 
 type SerializedError = {
   message: string;
@@ -23,8 +25,7 @@ type SerializedError = {
 };
 
 export interface EmailStoreSlice {
-  channelList: RemoteList<ZetkinEmailChannel>;
-  configList: RemoteList<ZetkinEmailConfig>;
+  activeChannelsList: RemoteList<ZetkinChannel>;
   emailList: RemoteList<ZetkinEmail>;
   themeList: RemoteList<EmailTheme>;
   linksByEmailId: Record<number, RemoteList<ZetkinLink>>;
@@ -37,8 +38,7 @@ export interface EmailStoreSlice {
 }
 
 const initialState: EmailStoreSlice = {
-  channelList: remoteList(),
-  configList: remoteList(),
+  activeChannelsList: remoteList(),
   emailList: remoteList(),
   insightsByEmailId: {},
   linksByEmailId: {},
@@ -54,31 +54,45 @@ const emailsSlice = createSlice({
   initialState,
   name: 'emails',
   reducers: {
-    channelsError: (state, action: PayloadAction<string>) => {
-      state.channelList.error = action.payload;
-      state.channelList.isLoading = false;
-      state.channelList.loaded = new Date().toISOString();
+    activeChannelsError: (state, action: PayloadAction<string>) => {
+      state.activeChannelsList.error = action.payload;
+      state.activeChannelsList.isLoading = false;
+      state.activeChannelsList.loaded = new Date().toISOString();
     },
-    channelsLoad: (state) => {
-      remoteListLoad(state.channelList);
+    activeChannelsLoad: (state) => {
+      state.activeChannelsList.isLoading = true;
     },
-    channelsLoaded: (state, action: PayloadAction<ZetkinEmailChannel[]>) => {
-      state.channelList = remoteListLoaded(action.payload);
+    activeChannelsLoaded: (state, action: PayloadAction<ZetkinChannel[]>) => {
+      state.activeChannelsList = remoteList(action.payload);
+      state.activeChannelsList.loaded = new Date().toISOString();
     },
-    configCreate: (state) => {
-      state.configList.isLoading = true;
+    channelCreate: (state) => {
+      state.activeChannelsList.isLoading = true;
     },
-    configCreated: (state, action: PayloadAction<ZetkinEmailConfig>) => {
-      const config = action.payload;
-      state.configList.isLoading = false;
-      state.configList.items.push(remoteItem(config.id, { data: config }));
+    channelCreateError: (state) => {
+      state.activeChannelsList.isLoading = false;
     },
-    configsLoad: (state) => {
-      state.configList.isLoading = true;
+    channelCreated: (state, action: PayloadAction<ZetkinChannel>) => {
+      const channel = action.payload;
+      state.activeChannelsList.isLoading = false;
+      state.activeChannelsList.items.push(
+        remoteItem(channel.id, { data: channel })
+      );
     },
-    configsLoaded: (state, action: PayloadAction<ZetkinEmailConfig[]>) => {
-      state.configList = remoteList(action.payload);
-      state.configList.loaded = new Date().toISOString();
+    channelUpdate: (state) => {
+      state.activeChannelsList.isLoading = true;
+    },
+    channelUpdateError: (state) => {
+      state.activeChannelsList.isLoading = false;
+    },
+    channelUpdated: (state, action: PayloadAction<ZetkinChannel>) => {
+      const channel = action.payload;
+      if (channel.archived_status === 'archived') {
+        remoteItemDeleted(state.activeChannelsList, channel.id);
+        return;
+      }
+
+      remoteItemUpdated(state.activeChannelsList, channel);
     },
     emailCreate: (state) => {
       state.emailList.isLoading = true;
@@ -356,13 +370,15 @@ const emailsSlice = createSlice({
 
 export default emailsSlice;
 export const {
-  channelsError,
-  channelsLoad,
-  channelsLoaded,
-  configCreate,
-  configCreated,
-  configsLoad,
-  configsLoaded,
+  channelCreate,
+  channelCreateError,
+  channelCreated,
+  activeChannelsLoad,
+  activeChannelsError,
+  activeChannelsLoaded,
+  channelUpdate,
+  channelUpdateError,
+  channelUpdated,
   emailCreate,
   emailCreated,
   emailCreatedNoRedirect,

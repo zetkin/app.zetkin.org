@@ -9,8 +9,8 @@ import {
 } from 'features/smartSearch/components/types';
 import messageIds from 'features/smartSearch/l10n/messageIds';
 import UnderlinedMsg from '../../UnderlinedMsg';
-import useEmailChannels from 'features/emails/hooks/useEmailChannels';
-import { ZetkinEmailChannel } from 'features/emails/types';
+import useChannels from 'features/emails/hooks/useChannels';
+import { ZetkinChannel } from 'features/emails/types';
 
 const localMessageIds = messageIds.filters.channelSubscription;
 
@@ -22,7 +22,7 @@ const DisplayChannelSubscription = ({
   filter,
 }: DisplayChannelSubscriptionProps): JSX.Element => {
   const { orgId } = useNumericRouteParams();
-  const channels = useEmailChannels(orgId).data || [];
+  const channels = useChannels(orgId).data || [];
   const op = filter.op || OPERATION.ADD;
   const channelIds = filter.config.channels || [];
   const scope = channelIds.length
@@ -35,13 +35,10 @@ const DisplayChannelSubscription = ({
       ? 'notSubscribed'
       : 'subscribed';
 
-  const selectedChannels = channelIds.reduce(
-    (acc: ZetkinEmailChannel[], id) => {
-      const channel = channels.find((channel) => channel.id === id);
-      return channel ? acc.concat(channel) : acc;
-    },
-    []
-  );
+  const selectedChannels = channelIds.reduce((acc: ZetkinChannel[], id) => {
+    const channel = channels.find((channel) => channel.id === id);
+    return channel ? acc.concat(channel) : acc;
+  }, []);
 
   return (
     <Msg
