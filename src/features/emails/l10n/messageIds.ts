@@ -10,6 +10,9 @@ export default makeMessages('feat.emails', {
     title: m('Blocked'),
     unsubscribed: m('Unsubscribed'),
   },
+  channels: {
+    title: m(''),
+  },
   deliveryLog: {
     columns: {
       datetime: m('Time'),
@@ -210,8 +213,8 @@ export default makeMessages('feat.emails', {
     missingEmailsDescription: m<{ numPeople: number }>(
       'There {numPeople, plural, one {is a person} other {are people}} with a missing email address in the target group. If you resolve it they will be included in the target group.'
     ),
+    readySubtitle: m('Targets currently available for delivery'),
     sentSubtitle: m('Targets that were available for delivery'),
-    subtitle: m('Targets currently available for delivery'),
     title: m('Ready'),
   },
   state: {
