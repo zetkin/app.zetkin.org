@@ -262,9 +262,12 @@ export default makeMessages('feat.emails', {
       ),
     },
     title: m('Targets'),
-    unlockAlert: m(
-      'Unlocking may add or remove people from the target group depending on what results the Smart Search will produce.'
-    ),
+    unlockAlert: {
+      description: m(
+        'Unlocking may add or remove people from the target group depending on what results the Smart Search will produce.'
+      ),
+      title: m('Targets are locked'),
+    },
     unlockButton: m('Unlock'),
     viewButton: m('View target group'),
   },

@@ -77,7 +77,11 @@ const EmailTargets: FC<EmailTargetsProps> = ({
         >
           <ZUIText>{getSubtitle()}</ZUIText>
           {targetedAndLocked && state != EmailState.SCHEDULED && (
-            <ZUIAlert severity="info" title={messages.targets.unlockAlert()} />
+            <ZUIAlert
+              description={messages.targets.unlockAlert.description()}
+              severity="info"
+              title={messages.targets.unlockAlert.title()}
+            />
           )}
           <Box alignItems="center" display="flex" gap={1} pt={1}>
             {notTargeted && (
@@ -116,24 +120,26 @@ const EmailTargets: FC<EmailTargetsProps> = ({
                 />
               </Box>
             )}
-            <ZUIButton
-              disabled={
-                readyTargets === 0 ||
-                state === EmailState.SCHEDULED ||
-                state === EmailState.SENT
-              }
-              isLoading={isLoading}
-              label={
-                isLocked
-                  ? messages.targets.unlockButton()
-                  : messages.targets.lockButton()
-              }
-              onClick={onToggleLocked}
-              startIcon={isLocked ? LockOpen : Lock}
-              variant={targetedNotLocked ? 'primary' : 'secondary'}
-            />
           </Box>
         </Box>
+      )}
+      renderRightHeaderContent={() => (
+        <ZUIButton
+          disabled={
+            readyTargets === 0 ||
+            state === EmailState.SCHEDULED ||
+            state === EmailState.SENT
+          }
+          isLoading={isLoading}
+          label={
+            isLocked
+              ? messages.targets.unlockButton()
+              : messages.targets.lockButton()
+          }
+          onClick={onToggleLocked}
+          startIcon={isLocked ? LockOpen : Lock}
+          variant={targetedNotLocked ? 'primary' : 'secondary'}
+        />
       )}
       title={messages.targets.title()}
     />
