@@ -4,17 +4,19 @@ import { MailOutline, Notifications, VolumeOff } from '@mui/icons-material';
 
 import ZUIIcon from '../../../zui/components/ZUIIcon';
 import ZUISwitch from '../../../zui/components/ZUISwitch';
-import { ZetkinEmailChannelPreference } from 'features/emails/types';
+import { ZetkinChannelPreference } from 'features/emails/types';
 import useEmailChannel from 'features/emails/hooks/useEmailChannel';
 import ZUIFuture from 'zui/ZUIFuture';
+import { useMessages } from 'core/i18n';
+import messageIds from '../l10n/messageIds';
 
 type Props = {
   onToggleChannelMuted: (
     channelId: number,
-    status: ZetkinEmailChannelPreference['status']
+    status: ZetkinChannelPreference['status']
   ) => void;
   orgId: number;
-  preferences: ZetkinEmailChannelPreference[];
+  preferences: ZetkinChannelPreference[];
 };
 
 type EmailChannelListItemProps = {
@@ -22,13 +24,13 @@ type EmailChannelListItemProps = {
   isLast: boolean;
   onToggleMuted: (
     id: number,
-    status: ZetkinEmailChannelPreference['status']
+    status: ZetkinChannelPreference['status']
   ) => void;
   orgId: number;
-  preference: ZetkinEmailChannelPreference;
+  preference: ZetkinChannelPreference;
 };
 
-const getStatusIcon = (status: ZetkinEmailChannelPreference['status']) => {
+const getStatusIcon = (status: ZetkinChannelPreference['status']) => {
   if (status === 'channel_muted') {
     return VolumeOff;
   } else if (status === 'subscribed') {
@@ -45,6 +47,7 @@ const EmailChannelListItem: FC<EmailChannelListItemProps> = ({
   orgId,
   preference,
 }) => {
+  const messages = useMessages(messageIds);
   //TODO: get this from the "related" from preferences,
   // not from individually fetching the channels one by one here
   const channelFuture = useEmailChannel(orgId, preference.channel_id);
@@ -68,10 +71,13 @@ const EmailChannelListItem: FC<EmailChannelListItemProps> = ({
           <ZUISwitch
             checked={preference.status !== 'channel_muted'}
             fullWidth
-            label={channel.title}
+            label={
+              channel.title ||
+              messages.emailPreferences.channels.untitledChannel()
+            }
             labelPlacement="start"
             onChange={(checked) => {
-              let status: ZetkinEmailChannelPreference['status'];
+              let status: ZetkinChannelPreference['status'];
               if (checked) {
                 status = preference.subscribed ? 'subscribed' : null;
               } else {

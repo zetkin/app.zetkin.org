@@ -45,6 +45,7 @@ export default makeMessages('feat.profile', {
         subscribed: m('Subscribed'),
       },
       title: m('Channels'),
+      untitledChannel: m('Untitled channel'),
     },
     error: {
       description: m(

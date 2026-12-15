@@ -4,9 +4,12 @@ import { useMediaQuery, useTheme } from '@mui/material';
 import { ZUISize } from '../types';
 import MobileModal from './MobileModal';
 import DesktopModal from './DesktopModal';
+import { ZUIButtonVariant } from 'zui/components/ZUIButton';
 
 type ButtonBase = {
+  disabled?: boolean;
   label: string;
+  variant?: ZUIButtonVariant;
 };
 
 type OnClickButton = ButtonBase & {

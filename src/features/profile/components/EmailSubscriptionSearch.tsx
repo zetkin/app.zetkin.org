@@ -17,19 +17,16 @@ import { FC, useMemo, useState } from 'react';
 
 import ZUIButton from 'zui/components/ZUIButton';
 import ZUITextField from 'zui/components/ZUITextField';
-import {
-  ZetkinEmailChannel,
-  ZetkinEmailChannelPreference,
-} from 'features/emails/types';
+import { ZetkinChannel, ZetkinChannelPreference } from 'features/emails/types';
 import ZUIIcon from 'zui/components/ZUIIcon';
 import ZUIText from 'zui/components/ZUIText';
 import messageIds from '../l10n/messageIds';
 import { Msg, useMessages } from 'core/i18n';
 
 type Props = {
-  allChannels: ZetkinEmailChannel[];
+  allChannels: ZetkinChannel[];
   onSubscribeToChannel: (id: number) => void;
-  preferences: ZetkinEmailChannelPreference[];
+  preferences: ZetkinChannelPreference[];
 };
 
 const EmailSubscriptionSearch: FC<Props> = ({

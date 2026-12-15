@@ -12,7 +12,7 @@ import ZUISection from 'zui/components/ZUISection';
 import ZUIText from 'zui/components/ZUIText';
 import { ZetkinOrganization, ZetkinPerson } from 'utils/types/zetkin';
 import {
-  ZetkinEmailChannelPreference,
+  ZetkinChannelPreference,
   ZetkinEmailOrgPreference,
 } from 'features/emails/types';
 import usePersonEmailChannelPreferences from 'features/emails/hooks/usePersonEmailChannelPreferences';
@@ -22,8 +22,8 @@ import EmailChannelList from 'features/profile/components/EmailChannelList';
 import useOrganization from 'features/organizations/hooks/useOrganization';
 import ZUIDivider from 'zui/components/ZUIDivider';
 import ZUIIcon from 'zui/components/ZUIIcon';
-import useAllOrgEmailChannels from 'features/emails/hooks/useAllOrgEmailChannels';
 import EmailSubscriptionSearch from './EmailSubscriptionSearch';
+import useChannels from 'features/emails/hooks/useChannels';
 
 type Props = {
   orgId: number;
@@ -90,7 +90,7 @@ const PersonEmailPreferencesCard: FC<Props> = ({ orgId, person }) => {
 };
 
 type EmailPreferencesSectionProps = {
-  channelPreferences: ZetkinEmailChannelPreference[];
+  channelPreferences: ZetkinChannelPreference[];
   orgPreferences: ZetkinEmailOrgPreference;
   organization: ZetkinOrganization;
   person: ZetkinPerson;
@@ -103,7 +103,7 @@ const EmailPreferencesSection: FC<EmailPreferencesSectionProps> = ({
   orgPreferences,
 }) => {
   const messages = useMessages(messageIds);
-  const allOrgChannels = useAllOrgEmailChannels(organization.id).data || [];
+  const allOrgChannels = useChannels(organization.id).data || [];
   const toggleOrgMuted = usePersonOrgEmailPreferencesMutations(
     organization.id,
     person.id

@@ -16,7 +16,6 @@ import ZUIOrgLogoAvatar from 'zui/components/ZUIOrgLogoAvatar';
 import ZUIAlert from 'zui/components/ZUIAlert';
 import ZUIButton from 'zui/components/ZUIButton';
 import { useMessages } from 'core/i18n';
-import useAllOrgEmailChannels from 'features/emails/hooks/useAllOrgEmailChannels';
 import EmailChannelList from 'features/profile/components/EmailChannelList';
 import ZUIFutures from 'zui/ZUIFutures';
 import messageIds from '../l10n/messageIds';
@@ -28,6 +27,7 @@ import useMyEmailOrgPreferences from 'features/emails/hooks/useMyEmailOrgPrefere
 import ZUILink from 'zui/components/ZUILink';
 import useMyEmailOrgPreferencesMutations from 'features/emails/hooks/useMyEmailOrgPreferencesMutations';
 import useMyEmailChannelPreferencesMutations from 'features/emails/hooks/useMyEmailChannelPreferencesMutations';
+import useChannels from 'features/emails/hooks/useChannels';
 
 type Props = {
   organization: ZetkinOrganization;
@@ -35,7 +35,7 @@ type Props = {
 
 const SubscriptionsManagementPage: FC<Props> = ({ organization }) => {
   const messages = useMessages(messageIds);
-  const allOrgChannelsFuture = useAllOrgEmailChannels(organization.id);
+  const allOrgChannelsFuture = useChannels(organization.id);
   const toggleOrgMuted = useMyEmailOrgPreferencesMutations(organization.id);
   const updatePreferenceStatus = useMyEmailChannelPreferencesMutations(
     organization.id
