@@ -18,7 +18,6 @@ import ZUIButton from 'zui/components/ZUIButton';
 import { useMessages } from 'core/i18n';
 import useAllOrgEmailChannels from 'features/emails/hooks/useAllOrgEmailChannels';
 import EmailChannelList from 'features/profile/components/EmailChannelList';
-import usePersonEmailChannelPreferencesMutations from 'features/emails/hooks/usePersonEmailChannelPreferencesMutations';
 import ZUIFutures from 'zui/ZUIFutures';
 import messageIds from '../l10n/messageIds';
 import mockPerson from 'utils/testing/mocks/mockPerson';
@@ -28,6 +27,7 @@ import useMyEmailChannelPreferences from 'features/emails/hooks/useMyEmailChanne
 import useMyEmailOrgPreferences from 'features/emails/hooks/useMyEmailOrgPreferences';
 import ZUILink from 'zui/components/ZUILink';
 import useMyEmailOrgPreferencesMutations from 'features/emails/hooks/useMyEmailOrgPreferencesMutations';
+import useMyEmailChannelPreferencesMutations from 'features/emails/hooks/useMyEmailChannelPreferencesMutations';
 
 type Props = {
   organization: ZetkinOrganization;
@@ -37,9 +37,8 @@ const SubscriptionsManagementPage: FC<Props> = ({ organization }) => {
   const messages = useMessages(messageIds);
   const allOrgChannelsFuture = useAllOrgEmailChannels(organization.id);
   const toggleOrgMuted = useMyEmailOrgPreferencesMutations(organization.id);
-  const updatePreferenceStatus = usePersonEmailChannelPreferencesMutations(
-    organization.id,
-    2
+  const updatePreferenceStatus = useMyEmailChannelPreferencesMutations(
+    organization.id
   );
 
   const person = mockPerson();
@@ -261,7 +260,10 @@ const SubscriptionsManagementPage: FC<Props> = ({ organization }) => {
                                 <ZUIButton
                                   label={messages.subscriptionManagement.addSubscription.listItem.subscribeButton()}
                                   onClick={() => {
-                                    //TODO: Subscribe to the channel
+                                    updatePreferenceStatus(
+                                      channel.id,
+                                      'subscribed'
+                                    );
                                   }}
                                   startIcon={Notifications}
                                   variant="secondary"

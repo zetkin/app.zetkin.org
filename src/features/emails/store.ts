@@ -226,6 +226,17 @@ const emailsSlice = createSlice({
         loaded: new Date().toISOString(),
       });
     },
+    myChannelPreferenceUpdated: (
+      state,
+      action: PayloadAction<[number, ZetkinEmailChannelPreference]>
+    ) => {
+      // TODO
+      const [orgId, prefs] = action.payload;
+      remoteItemUpdated(state.myChannelPreferencesByOrgId[orgId], {
+        id: prefs.channel_id,
+        ...prefs,
+      });
+    },
     myChannelPreferencesError: (
       state,
       action: PayloadAction<[number, string]>
@@ -539,6 +550,7 @@ export const {
   personOrgEmailPreferencesError,
   personOrgEmailPreferencesLoad,
   personOrgEmailPreferencesLoaded,
+  myChannelPreferenceUpdated,
   myOrgPreferencesError,
   myOrgPreferencesLoad,
   myOrgPreferencesLoaded,
