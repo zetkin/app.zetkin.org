@@ -24,7 +24,7 @@ const MyOrgsListItem: FC<Props> = ({ membership }) => {
       <ZUIButton
         key="unfollow"
         isLoading={followLoading}
-        label={messages.myOrgs.unfollowButton()}
+        label={messages.myOrgs.connected.unfollowButton()}
         onClick={async () => {
           setFollowLoading(true);
           await unfollowOrg();
@@ -38,7 +38,7 @@ const MyOrgsListItem: FC<Props> = ({ membership }) => {
       <ZUIButton
         key="follow"
         isLoading={followLoading}
-        label={messages.myOrgs.followButton()}
+        label={messages.myOrgs.connected.followButton()}
         onClick={async () => {
           setFollowLoading(true);
           await followOrg(membership);
@@ -54,11 +54,20 @@ const MyOrgsListItem: FC<Props> = ({ membership }) => {
       <ZUIButton
         key="organize"
         href={`/organize/${organization.id}`}
-        label={messages.myOrgs.organizeButton()}
+        label={messages.myOrgs.connected.organizeButton()}
         variant="tertiary"
       />
     );
   }
+
+  actions.push(
+    <ZUIButton
+      key="emailSettings"
+      href={`/o/${organization.id}/subscriptions`}
+      label={messages.myOrgs.manageEmailSettingsButton()}
+      variant="tertiary"
+    />
+  );
 
   return (
     <ZUIItemCard

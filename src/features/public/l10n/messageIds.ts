@@ -85,6 +85,61 @@ export default makeMessages('feat.home', {
       },
     },
   },
+  subscriptionManagement: {
+    addSubscription: {
+      button: m('Add subscription'),
+      listItem: {
+        alreadySubscribed: m('Subscribed'),
+        subscribeButton: m('Subscribe'),
+      },
+      noMatchesMessage: m<{ search: string }>('No channels matched {search}'),
+      searchInputLabel: m('Filter by channel name'),
+    },
+    channels: {
+      description: m(
+        'Mute a channel to stop receiving mass emails sent through it.'
+      ),
+      empty: m(
+        'You have not received emails from any channels yet. You can add a subscription to make sure you will receive email from that channel in the future.'
+      ),
+      status: {
+        muted: m('Muted'),
+        notSubscribed: m('Not subscribed'),
+        subscribed: m('Subscribed'),
+      },
+      title: m('Channels'),
+    },
+    error: {
+      description: m(
+        'Try reloading the page. If this error keeps happening, contact support.'
+      ),
+      title: m('Something went wrong loading the email channels'),
+    },
+    muteAll: {
+      button: m('Mute all'),
+      description: m(
+        'You will still receive reminders and other emails sent specifically to you as part of work you do in the organization.'
+      ),
+      title: m('Mute all channels'),
+    },
+    orgMuted: {
+      button: m('Unmute'),
+      description: m<{ orgName: string }>(
+        'You will not receive mass emails from {orgName} while it is muted. You will still receive reminders and other emails sent specifically to you as part of work you do in {orgName}.'
+      ),
+      title: m<{ orgName: string }>('{orgName} is muted'),
+    },
+    subscribe: {
+      button: m('Subscribe'),
+    },
+    subscriptions: {
+      description: m(
+        'Subscribe to a channel if you want to receive emails sent through it.'
+      ),
+      title: m('Available channels'),
+    },
+    title: m('Email settings'),
+  },
   subscriptionTokenRequest: {
     emailInputLabel: m('Email'),
     emailValidationError: m('Email is invalid'),

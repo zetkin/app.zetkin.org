@@ -37,6 +37,7 @@ import SmokeJoinForm from '../../mockData/orgs/KPD/joinForms/SmokeJoinForm';
 import SmokeLocation from '../../mockData/orgs/KPD/areas/SmokeLocation';
 import SpeakToFriend from '../../mockData/orgs/KPD/projects/ReferendumSignatures/tasks/SpeakToFriend';
 import WelcomeNewMembers from '../../mockData/orgs/KPD/projects/WelcomeNewMembers';
+import { ClaraEmailPreferences } from '../../mockData/orgs/KPD/email/ClarasEmailPreferences';
 import SmokeChannel from '../../mockData/orgs/KPD/projects/ReferendumSignatures/emails/SmokeChannel';
 
 const SESSION_PASSWORD = 'thisispasswordandshouldbelongerthan32characters';
@@ -545,6 +546,15 @@ export function setupSmokeApiMocks(moxy: NextWorkerFixtures['moxy']) {
         num_visits: 0,
       },
     },
+  });
+  moxy.setMock('/v2/orgs/1/people/1/email_preferences', 'get', {
+    data: { data: ClaraEmailPreferences },
+  });
+  moxy.setMock('/v2/orgs/1/people/1/email_preferences/channels', 'get', {
+    data: { data: [] },
+  });
+  moxy.setMock('/v2/orgs/1/people/1/email_preferences/channels/1', 'get', {
+    data: { data: SmokeChannel },
   });
   moxy.setMock('/v2/orgs/1/channels', 'get', {
     data: {

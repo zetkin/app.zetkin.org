@@ -250,6 +250,36 @@ export type ZetkinEmailStats = {
   num_target_matches: number;
 };
 
+export type ZetkinChannelPreference = {
+  channel_id: number;
+  last_received: string | null;
+  muted: string | null; //Time muted, in ISO
+  muted_by_user_id: number | null;
+  status: 'channel_muted' | 'subscribed' | null;
+  subscribed: string | null;
+  subscribed_by_user_id: number | null;
+};
+
+export type ZetkinEmailOrgPreference = {
+  org_id: number;
+  org_muted: string;
+  org_muted_by_user_id: number;
+  org_status: 'muted' | 'unmuted';
+};
+
+export type ZetkinEmailOrgPreferencePatchBody = Pick<
+  ZetkinEmailOrgPreference,
+  'org_status'
+>;
+
+export type EmailOrgPreferenceWithId = ZetkinEmailOrgPreference & {
+  id: number;
+};
+
+export type EmailChannelPreferenceWithId = ZetkinChannelPreference & {
+  id: number;
+};
+
 export const zetkinChannelPublishedStatuses = [
   'public',
   'recipient_only',

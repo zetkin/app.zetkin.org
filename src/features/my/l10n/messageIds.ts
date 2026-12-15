@@ -50,9 +50,19 @@ export default makeMessages('feat.home', {
     privacyPolicy: m('Privacy policy'),
   },
   myOrgs: {
-    followButton: m('Follow'),
-    organizeButton: m('Organize'),
-    unfollowButton: m('Unfollow'),
+    connected: {
+      followButton: m('Follow'),
+      label: m('Connected to'),
+      organizeButton: m('Organize'),
+      unfollowButton: m('Unfollow'),
+    },
+    manageEmailSettingsButton: m('Email preferences'),
+    notYetConnected: {
+      connectButton: m('Connect'),
+      label: m(
+        'Not connected to yet (these organizations have sent emails to you)'
+      ),
+    },
   },
   settings: {
     accountSettings: {
@@ -78,6 +88,13 @@ export default makeMessages('feat.home', {
         label: m('Language'),
         saveButton: m('Save & reload'),
       },
+    },
+    email: {
+      description: m<{ link: JSX.Element }>(
+        'To see and adjust what emails you receive, go to the {link} and manage your email preferences per organization.'
+      ),
+      link: m('My Organizations tab'),
+      title: m('Email subscriptions'),
     },
   },
   tabs: {

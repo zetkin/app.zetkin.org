@@ -8,6 +8,7 @@ import { ZetkinOrganization, ZetkinUser } from 'utils/types/zetkin';
 import SubscriptionsTokenRequestPage from 'features/public/pages/SubscriptionsTokenRequestPage';
 import { AppSession } from 'utils/types';
 import requiredEnvVar from 'utils/requiredEnvVar';
+import SubscriptionsManagementPage from 'features/public/pages/SubscriptionsManagementPage';
 
 type PageProps = {
   params: {
@@ -44,9 +45,10 @@ export default async function Page({ params }: PageProps) {
     return notFound();
   }
 
+  //Behöver kolla något annat här än "user"
   if (!user) {
     return <SubscriptionsTokenRequestPage org={org} />;
   }
 
-  return null;
+  return <SubscriptionsManagementPage organization={org} />;
 }
