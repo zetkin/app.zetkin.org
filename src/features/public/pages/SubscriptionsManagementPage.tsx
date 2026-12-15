@@ -89,6 +89,13 @@ const SubscriptionsManagementPage: FC<Props> = ({ organization }) => {
             const orgMuted = currentOrgPreference?.org_status === 'muted';
             const hasChannels = channelPreferences.length > 0;
 
+            const orgChannelsWithoutRelationship = allOrgChannels.filter(
+              (channel) =>
+                channelPreferences.every(
+                  (pref) => pref.channel_id != channel.id
+                )
+            );
+
             if (orgMuted) {
               return (
                 <ZUISection
@@ -220,7 +227,7 @@ const SubscriptionsManagementPage: FC<Props> = ({ organization }) => {
                         </Box>
                         <ZUIDivider />
                         <List sx={{ paddingY: 0 }}>
-                          {allOrgChannels.map((channel) => (
+                          {orgChannelsWithoutRelationship.map((channel) => (
                             <ListItem
                               key={channel.id}
                               divider
