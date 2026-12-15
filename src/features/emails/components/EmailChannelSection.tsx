@@ -9,13 +9,15 @@ import useChannels from '../hooks/useChannels';
 import { ZetkinEmail } from 'utils/types/zetkin';
 import { useMessages } from 'core/i18n';
 import messageIds from '../l10n/messageIds';
+import { EmailState } from '../hooks/useEmailState';
 
 type Props = {
   email: ZetkinEmail;
   onChangeChannel: (channelId: number) => void;
+  state: EmailState;
 };
 
-const EmailChannelSection: FC<Props> = ({ email, onChangeChannel }) => {
+const EmailChannelSection: FC<Props> = ({ email, onChangeChannel, state }) => {
   const messages = useMessages(messageIds);
   const [channelMenuAnchorEl, setChannelMenuAnchorEl] =
     useState<HTMLButtonElement | null>(null);
@@ -34,6 +36,9 @@ const EmailChannelSection: FC<Props> = ({ email, onChangeChannel }) => {
         )}
         renderRightHeaderContent={() => (
           <ZUIButton
+            disabled={
+              state === EmailState.SCHEDULED || state === EmailState.SENT
+            }
             endIcon={ExpandMore}
             label={messages.channels.changeButton()}
             onClick={(ev) => setChannelMenuAnchorEl(ev.currentTarget)}

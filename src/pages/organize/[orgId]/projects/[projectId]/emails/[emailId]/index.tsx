@@ -90,6 +90,7 @@ const EmailPage: PageWithLayout = () => {
                     ],
                   });
                 }}
+                state={emailState}
               />
             </Grid>
             <Grid size={{ md: 4.5 }}>
