@@ -56,9 +56,9 @@ export interface EmailStoreSlice {
 }
 
 const initialState: EmailStoreSlice = {
+  activeChannelsList: remoteList(),
   channelPreferencesByPersonId: {},
   channelsById: {},
-  activeChannelsList: remoteList(),
   emailList: remoteList(),
   insightsByEmailId: {},
   linksByEmailId: {},
@@ -77,18 +77,6 @@ const emailsSlice = createSlice({
   initialState,
   name: 'emails',
   reducers: {
-    channelLoad: (state, action: PayloadAction<number>) => {
-      const channelId = action.payload;
-      state.channelsById[channelId] ||= remoteItem(channelId);
-      state.channelsById[channelId].isLoading = true;
-    },
-    channelLoaded: (state, action: PayloadAction<ZetkinChannel>) => {
-      const channel = action.payload;
-
-      state.channelsById[channel.id] ||= remoteItem(channel.id);
-      state.channelsById[channel.id].data = channel;
-      state.channelsById[channel.id].loaded = new Date().toISOString();
-    },
     activeChannelsError: (state, action: PayloadAction<string>) => {
       state.activeChannelsList.error = action.payload;
       state.activeChannelsList.isLoading = false;
@@ -113,6 +101,18 @@ const emailsSlice = createSlice({
       state.activeChannelsList.items.push(
         remoteItem(channel.id, { data: channel })
       );
+    },
+    channelLoad: (state, action: PayloadAction<number>) => {
+      const channelId = action.payload;
+      state.channelsById[channelId] ||= remoteItem(channelId);
+      state.channelsById[channelId].isLoading = true;
+    },
+    channelLoaded: (state, action: PayloadAction<ZetkinChannel>) => {
+      const channel = action.payload;
+
+      state.channelsById[channel.id] ||= remoteItem(channel.id);
+      state.channelsById[channel.id].data = channel;
+      state.channelsById[channel.id].loaded = new Date().toISOString();
     },
     channelUpdate: (state) => {
       state.activeChannelsList.isLoading = true;
