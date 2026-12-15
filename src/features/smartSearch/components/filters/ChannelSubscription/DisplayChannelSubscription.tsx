@@ -1,6 +1,6 @@
 import { Box, Chip } from '@mui/material';
 
-import { Msg } from 'core/i18n';
+import { Msg, useMessages } from 'core/i18n';
 import { useNumericRouteParams } from 'core/hooks';
 import {
   ChannelSubscriptionFilterConfig,
@@ -21,6 +21,7 @@ interface DisplayChannelSubscriptionProps {
 const DisplayChannelSubscription = ({
   filter,
 }: DisplayChannelSubscriptionProps): JSX.Element => {
+  const messages = useMessages(localMessageIds);
   const { orgId } = useNumericRouteParams();
   const channels = useChannels(orgId).data || [];
   const op = filter.op || OPERATION.ADD;
@@ -58,7 +59,7 @@ const DisplayChannelSubscription = ({
               {selectedChannels.map((channel) => (
                 <Chip
                   key={channel.id}
-                  label={channel.sender_name}
+                  label={channel.title || messages.untitledChannel()}
                   size="small"
                   variant="outlined"
                 />

@@ -14,7 +14,7 @@ import {
   ZetkinSmartSearchFilter,
 } from 'features/smartSearch/components/types';
 import messageIds from 'features/smartSearch/l10n/messageIds';
-import { Msg } from 'core/i18n';
+import { Msg, useMessages } from 'core/i18n';
 import { ZetkinChannel } from 'features/emails/types';
 import useChannels from 'features/emails/hooks/useChannels';
 
@@ -47,6 +47,7 @@ const ChannelSubscription = ({
   onCancel,
   onSubmit,
 }: ChannelSubscriptionProps): JSX.Element => {
+  const messages = useMessages(localMessageIds);
   const { orgId } = useNumericRouteParams();
   const channels = useChannels(orgId).data || [];
   const { filter, setConfig, setOp } =
@@ -110,7 +111,7 @@ const ChannelSubscription = ({
         {selectedChannels.map((channel) => (
           <Chip
             key={channel.id}
-            label={channel.sender_name}
+            label={channel.title || messages.untitledChannel()}
             onDelete={() => handleChannelDelete(channel)}
             size="small"
             variant="outlined"
@@ -124,11 +125,11 @@ const ChannelSubscription = ({
           onChange={(_, value) => handleChannelChange(value)}
           options={channels.map((channel) => ({
             id: channel.id,
-            title: channel.sender_name,
+            title: channel.title || messages.untitledChannel(),
           }))}
           value={selectedChannels.map((channel) => ({
             id: channel.id,
-            title: channel.sender_name,
+            title: channel.title || messages.untitledChannel(),
           }))}
         />
       </Box>
