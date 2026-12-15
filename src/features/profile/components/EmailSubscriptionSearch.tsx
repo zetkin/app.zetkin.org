@@ -19,7 +19,7 @@ import ZUIButton from 'zui/components/ZUIButton';
 import ZUITextField from 'zui/components/ZUITextField';
 import {
   ZetkinEmailChannel,
-  ZetkinPersonEmailChannelPreference,
+  ZetkinEmailChannelPreference,
 } from 'features/emails/types';
 import ZUIIcon from 'zui/components/ZUIIcon';
 import ZUIText from 'zui/components/ZUIText';
@@ -29,7 +29,7 @@ import { Msg, useMessages } from 'core/i18n';
 type Props = {
   allChannels: ZetkinEmailChannel[];
   onSubscribeToChannel: (id: number) => void;
-  preferences: ZetkinPersonEmailChannelPreference[];
+  preferences: ZetkinEmailChannelPreference[];
 };
 
 const EmailSubscriptionSearch: FC<Props> = ({

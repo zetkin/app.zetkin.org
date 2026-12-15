@@ -254,6 +254,16 @@ const emailsSlice = createSlice({
         }))
       );
     },
+    myOrgPreferenceUpdated: (
+      state,
+      action: PayloadAction<ZetkinEmailOrgPreference>
+    ) => {
+      const orgPref = action.payload;
+      remoteItemUpdated(state.myOrgPreferenceList, {
+        id: orgPref.org_id,
+        ...orgPref,
+      });
+    },
     myOrgPreferencesError: (state, action: PayloadAction<unknown>) => {
       state.myOrgPreferenceList.isLoading = false;
       state.myOrgPreferenceList.loaded = new Date().toISOString();
@@ -532,6 +542,7 @@ export const {
   myOrgPreferencesError,
   myOrgPreferencesLoad,
   myOrgPreferencesLoaded,
+  myOrgPreferenceUpdated,
   myChannelPreferencesError,
   myChannelPreferencesLoad,
   myChannelPreferencesLoaded,

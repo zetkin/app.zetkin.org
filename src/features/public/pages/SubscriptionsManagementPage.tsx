@@ -17,7 +17,6 @@ import ZUIAlert from 'zui/components/ZUIAlert';
 import ZUIButton from 'zui/components/ZUIButton';
 import { useMessages } from 'core/i18n';
 import useAllOrgEmailChannels from 'features/emails/hooks/useAllOrgEmailChannels';
-import usePersonOrgEmailPreferencesMutations from 'features/emails/hooks/usePersonEmailPreferencesMutations';
 import EmailChannelList from 'features/profile/components/EmailChannelList';
 import usePersonEmailChannelPreferencesMutations from 'features/emails/hooks/usePersonEmailChannelPreferencesMutations';
 import ZUIFutures from 'zui/ZUIFutures';
@@ -28,6 +27,7 @@ import ZUIDivider from 'zui/components/ZUIDivider';
 import useMyEmailChannelPreferences from 'features/emails/hooks/useMyEmailChannelPreferences';
 import useMyEmailOrgPreferences from 'features/emails/hooks/useMyEmailOrgPreferences';
 import ZUILink from 'zui/components/ZUILink';
+import useMyEmailOrgPreferencesMutations from 'features/emails/hooks/useMyEmailOrgPreferencesMutations';
 
 type Props = {
   organization: ZetkinOrganization;
@@ -36,10 +36,7 @@ type Props = {
 const SubscriptionsManagementPage: FC<Props> = ({ organization }) => {
   const messages = useMessages(messageIds);
   const allOrgChannelsFuture = useAllOrgEmailChannels(organization.id);
-  const toggleOrgMuted = usePersonOrgEmailPreferencesMutations(
-    organization.id,
-    2
-  );
+  const toggleOrgMuted = useMyEmailOrgPreferencesMutations(organization.id);
   const updatePreferenceStatus = usePersonEmailChannelPreferencesMutations(
     organization.id,
     2
@@ -104,7 +101,7 @@ const SubscriptionsManagementPage: FC<Props> = ({ organization }) => {
                         onClick: async () => {
                           setIsLoadingOrgMuteStatus(true);
                           try {
-                            await toggleOrgMuted(false);
+                            await toggleOrgMuted('unmuted');
                           } catch {
                             //TODO: Display error message?
                           } finally {
@@ -191,7 +188,7 @@ const SubscriptionsManagementPage: FC<Props> = ({ organization }) => {
                             onClick={async () => {
                               setIsLoadingOrgMuteStatus(true);
                               try {
-                                await toggleOrgMuted(true);
+                                await toggleOrgMuted('muted');
                               } catch {
                                 //TODO: Display error message?
                               } finally {

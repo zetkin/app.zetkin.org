@@ -12,8 +12,8 @@ import ZUISection from 'zui/components/ZUISection';
 import ZUIText from 'zui/components/ZUIText';
 import { ZetkinOrganization, ZetkinPerson } from 'utils/types/zetkin';
 import {
-  ZetkinPersonEmailChannelPreference,
-  ZetkinPersonOrgEmailPreferences,
+  ZetkinEmailChannelPreference,
+  ZetkinEmailOrgPreference,
 } from 'features/emails/types';
 import usePersonEmailChannelPreferences from 'features/emails/hooks/usePersonEmailChannelPreferences';
 import ZUIFutures from 'zui/ZUIFutures';
@@ -90,8 +90,8 @@ const PersonEmailPreferencesCard: FC<Props> = ({ orgId, person }) => {
 };
 
 type EmailPreferencesSectionProps = {
-  channelPreferences: ZetkinPersonEmailChannelPreference[];
-  orgPreferences: ZetkinPersonOrgEmailPreferences;
+  channelPreferences: ZetkinEmailChannelPreference[];
+  orgPreferences: ZetkinEmailOrgPreference;
   organization: ZetkinOrganization;
   person: ZetkinPerson;
 };
