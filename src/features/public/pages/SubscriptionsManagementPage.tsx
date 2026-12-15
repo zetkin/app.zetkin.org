@@ -232,6 +232,7 @@ const SubscriptionsManagementPage: FC<Props> = ({ organization }) => {
                               key={channel.id}
                               divider
                               sx={{
+                                alignItems: 'flex-start',
                                 display: 'flex',
                                 flexDirection: 'column',
                                 paddingLeft: 0,
