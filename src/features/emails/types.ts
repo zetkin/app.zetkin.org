@@ -5,6 +5,7 @@ export enum BLOCK_TYPES {
   HEADER = 'header',
   LIBRARY_IMAGE = 'libraryImage',
   PARAGRAPH = 'paragraph',
+  SIGNATURE = 'signature',
 }
 
 export enum InlineNodeKind {
@@ -21,6 +22,7 @@ export enum BlockKind {
   HEADER = 'header',
   IMAGE = 'image',
   PARAGRAPH = 'paragraph',
+  SIGNATURE = 'signature',
 }
 
 export type StringNode = {
@@ -95,11 +97,25 @@ export type ParagraphBlock = {
   kind: BlockKind.PARAGRAPH;
 };
 
+export type SignatureData = {
+  email: string;
+  name: string;
+  organization?: string;
+  phone?: string;
+  title?: string;
+};
+
+export type SignatureBlock = {
+  data: SignatureData;
+  kind: BlockKind.SIGNATURE;
+};
+
 export type EmailContentBlock =
   | ButtonBlock
   | HeaderBlock
   | ImageBlock
-  | ParagraphBlock;
+  | ParagraphBlock
+  | SignatureBlock;
 
 export type EmailContent = {
   blocks: EmailContentBlock[];
@@ -110,6 +126,8 @@ export enum BlockProblem {
   DEFAULT_BUTTON_TEXT = 'defaultButtonText',
   BUTTON_TEXT_MISSING = 'buttonTextMissing',
   INVALID_LINK_URL = 'invalidLinkURL',
+  SIGNATURE_NAME_MISSING = 'signatureNameMissing',
+  INVALID_SIGNATURE_EMAIL = 'invalidSignatureEmail',
 }
 
 export enum DeliveryProblem {

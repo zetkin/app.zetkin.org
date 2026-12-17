@@ -35,6 +35,11 @@ export default function editorjsBlocksToZetkinBlocks(
         },
         kind: BlockKind.IMAGE,
       });
+    } else if (editorjsBlock.type === BLOCK_TYPES.SIGNATURE) {
+      zetkinBlocks.push({
+        data: editorjsBlock.data,
+        kind: BlockKind.SIGNATURE,
+      });
     } else if (editorjsBlock.type === BLOCK_TYPES.PARAGRAPH) {
       zetkinBlocks.push({
         data: {
