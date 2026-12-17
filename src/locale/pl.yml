@@ -1,0 +1,4490 @@
+glob:
+  accessLevels:
+    configure: Edycja i konfiguracja
+    edit: Edycja
+    readonly: Tylko odczyt
+  genderOptions:
+    f: Kobieta
+    m: Mężczyzna
+    o: Inna
+    unspecified: Nie podano
+  personFields:
+    alt_phone: Alternatywny numer telefonu
+    city: Miejscowość
+    co_address: Adres c/o
+    country: Kraj
+    email: E-mail
+    ext_id: Zewnętrzne ID
+    first_name: Imię
+    gender: Płeć
+    id: ID
+    is_user: Ma konto użytkownika
+    last_name: Nazwisko
+    phone: Numer telefonu
+    street_address: Adres
+    zip_code: Kod pocztowy
+  roles:
+    admin: Administrator
+    organizer: Organizator
+core:
+  err404:
+    assignmentNotFound: Nie znaleziono akcji
+    backToHomePage: Wróć na stronę główną
+    eventNotFound: Nie znaleziono wydarzenia
+    goToMyZetkin: Przejdź do strony Mój Zetkin
+    goToOrganization: Przejdź do organizacji
+    loggedInOrgText: Spróbuj znaleźć organizację na swojej liście organizacji.
+    loggedOutOrgText: Jeśli masz konto w Zetkin, możesz się zalogować i poszukać
+      organizacji na swojej liście organizacji.
+    orgNotFound: Nie znaleziono organizacji
+    pageNotFound: Nie znaleziono strony
+  home:
+    redirecting: Przekierowywanie…
+    welcome: Tu powstanie Zetkin
+  legacy:
+    continueButton: Przejdź do starszej wersji Zetkin
+    header: Trwa przekierowanie
+    info: Używasz przedpremierowej wersji Zetkin, która nie obsługuje tej funkcji.
+      Trwa przekierowanie do starszej wersji Zetkin, w której ta funkcja jest
+      dostępna.
+feat:
+  account:
+    lostPassword:
+      actions:
+        sendEmail: Wyślij e-mail
+        sendLink: Wyślij link ponownie
+        signIn: Zaloguj się
+      checkEmail: Sprawdź skrzynkę e-mail
+      description: Nie pamiętasz hasła do Zetkina? Podaj swój adres e-mail, a wyślemy
+        ci link, pod którym ustawisz nowe hasło.
+      descriptionCheck: Jeśli istnieje konto z tym adresem e-mail, instrukcje
+        resetowania hasła otrzymasz na {email}
+      emailFieldLabel: E-mail
+      errors:
+        alreadyLoggedIn:
+          description: Nie możesz zresetować hasła podczas aktywnej sesji.
+          title: Masz już aktywną sesję
+        invalidEmail: Podaj prawidłowy adres e-mail.
+        unknownError: Coś poszło nie tak. Spróbuj ponownie później.
+        unknownErrorTitle: Nieoczekiwany błąd
+      footer:
+        readPolicy: Przeczytaj naszą politykę prywatności
+      title: Odzyskaj dostęp do konta Zetkin
+    register:
+      actions:
+        createAccount: Utwórz konto
+      description: Zacznij organizować działania z Zetkin już teraz
+      error:
+        conflictError: Konto z tym adresem e-mail lub numerem telefonu już istnieje.
+        invalidParameter: Podaj prawidłowy adres e-mail i/lub numer telefonu.
+        phoneError: Podaj prawidłowy numer telefonu.
+        unknownError: Rejestracja nie powiodła się. Spróbuj ponownie później.
+      instructions: 'Wiadomość z instrukcjami została wysłana na adres '
+      labels:
+        checkBox: Wyrażam zgodę na przetwarzanie moich danych w celu prowadzenia konta
+          użytkownika w Zetkin
+        email: Adres e-mail
+        firstName: Imię
+        lastName: Nazwisko
+        mobile: Numer telefonu komórkowego
+        password: Hasło
+      title: Utwórz nowe konto
+      welcome: Witaj, {userName}
+    resetPassword:
+      actions:
+        labelPassword: Hasło
+        save: Zapisz hasło
+      description: Ustaw nowe hasło, którego chcesz od teraz używać. Musi mieć co
+        najmniej 6 znaków.
+      descriptionUpdated: Hasło zostało zmienione. Możesz zalogować się nowym hasłem.
+      error:
+        errorMessage: Coś poszło nie tak, spróbuj ponownie
+        title: Błąd
+      title: Resetowanie hasła
+      unexpectedError: Podczas resetowania hasła wystąpił nieoczekiwany błąd. Spróbuj ponownie.
+      validation: Hasło musi mieć co najmniej 6 znaków.
+    verify:
+      description: Potwierdź swój adres e-mail, aby dalej korzystać z Zetkin.
+        Wysłaliśmy link weryfikacyjny do twojej skrzynki. Jeśli go nie widzisz,
+        sprawdź folder ze spamem lub kliknij przycisk poniżej, aby wysłać go
+        ponownie.
+      error: Coś poszło nie tak. Nie udało się wysłać linku weryfikacyjnego.
+      sendVerification: Wyślij nowy link weryfikacyjny
+      success: Wysłano nową wiadomość z linkiem weryfikacyjnym
+      title: Potwierdź swój adres e-mail
+  areaAssignments:
+    default:
+      title: Akcja terenowa bez nazwy
+    instructions:
+      editor:
+        confirm: Czy chcesz odrzucić wszystkie niezapisane zmiany i wrócić do zapisanych
+          instrukcji?
+        editorPlaceholder: Dodaj instrukcje dla osób działających w terenie
+        revertLink: Przywrócić zapisaną wersję?
+        saveButton: Zapisz
+        savedMessage: Wszystko jest aktualne!
+        savingButton: Zapisywanie...
+        unsavedMessage: Masz niezapisane zmiany.
+      title: Instrukcje dla przypisanych osób
+    layout:
+      actions:
+        delete: Usuń
+        deleteWarningText: Czy na pewno chcesz usunąć „{title}”?
+        end: Zakończ akcję
+        start: Rozpocznij akcję
+      basicAssignmentStats:
+        areas: '{numAreas, plural, =0 {Brak obszarów} one {# obszar} few {# obszary}
+          many {# obszarów} other {# obszaru}}'
+        assignees: '{numAssignees, plural, =0 {Brak przypisanych osób} one {# przypisana
+          osoba} few {# przypisane osoby} many {# przypisanych osób} other {#
+          przypisanej osoby}}'
+      tabs:
+        instructions: Instrukcje
+        map: Mapa
+        overview: Przegląd
+        report: Raport
+    map:
+      areaInfo:
+        assignees:
+          add: Przypisz osobę
+          none: Brak przypisanych osób
+          title: Przypisane osoby
+        stats:
+          households: '{numHouseholds, plural, one {Odwiedzone gospodarstwo domowe} few
+            {Odwiedzone gospodarstwa domowe} many {Odwiedzonych gospodarstw
+            domowych} other {Odwiedzonego gospodarstwa domowego}}'
+          locations: '{numLocations, plural, one {Lokalizacja} few {Lokalizacje} many
+            {Lokalizacji} other {Lokalizacji}}'
+          successful: '{numSuccessfulVisits, plural, one {Udana wizyta} few {Udane wizyty}
+            many {Udanych wizyt} other {Udanej wizyty}}'
+      filter:
+        assignees:
+          assigned: Tylko przypisane obszary
+          label: Przypisane osoby
+          unassigned: Tylko nieprzypisane obszary
+        description: Określ, które obszary widzisz na mapie
+        header: Filtry
+        ungroupedTags: Tagi bez grupy
+      findArea:
+        filterPlaceHolder: Filtruj
+        title: Obszary
+      mapStyle:
+        area:
+          label: Kolor obszaru
+          options:
+            assignees: Przypisane osoby
+            outlined: Tylko obrys
+        title: Wizualizacja danych
+    overview:
+      empty:
+        description: Ta akcja nie została jeszcze zaplanowana
+        startPlanningButton: Zaplanuj teraz
+      progress:
+        headers:
+          households: Odwiedzone gospodarstwa domowe
+          locations: Odwiedzone lokalizacje
+          successful: Udane wizyty
+        statsTitle: Postęp
+    report:
+      card:
+        definesSuccess: Określa udaną wizytę
+        delete: Usuń
+        description: Brak opisu
+        question: Pytanie bez tytułu
+        tooltip: Aby je usunąć, najpierw utwórz nowe pytanie wyboru określające, czy
+          wizyta była udana.
+      dataCard:
+        header: Precyzja danych i prywatność
+        household: na gospodarstwo domowe (najdokładniej)
+        info: Zbieraj dane...
+        location: dla każdej lokalizacji (mniej dokładnie, więcej prywatności)
+        subheader: Wybór poziomu zapisu danych wymaga znalezienia równowagi między
+          dokładnością a prywatnością, odpowiedniej dla twoich działań
+      delete:
+        deleteWarningText: Aby usunąć „{title}”, wybierz inne pytanie wyboru, które
+          będzie określać, czy wizyta była udana
+        dialog: Czy na pewno chcesz usunąć to pytanie? Tej czynności nie można cofnąć.
+        select: Wybierz
+      lockCard:
+        add: Dodawanie pytań
+        change: Zmiana pytania określającego, czy wizyta była udana
+        description: Ta akcja już się rozpoczęła. Edytowanie jej teraz może spowodować
+          problemy z danymi. Zachowaj ostrożność.
+        descriptionUnlock: Uważaj, aby nie wprowadzić zmian, które mogą spowodować
+          utratę lub uszkodzenie danych.
+        fix: Poprawianie pisowni
+        header: Raport zablokowany
+        headerUnlock: Raport odblokowany
+        rename: Przeformułowanie pytań w sposób zmieniający ich znaczenie
+        safe: Bezpieczne
+        unsafe: Ryzykowne
+      metricCard:
+        choice: Pytanie wyboru
+        ratingDescription: ' Przypisana osoba odpowie, wystawiając ocenę od 1 do 5'
+        save: Zapisz
+        scale: Pytanie ze skalą
+      successCard:
+        header: Udana wizyta
+        subheader: Wybierz pytanie, na podstawie którego liczone będą udane wizyty.
+          Odpowiedź „tak” na to pytanie oznacza, że wizyta była udana
+      toolBar:
+        title: Dodaj pytania do swojej akcji terenowej.
+  areas:
+    areas:
+      areaDetails:
+        households: Gospodarstwa domowe
+        locations: Lokalizacje
+        title: Szczegóły obszaru
+      areaSettings:
+        delete: Usuń
+        edit:
+          cancelButton: Anuluj
+          editButton: Edytuj
+          saveButton: Zapisz
+        tags:
+          title: Tagi obszaru
+      assignmentStats:
+        percentSuccessfulVisits: wizyt było udanych
+        percentVisited: lokalizacji odwiedzono
+        successfulVisits: udanych wizyt
+        title: Wizyty
+      controlLabels:
+        filters: Filtry
+        layers: Wizualizacja danych
+        select: Wybierz
+      default:
+        description: Brak opisu
+        title: Obszar bez nazwy
+      draw:
+        cancelButton: Anuluj
+        saveButton: Zapisz
+        startButton: Rysuj
+      filter:
+        addFilterButton: Dodaj filtr
+        openFiltersButton: Filtruj
+        ungroupedTagsLabel: Tagi bez grupy
+    page:
+      title: Geografia
+  breadcrumbs:
+    elements:
+      activities: Działania
+      archive: Archiwum
+      areaassignments: Akcje terenowe
+      assignees: Przypisane osoby
+      calendar: Kalendarz
+      callassignments: Zdzwonki
+      callers: Osoby dzwoniące
+      closed: Zamknięte
+      compose: Redagowanie
+      conversation: Rozmowa
+      duplicates: Duplikaty
+      email: E-mail
+      emails: E-maile
+      events: Wydarzenia
+      fields: Pola
+      folders: Listy
+      geography: Geografia
+      incoming: Przychodzące
+      insights: Statystyki
+      instances: Przebiegi ścieżek
+      joinforms: Formularze dołączenia
+      journeys: Ścieżki
+      manage: Zarządzanie
+      milestones: Etapy
+      new: Nowe
+      organize: Organizowanie
+      participants: Uczestnicy
+      people: Osoby
+      plan: Planowanie
+      projects: Projekty
+      questions: Pytania
+      settings: Ustawienia
+      shared: Udostępnione nam
+      submissions: Wypełnione ankiety
+      suborgOverview: Przegląd podorganizacji
+      surveys: Ankiety
+      tags: Tagi
+      tasks: Zadania
+      themes: Motywy
+      untitledEvent: Wydarzenie bez nazwy
+      views: Listy
+  calendar:
+    createMenu:
+      shiftEvent: Utwórz kilka wydarzeń tworzących zmiany
+      singleEvent: Utwórz pojedyncze wydarzenie
+    createOnDate: Utwórz wydarzenie w dniu {date}
+    dstEnds: Czas zimowy
+    dstStarts: Czas letni
+    event:
+      differentLocations: 'Różne lokalizacje: {numLocations}'
+      events: Wydarzenia
+      noContactSelected: Nie wybrano osoby kontaktowej
+      remindersNotSent: 'Niewysłane przypomnienia: {numNotSent}'
+      unbookedSignups: 'Oczekujące zgłoszenia: {numUnbooked}'
+      underbooked: 'Wydarzenia z niedoborem uczestników: {numUnderbooked}'
+      withSignups: 'Ze zgłoszeniami: {numWithSignups}'
+      withoutContact: 'Bez osoby kontaktowej: {numWithoutContact}'
+    eventFilter:
+      collapse: Zwiń
+      expand: '{numOfOptions, plural, one {+ jeszcze # typ wydarzenia} few {+ jeszcze
+        # typy wydarzeń} many {+ jeszcze # typów wydarzeń} other {+ jeszcze #
+        typu wydarzenia}}'
+      filter: Filtruj
+      filterOptions:
+        actionFilters:
+          missing: Brak osoby kontaktowej
+          overbooked: Za dużo zapisanych
+          pending: Oczekujące zgłoszenia
+          title: Filtruj według wymaganych działań
+          underbooked: Za mało zapisanych
+          unsent: Niewysłane powiadomienia
+        eventTypes:
+          title: Filtruj według typów wydarzeń
+        stateFilters:
+          cancelled: Odwołane
+          draft: Szkic
+          published: Opublikowane
+          scheduled: Zaplanowane
+          title: Filtruj według stanu publikacji
+      reset: Wyczyść filtry
+      toggle:
+        all: Wszystkie
+        none: Żadne
+      type: Wpisz, aby filtrować
+    lastDayWithEvents: '{numEvents, plural, one {Ostatniego aktywnego dnia odbyło
+      się jedno wydarzenie} few {Ostatniego aktywnego dnia odbyły się
+      {numEvents} wydarzenia} many {Ostatniego aktywnego dnia odbyło się
+      {numEvents} wydarzeń} other {Ostatniego aktywnego dnia odbyło się
+      {numEvents} wydarzenia}}'
+    loadMore: Wczytaj więcej
+    moreEvents: '{numEvents, plural, one {jeszcze # wydarzenie} few {jeszcze #
+      wydarzenia} many {jeszcze # wydarzeń} other {jeszcze # wydarzenia}}'
+    next: DALEJ
+    prev: WSTECZ
+    rangeLabel: Wybierz opcję
+    ranges:
+      day: Dzień
+      month: Miesiąc
+      week: Tydzień
+    selectionBar:
+      deselect: Odznacz
+      editEvents: Edytuj wydarzenia
+      editParticipants: Zarządzaj uczestnikami
+      ellipsisMenu:
+        cancel: Odwołaj
+        cancelWarning: Jeśli to zrobisz, pamiętaj, aby powiadomić wszystkich uczestników
+          i zgłoszone osoby o odwołaniu wydarzeń!
+        confirmCancel: Czy na pewno chcesz odwołać wybrane wydarzenia?
+        confirmDelete: Czy na pewno chcesz usunąć wybrane wydarzenia?
+        delete: Usuń
+        deleteWarning: Po usunięciu wydarzeń nie będzie można już do nich wrócić.
+        print: Drukuj harmonogram
+        publish: Opublikuj teraz
+        unpublish: Cofnij publikację
+      moveCopyButtons:
+        copy: Kopiuj
+        copyMenuHeader: Kopiuj wydarzenia ({numberOfEvents}) na
+        createShift: Po każdym wydarzeniu (utwórz zmianę)
+        duplicate: Ta sama data i godzina (duplikat)
+        nextDay: Następny dzień {dates}
+        nextWeek: Następny tydzień {dates}
+        reschedule: Przełóż
+        rescheduleMenuHeader: Przełóż wydarzenia ({numberOfEvents}) na
+    shortWeek: tydz. {weekNumber}
+    showMore: Pokaż
+    today: Dzisiaj
+  call:
+    about:
+      events: 'łącznie: {numEvents}'
+      noParticipation: '{name} — brak udziału w wydarzeniach.'
+      participation: '{name} — udział w wydarzeniach ({events}), ostatnio: {title} {time}'
+      previousActivityHeader: Wcześniejsza aktywność
+      previousCalls:
+        callBackAfter: Oddzwoń po {time} – {name}
+        calledBy: 'Osoba dzwoniąca: {name}.'
+        hasNoPreviousCalls: Nikt jeszcze nie dzwonił
+        note: 'Notatka: {note}'
+        status:
+          callBack: Trzeba oddzwonić
+          leftMessage: Zostawiono wiadomość głosową
+          lineBusy: Linia była zajęta
+          noPickup: Nie udało się dodzwonić
+          notAvailable: Osoba nie mogła wtedy rozmawiać
+          success: Rozmowa zakończyła się sukcesem!
+          wrongNumber: Numer był nieprawidłowy
+        title: Wcześniejsze rozmowy
+      tagsHeader: Tagi
+      title: Informacje — {name}
+    activities:
+      description: 'Działasz w imieniu: {name}'
+      empty: Brak działań
+      events:
+        alreadyBooked: '{name} ma już zgłoszenie.'
+        noLocation: Brak fizycznej lokalizacji
+        signUp: Zgłoś
+        undoSignUp: Cofnij zgłoszenie
+      filters:
+        basic:
+          alreadyIn: Już uczestniczy
+          events: Wydarzenia
+          surveys: Ankiety
+          thisCall: Ta rozmowa
+        events:
+          thisWeek: W tym tygodniu
+          today: Dzisiaj
+          tomorrow: Jutro
+        organizations:
+          noSelected: Organizacje
+          selected: '{numOrgs, plural, =1{1 organizacja} one{# organizacja} few{#
+            organizacje} many{# organizacji} other{# organizacji}}'
+        projects: '{numProjects, plural, =0{Kontekst} =1{1 projekt} one{# projekt} few{#
+          projekty} many{# projektów} other{# projektu}}'
+      noBookings: '{name} nie ma zapisów ani zgłoszeń na żadne wydarzenia.'
+      projects:
+        wihoutProjectLabel: Bez projektu
+      survey:
+        backButton: Wróć do działań
+        cancelButton: Anuluj
+        clearButton: Wyczyść odpowiedzi
+        confirmClearSurvey: Czy chcesz usunąć odpowiedzi w ankiecie „{title}”?
+        editButton: Edytuj
+        fillOutButton: Wypełnij
+        inProgress: Ankieta w trakcie wypełniania
+      title: Działania
+      untitled:
+        event: Wydarzenie bez nazwy
+        project: Projekt bez nazwy
+        survey: Ankieta bez nazwy
+    callAlert:
+      description: W kolejce nie ma już więcej rozmów
+      title: Pusta kolejka rozmów
+    callLog:
+      openCallLogButton: Dziennik rozmów
+      previousCall:
+        logNew: Zarejestruj kolejną rozmowę
+      searchLabel: Wpisz, aby wyszukać
+      title: Dziennik rozmów
+      unfinishedCall:
+        abandon: Porzuć
+        switch: Przełącz na
+    callingInfo:
+      title: Jak dzwonić z Zetkin
+      tutorial:
+        call:
+          description: W zależności od sposobu prowadzenia zdzwonki będziesz dzwonić ze
+            zwykłego telefonu albo przez komputer.
+          title: Wykonaj połączenie
+        oldCalls:
+          description: Po kliknięciu przycisku „Dziennik rozmów” możesz zgłosić nową
+            rozmowę z osobą, do której już dzwoniono. Przydaje się to zwłaszcza,
+            gdy ktoś do ciebie oddzwoni.
+          title: Wcześniejsze rozmowy
+        personInfo:
+          description: Na stronie zobaczysz wcześniejsze działania i dane tej osoby.
+          title: Poznaj osobę
+        report:
+          description: Po rozmowie wypełnij raport z rozmowy.
+          title: Wypełnij raport z rozmowy
+        start:
+          description: Za chwilę zaczniesz dzwonić. Przeczytaj instrukcje do zdzwonki i
+            przygotuj się. Następnie kliknij „Zadzwoń”, aby rozpocząć pierwszą
+            rozmowę.
+          title: Zacznij dzwonić
+    error:
+      description: Spróbuj odświeżyć stronę. Jeśli błąd nadal występuje, wyloguj się i
+        zaloguj ponownie. Jeśli to nie pomoże, skontaktuj się z pomocą
+        techniczną.
+      title: Wystąpił nieoczekiwany błąd.
+    header:
+      primaryButton:
+        call: Zakończ i wypełnij raport
+        report: Wyślij raport
+        start: Zadzwoń
+        summary: Następna rozmowa
+      qrModal:
+        title: Zeskanuj, aby dzwonić ze smartfona
+      secondaryButton:
+        call: Pomiń
+        report: Pomiń
+        start: Wyjdź
+        summary: Zrób przerwę
+    instructions:
+      noInstructions: Ta zdzwonka nie ma żadnych instrukcji.
+      title: Instrukcje
+    newUIAlert:
+      description: Możesz zacząć z niego korzystać od razu albo {link}
+      linkText: wrócić do starej wersji.
+      title: Witamy w odświeżonym interfejsie dzwonienia! {description}
+    report:
+      steps:
+        callBack:
+          question:
+            afterSpecificHourOptionLabel: Po {hour}
+            anyTimeOptionLabel: O dowolnej porze
+            callBackButtonLabel: Oddzwoń po {date}
+            dateLabel: Którego dnia
+            examples:
+              nextWeek: W przyszłym tygodniu
+              title: 'Skróty:'
+              today: Później dzisiaj
+              tomorrow: Jutro
+            invalidDateButtonLabel: Nieprawidłowa data
+            timeLabel: Po której godzinie
+            title: Kiedy mamy oddzwonić?
+          summary:
+            afterSpecificTime: Oddzwonić po {time}
+            anyTime: Oddzwonimy po {date}
+            subtitle: Do tego czasu {firstName} automatycznie pozostaje poza kolejką
+        callerLog:
+          question:
+            noteLabel: Dodaj notatkę (opcjonalnie)
+            saveWithNoteButton: Zapisz z notatką
+            saveWithoutNoteButton: Zapisz bez notatki
+            shortcutHint: Podczas pisania naciśnij SHIFT + ENTER, aby zapisać z notatką.
+            title: Czy chcesz zostawić notatkę dla kolejnych osób dzwoniących?
+          summary:
+            withNote:
+              subtitle: 'Kolejne osoby dzwoniące zobaczą twoją notatkę: {note}'
+              title: Zostawiono notatkę dla kolejnych osób dzwoniących
+            withoutNote: Nie zostawiono notatki dla kolejnych osób dzwoniących
+        couldTalk:
+          question:
+            noButton: Nie, oddzwonimy
+            title: '{firstName} — czy rozmowa była możliwa?'
+            yesButton: Tak
+          summary:
+            couldNotTalk:
+              subtitle: Kolejne osoby dzwoniące zobaczą, że trzeba oddzwonić
+              title: '{firstName} — rozmowa nie była możliwa'
+            couldTalk:
+              subtitle: Kolejne osoby dzwoniące zobaczą, że udało się zakończyć rozmowę
+              title: '{firstName} — rozmowa była możliwa'
+        failureReason:
+          question:
+            lineBusy: Zajęte
+            noPickup: Nie odebrano
+            notAvailable: Nie może teraz rozmawiać
+            title: Dlaczego nie?
+            wrongNumber: Zły numer
+          summary:
+            lineBusy: Linia była zajęta
+            noPickup: '{firstName} — brak odpowiedzi'
+            notAvailable: '{firstName} — rozmowa nie była możliwa, trzeba oddzwonić'
+            wrongNumber: '{firstName} — mamy nieprawidłowy numer'
+        leftMessage:
+          question:
+            noButton: Nie
+            title: Czy zostawiono wiadomość na poczcie głosowej?
+            yesButton: Tak
+          summary:
+            didNotLeaveMessage: Nie zostawiono wiadomości na poczcie głosowej
+            leftMessage:
+              subtitle: Kolejne osoby dzwoniące zobaczą, że zostawiono wiadomość
+              title: Zostawiono wiadomość na poczcie głosowej
+        organizerAction:
+          question:
+            noButton: Nie
+            title: Czy podczas rozmowy wydarzyło się coś, co wymaga działania osoby
+              organizującej?
+            yesButton: Tak
+          summary:
+            orgActionNeeded:
+              subtitle: Osoba organizująca zostanie powiadomiona
+              title: Chcesz, aby osoba organizująca przyjrzała się tej rozmowie
+            orgActionNotNeeded: Żadne działanie nie jest potrzebne
+        organizerLog:
+          question:
+            messageLabel: Dodaj wiadomość (opcjonalnie)
+            shortcutHint: Podczas pisania naciśnij SHIFT + ENTER, aby dołączyć wiadomość.
+            title: Wyjaśnij problem osobie organizującej
+            withMessageButton: Dołącz wiadomość
+            withoutMessageButton: Zapisz bez wiadomości
+            wrongNumberMessages:
+              altPhone: 'Alternatywny numer telefonu jest nieprawidłowy: {altPhone}'
+              both: 'Oba numery telefonu są nieprawidłowe: {phone} i {altPhone}'
+              phone: 'Numer telefonu jest nieprawidłowy: {phone}'
+          summary:
+            withMessage:
+              subtitle: 'Osoby organizujące zobaczą twoją wiadomość: {message}'
+              title: Zostawiono wiadomość dla osób organizujących
+            withoutMessage: Nie zostawiono wiadomości dla osób organizujących
+        successOrFailure:
+          question:
+            noButton: Nie
+            title: '{firstName} — czy udało się dodzwonić?'
+            yesButton: Tak
+          summary:
+            failure:
+              subtitle: 'Kolejne osoby dzwoniące zobaczą, że nie udało się porozmawiać z:
+                {firstName}'
+              title: '{firstName} — nie udało się dodzwonić'
+            success:
+              subtitle: 'Kolejne osoby dzwoniące zobaczą, że udało się porozmawiać z:
+                {firstName}'
+              title: '{firstName} — udało się dodzwonić'
+        wrongNumber:
+          question:
+            bothButton: Oba
+            title: Który numer jest nieprawidłowy?
+          summary:
+            phoneBoth: 'Oba numery są nieprawidłowe: {phone} i {altPhone}'
+            phoneSingle: 'Jeden numer telefonu jest nieprawidłowy: {phone}'
+      summary:
+        editButtonLabel: Edytuj
+      title: Raport
+    skipCallDialog:
+      cancelButton: Nie, wróć do rozmowy
+      confirmButton: 'Tak, pomiń: {name}'
+      title: 'Pominąć rozmowę z: {name}?'
+    stats:
+      callsMade: wykonane rozmowy
+      description: Tak przebiega ta zdzwonka
+      inTargetGroup: osoby w grupie docelowej
+      successful: udane
+      successfulCalls: udane rozmowy
+      targets: osoby do obdzwonienia
+      title: Statystyki zdzwonki
+    summary:
+      callSummary:
+        callBack: '{name} — udało się dodzwonić, ale trzeba oddzwonić.'
+        leftMessage: '{name} — brak odpowiedzi, zostawiono wiadomość na poczcie głosowej.'
+        lineBusy: '{name} — nie udało się dodzwonić, bo linia była zajęta'
+        noPickup: '{name} — brak odpowiedzi, nie zostawiono wiadomości.'
+        notAvailable: '{name} — oddzwonimy.'
+        success: '{name} — rozmowa się odbyła'
+        wrongNumber: '{name} — mieliśmy nieprawidłowy numer'
+      previousCallMissingError:
+        description: Raport został wysłany i możesz dzwonić dalej jak zwykle
+        title: Nie udało się wczytać poprzedniej rozmowy
+      reportSubmissionError:
+        description: Rozmowa jest teraz na liście nieukończonych i możesz do niej
+          wrócić, by ponownie spróbować wysłać raport.
+        title: Coś poszło nie tak podczas wysyłania raportu.
+      title:
+        success: Rozmowa zakończona!
+      unfinishedCallsMessage: Zanim przejdziesz dalej, zajmij się swoimi niedokończonymi połączeniami!
+    switchedAssignmentsAlert:
+      message: Zmieniono zdzwonkę. Dzwonisz teraz w ramach zdzwonki „{assignmentTitle}”
+    unexpectedError:
+      backToMyZetkinButton: Wróć do strony Mój Zetkin
+      description: Coś poszło nie tak, przepraszamy! Możesz ponownie wczytać zdzwonkę
+        albo wrócić do strony „Mój Zetkin”.
+      reloadButton: Wczytaj zdzwonkę ponownie
+      title: Ups! Wystąpił nieoczekiwany błąd
+  callAssignments:
+    actions:
+      delete: Usuń
+      end: Zakończ zdzwonkę
+      move: Przenieś
+      start: Rozpocznij zdzwonkę
+      warning: Zdzwonka „{title}” zostanie usunięta.
+    blocked:
+      callBackLater: Prośba o późniejszy kontakt
+      calledTooRecently: Za krótko od ostatniej rozmowy
+      cooldownHelperText: Ustaw minimalny odstęp między próbami kontaktu z daną osobą
+      cooldownLabel: Minimalny odstęp w godzinach
+      hours: '{cooldown, plural, =0 {Brak} =1 {# godzina} one {# godzina} few {#
+        godziny} many {# godzin} other {# godziny}}'
+      missingPhoneNumber: Brak numeru telefonu
+      organizerActionNeeded: Potrzebne działanie osoby organizującej
+      subtitle: Osoby, do których nie można jeszcze dzwonić
+      title: Zablokowane
+      viewSheetButton: Zobacz listę
+    callAssignmentChangeProjectDialog:
+      error: 'Błąd: nie udało się przenieść zdzwonki do wybranego projektu'
+      success: Zdzwonkę „{assignmentTitle}” przeniesiono do projektu „{projectTitle}”
+      title: Przenieś zdzwonkę
+    callers:
+      actions:
+        customize: Dostosuj kolejkę
+        remove: Usuń ze zdzwonki
+      add:
+        alreadyAdded: Już dodano
+        placeholder: Zacznij pisać, aby wyszukać lub dodać nową osobę dzwoniącą
+      customize:
+        exclude:
+          h: Wykluczone tagi
+          intro: Nigdy nie dzwoń do osób z tymi tagami.
+        prioritize:
+          h: Priorytetowe tagi
+          intro: Najpierw dzwoń do osób z tymi tagami.
+        title: 'Dostosuj kolejkę dla: {name}'
+      customizeButton: Dostosuj
+      excludedTagsColumn: Wykluczone tagi
+      nameColumn: Imię i nazwisko
+      prioritizedTagsColumn: Priorytetowe tagi
+      searchBox: Szukaj
+      title: Osoby dzwoniące
+    conversation:
+      instructions:
+        confirm: Czy chcesz odrzucić wszystkie niezapisane zmiany i wrócić do zapisanych
+          instrukcji?
+        editorPlaceholder: Dodaj instrukcje dla osób dzwoniących
+        revertLink: Przywrócić zapisaną wersję?
+        saveButton: Zapisz
+        savedMessage: Wszystko jest aktualne!
+        savingButton: Zapisywanie...
+        title: Instrukcje dla osób dzwoniących
+        unsavedMessage: Masz niezapisane zmiany.
+      settings:
+        notes:
+          message: Wyłączenie notatek osób dzwoniących może zwiększyć liczbę rozmów, ale
+            grozi utratą ważnych informacji.
+          title: Pozwól osobom dzwoniącym robić notatki
+        targetData:
+          message: Imię i nazwisko oraz numer telefonu osoby, do której dzwonimy, są
+            zawsze widoczne. Włączenie dodatkowych danych udostępni osobom
+            dzwoniącym wszystkie pola profilu tej osoby.
+          title: Pokaż dodatkowe dane osoby do obdzwonienia
+        title: Ustawienia rozmowy
+    done:
+      defineButton: Edytuj kryteria ukończenia
+      subtitle: Osoby spełniające kryteria ukończenia
+      title: Ukończone
+    organizerActionPane:
+      markAsSolved: Oznacz jako rozwiązane
+      markAsUnsolved: Oznacz jako nierozwiązane
+      messagePlaceholder: Osoba dzwoniąca nie zostawiła wiadomości
+      subtitle: 'Notatki dotyczące: {person}'
+      title: Potrzebne działanie osoby organizującej
+    ready:
+      allocated: Osoby do obdzwonienia przydzielone osobie dzwoniącej
+      queue: Osoby do obdzwonienia w kolejce
+      subtitle: Osoby do obdzwonienia
+      title: Gotowe
+    state:
+      active: Aktywna
+      closed: Zamknięta
+      draft: Szkic
+      open: Otwarta
+      scheduled: Zaplanowana
+    stats:
+      callers: '{numCallers, plural, =0 {Brak osób dzwoniących} one {# osoba
+        dzwoniąca} few {# osoby dzwoniące} many {# osób dzwoniących} other {#
+        osoby dzwoniącej}}'
+      targets: '{numTargets, plural, =0 {Brak osób do obdzwonienia} one {1 osoba do
+        obdzwonienia} few {# osoby do obdzwonienia} many {# osób do
+        obdzwonienia} other {# osoby do obdzwonienia}}'
+    statusSectionTitle: Status
+    tabs:
+      callers: Osoby dzwoniące
+      conversation: Rozmowa
+      overview: Przegląd
+    targets:
+      defineButton: Określ grupę docelową
+      editButton: Edytuj grupę docelową
+      subtitle: Użyj inteligentnego wyszukiwania, aby określić grupę docelową tej
+        zdzwonki.
+      title: Osoby do obdzwonienia
+  canvass:
+    default:
+      description: Brak opisu
+      floor: Nieznane piętro
+      location: Lokalizacja bez nazwy
+    households:
+      bulkEditHouseholds:
+        floorLabel: Edytuj piętro
+        header: Edytuj {numHouseholds, plural, one {1 gospodarstwo domowe} few {#
+          gospodarstwa domowe} many {# gospodarstw domowych} other {#
+          gospodarstwa domowego}}
+        saveButtonLabel: Zapisz {numHouseholds, plural, one {1 gospodarstwo domowe} few
+          {# gospodarstwa domowe} many {# gospodarstw domowych} other {#
+          gospodarstwa domowego}}
+      colorPicker:
+        colorNames:
+          black: Czarny
+          darkAqua: Ciemny akwamarynowy
+          darkBlue: Ciemnoniebieski
+          darkGreen: Ciemnozielony
+          darkIndigo: Ciemne indygo
+          darkLime: Ciemny limonkowy
+          darkOrange: Ciemnopomarańczowy
+          darkPink: Ciemnoróżowy
+          darkPurple: Ciemnofioletowy
+          darkRed: Ciemnoczerwony
+          darkTurqouise: Ciemnoturkusowy
+          darkYellow: Ciemnożółty
+          grey: Szary
+          lightAqua: Jasny akwamarynowy
+          lightBlue: Jasnoniebieski
+          lightGreen: Jasnozielony
+          lightIndigo: Jasne indygo
+          lightLime: Jasny limonkowy
+          lightOrange: Jasnopomarańczowy
+          lightPink: Jasnoróżowy
+          lightPurple: Jasnofioletowy
+          lightRed: Jasnoczerwony
+          lightTurquoise: Jasnoturkusowy
+          lightYellow: Jasnożółty
+          mediumAqua: Akwamarynowy
+          mediumBlue: Niebieski
+          mediumGreen: Zielony
+          mediumIndigo: Indygo
+          mediumLime: Limonkowy
+          mediumOrange: Pomarańczowy
+          mediumPink: Różowy
+          mediumPurple: Fioletowy
+          mediumRed: Czerwony
+          mediumTurqouise: Turkusowy
+          mediumYellow: Żółty
+        inputLabel: Edytuj kolor gospodarstwa domowego
+        noColor: Bez koloru
+      createMultiple:
+        createButtonLabel: Utwórz {numHouseholds, plural, one {1 gospodarstwo domowe}
+          few {# gospodarstwa domowe} many {# gospodarstw domowych} other {#
+          gospodarstwa domowego}}
+        header: Utwórz gospodarstwa domowe
+        numberOfFloorsInput: Liczba pięter
+        numberOfHouseholdsInput: Liczba gospodarstw domowych na piętrze
+      delete:
+        title: Usuń gospodarstwo domowe
+        warningText: Czy na pewno chcesz usunąć to gospodarstwo domowe? Nie można tego
+          cofnąć.
+      editSingleHousehold:
+        floorLabel: Edytuj piętro
+        header: 'Edytuj: {title}'
+        saveButtonLabel: Zapisz
+        titleLabel: Edytuj nazwę
+      householdDefaultTitle: Gospodarstwo domowe {householdNumber}
+      page:
+        empty: W tej lokalizacji nie ma jeszcze żadnych gospodarstw domowych
+        header: Gospodarstwa domowe
+      single:
+        definesSuccess: Określa udaną wizytę
+        logVisitButtonLabel: Zarejestruj wizytę
+        skipped: pominięto
+        subtitle: Piętro {floorNumber}
+        visit: Wizyta
+        wasNotVisited: Tego gospodarstwa domowego nie odwiedzono jeszcze w ramach tej akcji
+      stackItem:
+        detailsButtonLabel: Szczegóły
+        visitButtonLabel: Odwiedź
+    instructions:
+      areas: Obszary
+      instructionsHeader: Instrukcje
+      ready: Możesz zaczynać
+      selectArea: Wybierz obszar
+      start: Rozpocznij akcję
+      visitedHouseholds: Odwiedzone gospodarstwa domowe
+      visitedLocations: Odwiedzone lokalizacje
+    location:
+      edit:
+        descriptionLabel: Edytuj opis
+        header: 'Edytuj: {title}'
+        saveButtonLabel: Zapisz
+        titleLabel: Edytuj nazwę
+      header: '{numHouseholds, plural, one {Odwiedzone gospodarstwo domowe} few
+        {Odwiedzone gospodarstwa domowe} many {Odwiedzone gospodarstwa domowe}
+        other {Odwiedzone gospodarstwa domowe}}:
+        {numVisitedHouseholds}/{numHouseholds}'
+      page:
+        historySectionHeader: Historia
+        householdVisitedStatLabel: odwiedzonych gospodarstw domowych
+        householdsButtonLabel: Gospodarstwa domowe
+        householdsVisitedStat: '{numVisitedHouseholds} z {numHouseholds}'
+        noHouseholds: Nie zarejestrowano tu jeszcze gospodarstw domowych
+        numberOfHouseholds: '{numHouseholds, plural, one {1 gospodarstwo domowe} few {#
+          gospodarstwa domowe} many {# gospodarstw domowych} other {#
+          gospodarstwa domowego}}'
+        quickReportButtonLabel: Szybki raport
+      subheader: '{successfulVisits, plural, one {1 udana wizyta} few {# udane wizyty}
+        many {# udanych wizyt} other {# udanej wizyty}}'
+    map:
+      addLocation:
+        add: Dodaj lokalizację
+        cancel: Anuluj
+        create: Utwórz lokalizację
+        inputPlaceholder: Nadaj lokalizacji nazwę
+      initializationError: Wystąpił błąd podczas uruchamiania mapy. Sprawdź, czy
+        przeglądarka obsługuje WebGL i czy ta funkcja jest włączona.
+    selectArea:
+      assignedToMe: Przypisane do mnie
+      noAreas: Brak dostępnych obszarów
+    sidebar:
+      instructions:
+        title: Instrukcje
+      menuOptions:
+        home: Moje działania
+        logOut: Wyloguj się
+      progress:
+        allTime:
+          title: Od początku
+        header:
+          households: Gospodarstwa domowe
+          householdsSuccessful: Odwiedzone z powodzeniem
+          householdsVisited: Odwiedzone gospodarstwa domowe
+          locations: Lokalizacje
+          successfulVisits: Udane wizyty
+          title: Postęp
+          visits: Wizyty
+        session:
+          team: Zespół
+          title: Sesja (dzisiaj)
+          you: Ty
+        sync:
+          label:
+            hasLoaded: Zsynchronizowano {timestamp}
+            neverLoaded: Nigdy nie wczytano
+          syncButton:
+            label: Synchronizuj teraz
+            loading: Synchronizowanie
+    visit:
+      household:
+        header: '{householdTitle}: zarejestruj wizytę'
+        noButtonLabel: Nie
+        skipButtonLabel: Pomiń to pytanie
+        submitReportButtonLabel: Wyślij raport
+        yesButtonLabel: Tak
+      location:
+        average: '{numHouseholds, plural, one {1 gospodarstwo domowe} few {#
+          gospodarstwa domowe} many {# gospodarstw domowych} other {#
+          gospodarstwa domowego}}, średnia: {avgFixed}'
+        completed: '{numHouseholds, plural, one {1 gospodarstwo domowe} few {#
+          gospodarstwa domowe} many {# gospodarstw domowych} other {#
+          gospodarstwa domowego}}, odpowiedzi „tak”: {numYes}'
+        header: Zgłoś wizyty w tej lokalizacji
+        noInputLabel: Nie
+        proceedButtonLabel: Dalej
+        submitButtonLabel: Wyślij
+        yesInputLabel: Tak
+  duplicates:
+    modal:
+      cancelButton: Anuluj
+      fieldSettings:
+        data: Dane
+        field: Pole
+        noValue: Brak wartości
+        title: Dane do scalenia
+      findCandidateManually: Wpisz, aby znaleźć potencjalny duplikat
+      isDuplicateButton: Uwzględnij
+      lists:
+        hideManual: Ukryj wyszukiwanie ręczne
+        showManual: Pokaż wyszukiwanie ręczne
+      mergeButton: Scal
+      notDuplicateButton: Wyklucz
+      peopleNotBeingMerged: Osoby, które nie zostaną scalone
+      peopleToMerge: Osoby do scalenia
+      possibleDuplicatesColumns:
+        email: E-mail
+        name: Imię i nazwisko
+        phone: Telefon
+      title: Scal duplikaty
+      warningMessage: Wszystkie dane powiązane z którymkolwiek z tych profili zostaną
+        przeniesione do scalonego profilu. Obejmuje to udział w wydarzeniach,
+        wypełnione ankiety, tagi itp. Wartości odrzucone w polach poniżej
+        zostaną jednak utracone.
+      warningTitle: Ryzyko utraty danych
+    page:
+      dismiss: Odrzuć
+      noDuplicates: Brak duplikatów
+      noDuplicatesContactUs: Jeśli uważasz, że algorytm dopasowywania znajduje za mało
+        duplikatów, skontaktuj się z Fundacją Zetkin i opisz, jak korzystasz z
+        aplikacji.
+      noDuplicatesDescription: Zetkin nie znalazł żadnych prawdopodobnych duplikatów w
+        twojej bazie osób. Baza jest skanowana codziennie, a potencjalne
+        duplikaty będą wyświetlane tutaj.
+      possibleDuplicates: Możliwe duplikaty
+      possibleDuplicatesDescription: Dane tych osób ({numPeople}) są bardzo podobne
+      resolve: Rozwiąż
+  emails:
+    blocked:
+      blacklisted: Na liście zablokowanych
+      missingEmail: Brak adresu e-mail
+      subtitle: Niedostępni odbiorcy.
+      title: Zablokowani
+      unsubscribed: Wypisani
+    deliveryProblems:
+      contentError: W treści wiadomości są błędy. Otwórz edytor na karcie
+        „Redagowanie” i je popraw.
+      empty: Wiadomość jest pusta. Przejdź do karty „Redagowanie”, aby dodać treść.
+      noSubject: Wiadomość nie ma tematu. Przejdź do karty „Redagowanie”, aby go dodać.
+      notTargeted: Wiadomość nie ma odbiorców. Przejdź do sekcji „Odbiorcy” na karcie
+        „Przegląd” i utwórz inteligentne wyszukiwanie określające odbiorców.
+      targetsNotLocked: Lista odbiorców nie jest zablokowana. Zablokuj ją w sekcji
+        „Odbiorcy” na karcie „Przegląd”.
+    deliveryStatus:
+      notLocked: Niezablokowany, niezaplanowany
+      notProcessed: Zaplanowany do wysłania jak najszybciej
+      notScheduled: Niezaplanowany
+      wasSent: Wysłano {datetime}
+      willSend: Zostanie wysłany {datetime}
+    editor:
+      readOnlyModeInfo: Ten e-mail jest w trybie tylko do odczytu, ponieważ
+        zaplanowano jego wysyłkę albo został już wysłany. Jeśli wysyłka jest
+        zaplanowana i chcesz wprowadzić zmiany, najpierw ją anuluj.
+      settings:
+        tabs:
+          content: Treść
+          preview:
+            confirmation: Podgląd został wysłany na twój adres e-mail.
+            instructions: 'Tutaj możesz wysłać ten e-mail do siebie, aby zobaczyć, jak
+              będzie wyglądał dla odbiorców. '
+            invalidEmailAddress: To nie jest prawidłowy adres e-mail
+            okButton: OK!
+            previewInBrowser: Podgląd w przeglądarce
+            previewInBrowserInstructions: Użyj przycisku poniżej, aby wyświetlić podgląd
+              e-maila w przeglądarce.
+            sendButton: Wyślij
+            sendTo: 'E-mail zostanie wysłany na ten adres:'
+            title: Podgląd
+          settings:
+            senderAddressInputLabel: Adres nadawcy
+            senderInputLabel: Nadawca
+            subjectInputLabel: Temat
+            title: Ustawienia
+          theme:
+            themeTitle: Motyw {themeId}
+            title: Motyw
+      tools:
+        button:
+          block:
+            noButtonText: Kliknij, aby zmienić ten tekst!
+          settings:
+            buttonTextWarning: Pamiętaj, aby dodać tekst do przycisku
+            invalidUrl: To nie jest prawidłowy link
+            testLink: Kliknij, aby przetestować link
+            urlLabel: Adres URL linku
+          title: Przycisk
+        header:
+          title: Nagłówek
+        libraryImage:
+          changeImage: Zmień obraz
+          title: Obraz
+        link:
+          addUrl: Dodaj link
+          invalidUrl: To nie jest prawidłowy link
+          testLink: Kliknij, aby przetestować link
+          title: Link
+        paragraph:
+          invalidUrls: W tym bloku tekstu jest co najmniej jeden nieprawidłowy link.
+          title: Tekst
+        variable:
+          title: Zmienna
+    emailActionButtons:
+      cancel: Anuluj
+      delete: Usuń
+      delivery: Wysyłka
+      deliveryDate: Data wysyłki
+      deliveryTime: Godzina wysyłki
+      duplicate: Duplikuj
+      move: Przenieś
+      schedule: Zaplanuj
+      sendAnyway: Wyślij mimo to
+      sendLater: Wyślij później
+      sendNow:
+        alert:
+          desc: Inna pora dnia może lepiej nadawać się do wysyłki. Jej zaplanowanie daje
+            też innym osobom organizującym czas na skoordynowanie działań z
+            twoimi planami.
+          title: Wysyłanie w tej chwili może nie być najlepszym pomysłem
+        header: Wyślij teraz
+      setDate: Ustaw datę wysyłki, aby kontynuować
+      timeZone: Strefa czasowa
+      warning: Czy na pewno chcesz usunąć ten e-mail? Tej czynności nie można cofnąć.
+    emailChangeProjectDialog:
+      error: 'Błąd: nie udało się przenieść e-maila do wybranego projektu'
+      success: E-mail „{emailTitle}” przeniesiono do projektu „{projectTitle}”
+      title: Przenieś e-mail
+    emailFeatureIsBlocked:
+      errorMessage: Twoja organizacja nie ma obecnie dostępu do funkcji e-mail.
+      goBackButton: Wróć
+    insights:
+      clicked:
+        descriptions:
+          ctor: Wskaźnik CTOR to odsetek osób, które kliknęły link wśród osób, które
+            otworzyły wiadomość. Wysoki wynik wskazuje na trafny dobór odbiorców
+            i przekonującą treść.
+          ctr: Współczynnik klikalności (CTR) to odsetek odbiorców, którzy nie tylko
+            otworzyli e-mail, ale też kliknęli jeden z linków. Wysoki wskaźnik
+            świadczy o dobrze dobranych odbiorcach i przekonującej treści.
+        gauge:
+          headers:
+            ctor: CTOR
+            ctr: CTR
+        header: Kliknięcia
+        metrics:
+          ctor: CTOR
+          ctr: CTR
+      comparison:
+        label: Porównaj z
+      opened:
+        chart:
+          afterSend: Po wysłaniu
+          opened: 'Otwarcia: {count}'
+          spans:
+            allTime: Od początku
+            first24: Pierwsze 24 godziny
+            first48: Pierwsze 48 godzin
+            firstMonth: Pierwsze 30 dni
+            firstWeek: Pierwsze 7 dni
+        description: Współczynnik otwarć to odsetek odbiorców, którzy otworzyli e-mail.
+          Wysoki wskaźnik świadczy o dobrym doborze odbiorców i przyciągającym
+          temacie.
+        gauge:
+          header: Współczynnik otwarć
+        header: Otwarcia
+    ready:
+      missingEmailsDescription: '{numPeople, plural, one {W grupie docelowej jest
+        osoba bez adresu e-mail. Jeśli to uzupełnisz, zostanie ona uwzględniona
+        w grupie docelowej.} few {W grupie docelowej są osoby bez adresu e-mail.
+        Jeśli to uzupełnisz, zostaną one uwzględnione w grupie docelowej.} many
+        {W grupie docelowej są osoby bez adresu e-mail. Jeśli to uzupełnisz,
+        zostaną one uwzględnione w grupie docelowej.} other {W grupie docelowej
+        są osoby bez adresu e-mail. Jeśli to uzupełnisz, zostaną one
+        uwzględnione w grupie docelowej.}}'
+      sentSubtitle: Odbiorcy, do których można było wysłać e-mail
+      subtitle: Odbiorcy, do których można obecnie wysłać e-mail
+      title: Gotowi
+    state:
+      draft: Szkic
+      scheduled: Zaplanowany
+      sent: Wysłany
+    stats:
+      lockedTargets: '{numLocked, plural, =0 {Brak zablokowanych odbiorców} one {1
+        zablokowany odbiorca} few {# zablokowanych odbiorców} many {#
+        zablokowanych odbiorców} other {# zablokowanego odbiorcy}}'
+      targets: '{numTargets, plural, =0 {Brak odbiorców} one {1 odbiorca} few {#
+        odbiorców} many {# odbiorców} other {# odbiorcy}}'
+    tabs:
+      compose: Redagowanie
+      insights: Statystyki
+      overview: Przegląd
+    targets:
+      defineButton: Określ grupę docelową
+      editButton: Edytuj grupę docelową
+      loading: Wczytywanie...
+      lockButton: Zablokuj do wysyłki
+      locked: Lista odbiorców jest zablokowana do wysyłki
+      lockedChip: Zablokowana
+      subtitle:
+        notTargeted: Użyj inteligentnego wyszukiwania, aby określić odbiorców tego e-maila.
+        scheduled: Wysyłka tego e-maila jest zaplanowana. Jeśli chcesz odblokować
+          odbiorców, aby edytować inteligentne wyszukiwanie, najpierw anuluj
+          wysyłkę.
+        sent: Możesz zobaczyć inteligentne wyszukiwanie, którego użyto do określenia
+          odbiorców tego e-maila
+        targetedAndLocked: Przejdź do wysyłki albo odblokuj odbiorców, jeśli chcesz
+          edytować inteligentne wyszukiwanie określające odbiorców tego e-maila.
+        targetedNotLocked: Edytuj inteligentne wyszukiwanie określające odbiorców tego
+          e-maila albo zablokuj grupę docelową, aby umożliwić wysyłkę.
+      title: Odbiorcy
+      unlockAlert: Odblokowanie może dodać lub usunąć osoby z grupy docelowej, w
+        zależności od wyników inteligentnego wyszukiwania.
+      unlockButton: Odblokuj
+      viewButton: Zobacz grupę docelową
+    unsubscribePage:
+      consent: Rozumiem
+      h: 'Wypisz się z listy mailingowej: {org}'
+      info: Po wypisaniu się nie będziesz już otrzymywać masowych e-maili od tej
+        organizacji. Nadal możesz otrzymywać przypomnienia i inne wiadomości
+        wysyłane bezpośrednio do ciebie w związku z działaniami, które
+        podejmujesz w organizacji.
+      senderDetails: '{senderName} <{senderEmail}>'
+      senderH: 'Zrezygnuj z wiadomości od:'
+      senderInfo: Po wypisaniu się nie będziesz już otrzymywać e-maili od tego
+        nadawcy. Nadal możesz otrzymywać e-maile od innych nadawców z tej
+        organizacji oraz inne wiadomości wysyłane bezpośrednio do ciebie w
+        związku z działaniami, które podejmujesz w organizacji.
+      unsubButton: Wypisz mnie
+    unsubscribedPage:
+      h: Wypisano!
+      info: 'Wyłączono wysyłkę masowych e-maili do ciebie. Organizacja: {org}.'
+      senderInfo: 'Wyłączono wysyłkę e-maili do ciebie od tego nadawcy: {senderName}
+        <{senderEmail}>.'
+    urlCard:
+      nowAccepting: Każdy może zobaczyć ten e-mail pod tym linkiem
+      open: Widok publiczny
+      preview: Przyszły link bezpośredni
+      previewPortal: Podgląd e-maila
+      visitPortal: Otwórz e-mail
+      willAccept: Każdy będzie mógł zobaczyć ten e-mail pod tym linkiem
+    varDefaults:
+      target: czytelnik
+  events:
+    addPerson:
+      addButton: Dodaj osobę
+      addPlaceholder: Zacznij pisać, aby dodać uczestnika
+      status:
+        booked: Już zapisano
+        signedUp: Jest zgłoszenie
+    common:
+      allDay: Cały dzień
+      noActivity: Bez kategorii
+      noLocation: Brak fizycznej lokalizacji
+      noTitle: Wydarzenie bez nazwy
+    eventActionButtons:
+      cancel: Odwołaj
+      delete: Usuń
+      duplicate: Duplikuj
+      move: Przenieś
+      publish: Opublikuj
+      restore: Przywróć
+      sendEmailToParticipants:
+        buttonTitle: Wyślij e-mail do uczestników
+        emailSubject: 'Dotyczy: {eventTitle}'
+      unpublish: Cofnij publikację
+      warning: Wydarzenie „{eventTitle}” zostanie usunięte.
+      warningCancel: Wydarzenie „{eventTitle}” zostanie odwołane.
+      warningRestore: Wydarzenie „{eventTitle}” zostanie przywrócone.
+    eventChangeProjectDialog:
+      error: 'Błąd: nie udało się przenieść wydarzenia do wybranego projektu'
+      success: Wydarzenie „{eventTitle}” przeniesiono do projektu „{projectTitle}”
+      title: Przenieś wydarzenie
+    eventContactCard:
+      header: Osoba kontaktowa
+      noContact: Nie przypisano osoby kontaktowej!
+      removeButton: Usuń
+      selectPlaceholder: Wybierz osobę kontaktową
+      warningText: '{name} nie będzie już osobą kontaktową, ale pozostanie na liście
+        zapisanych uczestników wydarzenia'
+    eventOverviewCard:
+      buttonEndDate: + Data zakończenia
+      createLocation: Utwórz nową lokalizację
+      description: Opis
+      editButton: Edytuj informacje o wydarzeniu
+      endDate: Koniec
+      endTime: Godzina zakończenia
+      location: Lokalizacja
+      noLocation: Brak fizycznej lokalizacji
+      startDate: Początek
+      startTime: Godzina rozpoczęcia
+      url: Link
+    eventParticipantsCard:
+      confirmed: Potwierdzona obecność
+      contact: Osoba kontaktowa
+      header: Uczestnicy
+      noContact: Nie przypisano
+      notifications: Powiadomienia
+      participantList: Zobacz uczestników
+      pending: Oczekujące zgłoszenia
+      reqParticipantsHelperText: Minimalna wymagana liczba uczestników
+      reqParticipantsLabel: Wymagana liczba uczestników
+    eventParticipantsList:
+      attendance: Obecność
+      bookedParticipants: Zapisani uczestnicy
+      buttonAttended: Obecność
+      buttonBook: Zapisz na wydarzenie
+      buttonCancel: Odwołaj udział
+      buttonCancelled: Udział odwołany
+      buttonDelete: Usuń
+      buttonNoshow: Nieobecność
+      cancelledParticipants: Osoby, które zrezygnowały
+      columnAction: Działanie
+      columnEmail: E-mail
+      columnName: Imię i nazwisko
+      columnNotified: Powiadomiono
+      columnPhone: Telefon
+      columnSignedUp: Zgłoszenie
+      contactTooltip: Osoba kontaktowa
+      descriptionBooked: To osoby, które zapisano na wydarzenie i na które liczysz.
+        Aby zrezygnować z udziału, muszą się z tobą skontaktować, a wtedy możesz
+        ręcznie odwołać ich zapis.
+      descriptionCancelled: Te osoby z jakiegoś powodu zrezygnowały z udziału.
+        Pozostawiamy je tutaj, aby nie zapisać ich ponownie.
+      descriptionSignups: Te osoby zgłosiły się przez portal aktywistów. Nadal mogą w
+        każdej chwili wycofać swoje zgłoszenie.
+      descriptionUnverifiedSignups: Te osoby zgłosiły się samodzielnie bez konta
+        użytkownika. Musisz je potwierdzić.
+      dropDownAttended: Potwierdzona obecność
+      dropDownNoshow: Nieobecność
+      participantTooltip: Ustaw jako osobę kontaktową
+      signUps: Zgłoszenia
+      unverifiedSignups: Niezweryfikowane zgłoszenia
+    eventPopper:
+      backToEvents: Wróć do listy wydarzeń
+      backToLocations: Wróć do lokalizacji
+      backToShifts: Wróć do listy zmian
+      bookAll: Zapisz wszystkich
+      booked: Zapisani
+      cancel: Odwołaj
+      cancelWarning: Jeśli to zrobisz, pamiętaj, aby powiadomić wszystkich uczestników
+        i zgłoszone osoby o odwołaniu wydarzenia!
+      confirmCancel: Czy na pewno chcesz odwołać to wydarzenie?
+      confirmDelete: Czy na pewno chcesz usunąć to wydarzenie?
+      confirmRemindersMessage: Potwierdź wysłanie przypomnienia do {numReminders,
+        plural, =1 {jednej osoby} one {# osoby} few {# osób} many {# osób} other
+        {# osoby}}
+      confirmRemindersTitle: Potwierdź wysłanie przypomnień
+      contactPerson: Osoba kontaktowa
+      dateAndTime: Data i godzina
+      delete: Usuń
+      deleteWarning: Po usunięciu wydarzenia nie będzie można już do niego wrócić.
+      description: Opis
+      duplicate: Duplikuj
+      eventPageLink: Przejdź do strony wydarzenia
+      events: Wydarzenia
+      location: Lokalizacja
+      locations: Lokalizacje
+      multiEvent: Kilka wydarzeń
+      multiLocation: Wydarzenie w wielu lokalizacjach
+      multiShift: Wydarzenie z podziałem na zmiany
+      noContact: Nie przypisano osoby kontaktowej
+      notified: Powiadomiono
+      pendingSignups: Są oczekujące zgłoszenia
+      publish: Opublikuj
+      reminded: Przypomniano
+      shifts: Zmiany
+      signups: Zgłoszenia
+      unsentReminders: '{numMissing, plural, =1 {Jedna osoba nie otrzymała jeszcze
+        przypomnienia} one {# osoba nie otrzymała jeszcze przypomnienia} few {#
+        osoby nie otrzymały jeszcze przypomnienia} many {# osób nie otrzymało
+        jeszcze przypomnienia} other {# osoby nie otrzymało jeszcze
+        przypomnienia}}'
+    eventRelatedCard:
+      header: Powiązane wydarzenia
+    eventShiftModal:
+      addShift: Dodaj zmianę
+      customTitle: Własny tytuł
+      date: Data
+      description: Opis
+      draft: Szkic
+      end: Koniec
+      error: Nie udało się utworzyć wydarzenia z podziałem na zmiany. Spróbuj
+        ponownie.
+      event: Wydarzenie
+      eventDuration: Czas trwania wydarzenia
+      header: Utwórz wydarzenie z podziałem na zmiany
+      hours: '{no, plural, one {1 godzina} few {# godziny} many {# godzin} other {#
+        godziny}}'
+      hoursShort: godz.
+      invalidDate: Nieprawidłowa data
+      invalidTime: Nieprawidłowa godzina
+      link: Link
+      location: Lokalizacja
+      minutes: '{no, plural, one {1 minuta} few {# minuty} many {# minut} other {#
+        minuty}}'
+      minutesShort: min
+      noEvents: 'Liczba wydarzeń do utworzenia: {no}'
+      noTitle: Wydarzenie z podziałem na zmiany bez nazwy
+      participation: Udział
+      participationDescription: Docelowa liczba uczestników na zmianę
+      publish: Opublikuj
+      reset: Resetuj
+      shiftDuration: Czas trwania zmiany
+      shiftStart: Początek zmiany {no}
+      shifts: '{no, plural, one {1 zmiana} few {# zmiany} many {# zmian} other {#
+        zmiany}}'
+      shiftsHeader: Zmiany
+      showMoreSettingsButton: Więcej ustawień
+      start: Początek
+      successDraft: '{no, plural, one {Utworzono 1 szkic wydarzenia} few {Utworzono #
+        szkice wydarzeń} many {Utworzono # szkiców wydarzeń} other {Utworzono #
+        szkicu wydarzenia}}'
+      successPublish: '{no, plural, one {Opublikowano 1 zmianę} few {Opublikowano #
+        zmiany} many {Opublikowano # zmian} other {Opublikowano # zmiany}}'
+      type: Typ
+    eventStatus:
+      cancelled: Odwołane
+      draft: Szkic
+      ended: Zakończone
+      open: Otwarte
+      scheduled: Zaplanowane
+      unknown: Nieznany
+    filterButtonLabels:
+      eventTypes: '{numEventTypes, plural, =0 {Typy wydarzeń} =1 {{singleEventType}}
+        one {# typ wydarzenia} few {# typy wydarzeń} many {# typów wydarzeń}
+        other {# typu wydarzenia}}'
+    linkSignupDialog:
+      bookButton: Zapisz na wydarzenie
+      cancelButton: Anuluj
+      createPersonButton: Utwórz nową osobę
+      helperText: 'Zapisz osobę z tego zgłoszenia na wydarzenie: wybierz jej profil
+        lub utwórz nowy, jeśli nie ma dopasowania.'
+      keepTyping: Pisz dalej, aby rozpocząć wyszukiwanie
+      noResults: Nie znaleziono pasujących osób
+      searchLabel: Wyszukaj osobę
+      searchPlaceholder: Szukaj po imieniu i nazwisku, e-mailu lub telefonie
+      signupDetails: Szczegóły zgłoszenia
+      title: Nie znaleziono dokładnego dopasowania. Wybierz osobę.
+    list:
+      events: Wydarzenia
+      noEvents: Brak wydarzeń...
+    locationModal:
+      cancel: Anuluj
+      createLocation: Utwórz nową lokalizację
+      description: Opis
+      infoText: Przeciągnij mapę, aby ją przesunąć. Zmieniaj skalę gestem dwóch palców
+        lub przewijaniem. Aby utworzyć nową lokalizację, kliknij puste miejsce
+        na mapie.
+      move: Przenieś
+      moveInstructions: Przeciągnij pinezkę, aby wybrać lokalizację.
+      noDescription: Brak opisu
+      noRelatedEvents: W podobnym terminie nie ma tutaj innych wydarzeń.
+      relatedEvents: Inne wydarzenia w tym miejscu w podobnym terminie
+      save: Zapisz
+      saveLocation: Zapisz lokalizację
+      searchBox: Znajdź lokalizację
+      title: Nazwa lokalizacji
+      useLocation: Użyj lokalizacji
+    participantSummaryCard:
+      bookButton: Zapisz wszystkich
+      booked: Powiadomienia
+      cancelled: Zrezygnowali
+      confirmed: Potwierdzona obecność
+      header: Uczestnicy
+      noshow: ({noshows, plural, =1 {1 nieobecność} one {# nieobecność} few {#
+        nieobecności} many {# nieobecności} other {# nieobecności}})
+      pending: Oczekujące zgłoszenia
+      recordButton: Odnotuj obecność
+      remindButton: Przypomnij wszystkim
+      remindButtondisabledTooltip: Przed wysłaniem przypomnień musisz przypisać osobę kontaktową
+      reqParticipantsHelperText: Minimalna wymagana liczba uczestników
+      reqParticipantsLabel: Wymagana liczba uczestników
+    participantsModal:
+      affected:
+        empty: Nie wprowadzono jeszcze żadnych zmian. Wybierz wydarzenie, aby przenosić
+          uczestników.
+        header: Osoby, których dotyczą zmiany
+      discardButton: Odrzuć zmiany
+      emptyStates:
+        booked: Nikogo nie zapisano na to wydarzenie. Możesz dodać uczestników z puli.
+        pending: W puli nie ma więcej uczestników. Możesz przenieść uczestników z
+          wydarzenia do puli, aby tu z nimi pracować.
+      participants:
+        buttons:
+          addBack: Dodaj z powrotem
+          addHere: Dodaj tutaj
+          move: Przenieś
+          undo: Cofnij
+        headers:
+          booked: To wydarzenie
+          pending: Osoby, które można dodać
+        states:
+          added: Dodawanie do tego wydarzenia
+          pending: W puli
+          removed: Przenoszenie z tego wydarzenia
+      statusText: '{personCount, plural, =1 {Jedna osoba zostanie przeniesiona} one {#
+        osoba zostanie przeniesiona} few {# osoby zostaną przeniesione} many {#
+        osób zostanie przeniesionych} other {# osoby zostanie przeniesione}}'
+      submitButton: Wykonaj
+      title: Zarządzaj uczestnikami
+    publicEventSignup:
+      alert:
+        error: Błąd
+        signupSuccessful: Zgłoszenie przyjęte
+        thankYou: Dziękujemy za zgłoszenie!
+      errors:
+        emailOrPhoneRequired: Podaj adres e-mail lub numer telefonu
+        gdprConsentRequired: Musisz zaakceptować warunki
+        invalidEmail: Podaj prawidłowy adres e-mail
+        nameRequired: Imię i nazwisko są wymagane
+        phoneFormat: Numer telefonu musi być w formacie międzynarodowym, np. +48501234567
+        signupError: Wystąpił błąd podczas zgłaszania się
+        signupFailed: Nie udało się wysłać zgłoszenia
+      fields:
+        email: E-mail
+        firstName: Imię
+        lastName: Nazwisko
+        phone: Telefon
+      info:
+        description: Podaj imię i nazwisko oraz co najmniej jeden sposób, w jaki osoby
+          organizujące mogą się z tobą skontaktować.
+        title: Czas się zgłosić
+      privacyPolicy: Gdy zgłaszasz się na wydarzenie, podane przez ciebie dane będą
+        przechowywane i przetwarzane w Zetkin przez organizację „Moja
+        Organizacja” w celu organizowania działań aktywistycznych, zgodnie z
+        polityką prywatności Zetkin.
+      submit:
+        button: Zgłoś się
+        submitting: Wysyłanie...
+    search: Szukaj
+    state:
+      cancelled: Odwołane
+      draft: Szkic
+      ended: Zakończone
+      open: Otwarte
+      scheduled: Zaplanowane
+    stats:
+      participants: '{participants, plural, one {1 uczestnik} few {# uczestników} many
+        {# uczestników} other {# uczestnika}}'
+    tabs:
+      overview: Przegląd
+      participants: Uczestnicy
+    tooltipContent: Wydarzenia bez nazwy będą wyświetlać swój typ w jej miejscu
+    type:
+      createType: Utwórz „{type}”
+      deleteMessage: Czy na pewno chcesz usunąć typ wydarzenia „{eventType}” w całej
+        organizacji?
+      deleteWarning: Czy na pewno chcesz usunąć typ wydarzenia „{eventType}” w całej
+        organizacji {orgTitle}?
+      tooltip: Kliknij, aby zmienić typ
+      uncategorized: Bez kategorii
+    unverifiedSignups:
+      actionFailed: Coś poszło nie tak. Spróbuj ponownie.
+      booked: 'Zapisano: {name}.'
+      exactMatchBooked: 'Znaleziono dokładnie pasujący profil. Zapisano na wydarzenie
+        osobę: {name}.'
+    urlCard:
+      nowAccepting: Pod tym linkiem przyjmowane są teraz zgłoszenia
+      open: Otwarte na zgłoszenia
+      preview: Podgląd wydarzenia
+      previewPortal: Podgląd wydarzenia w portalu aktywistów
+      visitPortal: Otwórz wydarzenie w portalu aktywistów
+      willAccept: Pod tym linkiem będą przyjmowane zgłoszenia
+  files:
+    fileUpload:
+      dropToUpload: Upuść plik tutaj, aby go przesłać
+      instructions: ' lub przeciągnij i upuść'
+      selectClick: Kliknij, aby przesłać
+    image:
+      dimensions: '{width} × {height} px'
+    libraryDialog:
+      preview:
+        backButton: Wróć do biblioteki
+        cropLandscape: Kadr poziomy
+        cropSquare: Kadr kwadratowy
+        cropWarning: W niektórych przypadkach Zetkin przytnie obraz mniej więcej do tych
+          proporcji podczas wyświetlania.
+        cropWide: Kadr panoramiczny
+        previewsSection: Podglądy
+        useButton: Użyj
+      title: Biblioteka
+    searching:
+      label: Szukaj
+    sorting:
+      label: Sortuj według
+      options:
+        date: Data
+        originalName: Oryginalna nazwa pliku
+    typeFilter:
+      anyOption: Dowolny typ
+      label: Typ
+      options:
+        image: Obrazy
+  import:
+    actionButtons:
+      back: Wstecz
+      close: Zamknij
+      configure: Konfiguruj
+      done: Gotowe
+      import: Importuj
+      restart: Zacznij od nowa
+      validate: Sprawdź
+    configuration:
+      configure:
+        dates:
+          customFormatDescription: Opisz format wartości w tej kolumnie za pomocą liter Y,
+            M i D oraz znaków, których używasz do ich rozdzielenia. Na przykład,
+            jeśli daty są zapisane jako 1998.03.23, opisz to jako YYYY.MM.DD.
+          customFormatLabel: Własny format daty
+          dateConfigDescription: Wybierz format wartości w tej kolumnie, aby można je było
+            zaimportować jako prawidłowe daty.
+          dateInputLabel: Format daty
+          dropDownLabel: Wybierz format
+          emptyPreview: Nie udało się odczytać
+          header: Skonfiguruj format daty
+          invalidDateFormatWarning: W kolumnie są wartości, które nie pasują do tego
+            formatu. Czy na pewno wybrano właściwy format?
+          listSubHeaders:
+            custom: Własny
+            dates: Formaty dat
+            personNumbers: Numery identyfikacyjne osób
+          noCustomFormatWarning: Nie podano własnego formatu daty.
+          personNumberFormat:
+            dk:
+              description: Wartości w tej kolumnie zostaną przekształcone w daty na podstawie
+                10-cyfrowych duńskich numerów CPR (DDMMYY-XXXX lub DDMMYYXXXX).
+              label: Duński numer CPR
+            no:
+              description: Wartości w tej kolumnie zostaną przekształcone w daty na podstawie
+                11-cyfrowych norweskich numerów fødselsnummer (DDMMYYXXXXX lub
+                DDMMYY-XXXXX).
+              label: Norweski fødselsnummer
+            se:
+              description: Wartości w tej kolumnie zostaną przekształcone w daty na podstawie
+                10- lub 12-cyfrowych szwedzkich numerów personnummer
+                (YYMMDD-XXXX lub YYYYMMDD-XXXX).
+              label: Szwedzki personnummer
+        enum:
+          header: Przypisz wartości do opcji
+          none: Brak
+          numberOfRows: '{numRows, plural, =1 {1 wiersz} one {# wiersz} few {# wiersze}
+            many {# wierszy} other {# wiersza}}'
+          value: Wartość
+        genders:
+          label: Płeć
+          selectLabels:
+            f: Kobieta
+            m: Mężczyzna
+            o: Inna
+            unknown: Nieznana
+        ids:
+          confirmIDChange:
+            description: Zamierzasz zmienić ID importu z {currentImportID} na {newImportID}.
+            title: Potwierdź zmianę ID importu
+          externalIDInfo: Zewnętrzne ID to identyfikator pochodzący z innego systemu niż
+            Zetkin, np. z osobnej bazy członkowskiej. Można go używać do
+            wyszukiwania i identyfikowania osób w Zetkinie.
+          field:
+            email: E-mail
+            ext_id: Zewnętrzne ID
+            id: ID Zetkin
+          importCheckboxDescription: To pole posłuży do wyszukania osób już istniejących w
+            Zetkin. Najlepiej, aby jego wartość była unikatowa w każdym wierszu
+          importCheckboxLabel: Użyj pola {importID} jako ID importu
+          importID: ID importu
+          importIDDescription: '{importID, select, id {ID Zetkin posłuży do wyszukiwania i
+            identyfikowania osób w Zetkinie.} email {E-mail może posłużyć do
+            wyszukiwania i identyfikowania osób w Zetkinie.} other {Zewnętrzne
+            ID może posłużyć do wyszukiwania i identyfikowania osób w
+            Zetkinie.}}'
+          skipRowDescription: Nie zostaną utworzone żadne nowe osoby
+          wrongEmailFormatWarning: W tej kolumnie są wartości, które nie są prawidłowymi
+            adresami e-mail.
+          wrongIDFormatWarning: Wartości w tej kolumnie nie wyglądają na ID Zetkin. ID
+            Zetkin zawiera wyłącznie cyfry. Jeśli niektóre komórki zawierają np.
+            litery, nie można ich użyć jako ID Zetkin.
+          zetkinIDInfo: ID Zetkin to identyfikator osoby, która już jest w Zetkinie.
+            Znajdziesz go w pliku, jeśli dane zostały wyeksportowane z Zetkina.
+        orgs:
+          guess: Dopasuj organizacje automatycznie
+          header: Przypisz wartości do organizacji
+          organizations: Organizacja
+          scoreImperfect: To nie jest idealne dopasowanie
+          showOrganizationSelectButton: Przypisz do...
+          status: Status
+        tags:
+          empty: Puste
+          guess: Dopasuj tagi automatycznie
+          header: Przypisz wartości do tagów
+          numberOfRows: '{numRows, plural, =1 {1 wiersz} one {# wiersz} few {# wiersze}
+            many {# wierszy} other {# wiersza}}'
+          scoreImperfect: To nie jest idealne dopasowanie
+          tagsHeader: Tagi
+      hide: Ukryj
+      mapping:
+        configButton: Konfiguruj
+        defaultColumnHeader: Kolumna {columnIndex}
+        email: E-mail
+        emptyStateMessage: Zacznij od przypisania kolumn pliku.
+        externalID: Zewnętrzne ID
+        fileHeader: Plik
+        finishedMappingDates: Przekształcanie {numValues, plural, =1 {1 wartości} one {#
+          wartości} few {# wartości} many {# wartości} other {# wartości}} z
+          formatu {dateFormat, select, se {szwedzkiego personnummer} no
+          {norweskiego fødselsnummer} dk {duńskiego numeru CPR} other
+          {{dateFormat}}} na daty
+        finishedMappingOrganizations: 'Przypisanie do {numMappedTo, plural, =1 {1
+          organizacji} one {# organizacji} few {# organizacji} many {#
+          organizacji} other {# organizacji}}: {numPeople, plural, =1 {1 osoba}
+          one {# osoba} few {# osoby} many {# osób} other {# osoby}}'
+        finishedMappingTags: Przypisywanie {numRows, plural, =1 {1 wiersza} one {#
+          wiersza} few {# wierszy} many {# wierszy} other {# wiersza}} do
+          {numMappedTo, plural, =1 {1 tagu} one {# tagu} few {# tagów} many {#
+          tagów} other {# tagu}}
+        header: Przypisywanie
+        infoButton: Informacje
+        mapValuesButton: Przypisz wartości
+        messages:
+          manyValuesAndEmpty: '{firstValue}, {secondValue}, {thirdValue}, {numMoreValues,
+            plural, =1 {jedna inna wartość} one {# inna wartość} few {# inne
+            wartości} many {# innych wartości} other {# innej wartości}} i
+            {numEmpty, plural, =1 {jeden pusty wiersz} one {# pusty wiersz} few
+            {# puste wiersze} many {# pustych wierszy} other {# pustego
+            wiersza}}.'
+          manyValuesNoEmpty: '{firstValue}, {secondValue}, {thirdValue} i {numMoreValues,
+            plural, =1 {jedna inna wartość} one {# inna wartość} few {# inne
+            wartości} many {# innych wartości} other {# innej wartości}}.'
+          oneValueAndEmpty: '{firstValue} i {numEmpty, plural, =1 {jeden pusty wiersz} one
+            {# pusty wiersz} few {# puste wiersze} many {# pustych wierszy}
+            other {# pustego wiersza}}.'
+          oneValueNoEmpty: '{firstValue}.'
+          onlyEmpty: '{numEmpty, plural, =1 {jeden pusty wiersz} one {# pusty wiersz} few
+            {# puste wiersze} many {# pustych wierszy} other {# pustego
+            wiersza}}.'
+          readOnlyField: '{title} (tylko do odczytu)'
+          threeValuesAndEmpty: '{firstValue}, {secondValue}, {thirdValue} i {numEmpty,
+            plural, =1 {jeden pusty wiersz} one {# pusty wiersz} few {# puste
+            wiersze} many {# pustych wierszy} other {# pustego wiersza}}.'
+          threeValuesNoEmpty: '{firstValue}, {secondValue} i {thirdValue}.'
+          twoValuesAndEmpty: '{firstValue}, {secondValue} i {numEmpty, plural, =1 {jeden
+            pusty wiersz} one {# pusty wiersz} few {# puste wiersze} many {#
+            pustych wierszy} other {# pustego wiersza}}.'
+          twoValuesNoEmpty: '{firstValue} i {secondValue}.'
+        notEnoughRows: Plik nie zawiera wystarczającej liczby wierszy, aby zaimportować
+          jakiekolwiek dane
+        organization: Organizacja
+        selectZetkinField: Importuj jako...
+        tags: Tagi
+        unfinished:
+          date: Musisz skonfigurować format daty
+          enum: Musisz przypisać wartości
+          gender: Musisz przypisać wartości
+          id: Musisz skonfigurować identyfikatory
+          org: Musisz przypisać wartości
+          tag: Musisz przypisać wartości
+        zetkinFieldGroups:
+          fields: Pola
+          id: ID
+          other: Inne
+        zetkinHeader: Zetkin
+        zetkinID: ID Zetkin
+      preview:
+        columnHeader:
+          gender: Płeć
+          org: Organizacja
+          tags: Tagi
+        genders:
+          f: Kobieta
+          m: Mężczyzna
+          o: Inna
+          unknown: Nieznana
+        ids:
+          email: E-mail
+          id: ID Zetkin
+        next: Dalej
+        noOrg: Brak organizacji
+        noTags: Brak tagów
+        noValue: Brak wartości
+        previous: Wstecz
+        title: Podgląd przypisania
+      settings:
+        firstRowIsHeaders: Pierwszy wiersz zawiera nagłówki
+        header: Ustawienia
+        sheetSelectHelpText: Plik ma kilka arkuszy – wybierz, którego użyć.
+        sheetSelectLabel: Arkusz
+        skipUnknown: Pomiń wiersze z nieznanymi ID (nigdy nie twórz nowych osób)
+      show: Pokaż
+      statusMessage:
+        done: Skonfigurowano import {numConfiguredPeople, plural, =1 {1 osoby} one {#
+          osoby} few {# osób} many {# osób} other {# osoby}}
+        notDone: Konfiguracja jest niekompletna
+      title: Importuj osoby
+    impactSummary:
+      future:
+        created: '{numPeople, plural, =1 {Zostanie utworzona {number} nowa osoba} one
+          {Zostanie utworzona {number} nowa osoba} few {Zostaną utworzone
+          {number} nowe osoby} many {Zostanie utworzonych {number} nowych osób}
+          other {Zostanie utworzone {number} nowej osoby}}'
+        defaultDesc: 'Planowana zmiana pola „{field}”: {numPeople}'
+        organization: organizacji
+        orgs: 'Dodanie do {org}: {numPeople}'
+        tags: tagów
+        tagsDesc: 'Dodanie {tags}: {numPeople}'
+        updated: '{numPeople, plural, =1 {Zostanie zaktualizowana {number} osoba} one
+          {Zostanie zaktualizowana {number} osoba} few {Zostaną zaktualizowane
+          {number} osoby} many {Zostanie zaktualizowanych {number} osób} other
+          {Zostanie zaktualizowane {number} osoby}}'
+      past:
+        created: '{numPeople, plural, =1 {Utworzono {number} nową osobę} one {Utworzono
+          {number} nową osobę} few {Utworzono {number} nowe osoby} many
+          {Utworzono {number} nowych osób} other {Utworzono {number} nowej
+          osoby}}'
+        defaultDesc: 'Zmieniono pole „{field}”: {numPeople}'
+        organization: organizacji
+        orgs: 'Dodano do {org}: {numPeople}'
+        tags: tagi
+        tagsDesc: 'Dodano {tags}: {numPeople}'
+        updated: '{numPeople, plural, =1 {Zaktualizowano {number} osobę} one
+          {Zaktualizowano {number} osobę} few {Zaktualizowano {number} osoby}
+          many {Zaktualizowano {number} osób} other {Zaktualizowano {number}
+          osoby}}'
+      people: '{number} {numPeople, plural, =1 {osoba} one {osoba} few {osoby} many
+        {osób} other {osoby}}'
+      peopleToSubOrg: '{orgName} ({num})'
+    importStatus:
+      completed:
+        desc: Dane zostały zaimportowane do Zetkina
+        title: Import zakończony
+      completedChanges: Wprowadzone zmiany
+      error:
+        desc: Do Zetkina nie zaimportowano żadnych danych
+        title: Import nie powiódł się
+      loadingState: Importowanie
+      scheduled:
+        desc: Możesz bezpiecznie zamknąć to okno – wyślemy ci e-mail, gdy import się
+          zakończy.
+        title: To duży import — wczytanie danych do Zetkin zajmie trochę czasu!
+    preflight:
+      headers:
+        messages: Komunikaty
+        summary: Podsumowanie
+      messages:
+        common:
+          back: Wróć
+          checkbox: Rozumiem i chcę mimo to kontynuować
+          fewRows: Ten problem występuje w wierszach {commaRows} i {lastRow}.
+          manyRows: Ten problem występuje w wierszach {commaRows} oraz w {additionalRows,
+            plural, =1 {1 dodatkowym wierszu} one {# dodatkowym wierszu} few {#
+            dodatkowych wierszach} many {# dodatkowych wierszach} other {#
+            dodatkowego wiersza}}.
+          singleRow: Ten problem występuje w wierszu {row}.
+        invalidFormat:
+          title: 'Nieprawidłowy format pola: {field}'
+        invalidOrgCountry:
+          description: Uniemożliwia to automatyczne rozpoznanie np. telefonicznych numerów
+            kierunkowych krajów. Skontaktuj się z pomocą techniczną, aby to
+            poprawić.
+          title: 'Prawdopodobnie nieprawidłowy kod kraju organizacji: {code}'
+        majorChange:
+          description: To ostrzeżenie pojawia się, gdy zmiana dotyczy ponad 30%
+            importowanych osób. Upewnij się, że kolumny zostały poprawnie
+            skonfigurowane
+          title: 'Ten import nadpisze pole „{field}” (liczba osób: {amount})'
+        missingIdAndName:
+          description: Każdy wiersz musi zawierać co najmniej imię i nazwisko albo ID
+            osoby, która już istnieje w Zetkinie.
+          title: Nie wszystkie wiersze zawierają dane identyfikujące
+        noImpact:
+          description: Może to wynikać z tego, że plik nie zawiera nowych danych, albo z
+            nieznanego błędu.
+          descriptionSkipped: Może to wynikać z tego, że plik nie zawiera nowych danych
+            albo wszystkie nowe dane zostały pominięte zgodnie z ustawieniami. W
+            rzadkich przypadkach przyczyną może być nieznany błąd.
+          title: Ten import nie wprowadziłby żadnych zmian
+        ok:
+          description: Sprawdź, czy podsumowanie wygląda dobrze, i kliknij „Importuj”, aby
+            przeprowadzić import.
+          title: Nie znaleziono problemów!
+        unconfiguredId:
+          description: Spowoduje to powstanie duplikatów w bazie danych. Jeśli to twój
+            pierwszy import, zalecamy wrócić i wybrać zewnętrzne ID, którego
+            będzie można używać w przyszłości.
+          title: Nie wybrano kolumny z ID
+        unconfiguredIdAndName:
+          description: Każdy import musi zawierać co najmniej imiona i nazwiska albo ID
+            osób, które już istnieją w Zetkinie.
+          title: Nie skonfigurowano kolumn identyfikujących
+        unexpectedError:
+          description: Nie zaimportowano żadnych osób. Możesz wrócić i sprawdzić
+            ustawienia importu albo wybrać nowy plik do zaimportowania. W
+            przesłanym formularzu były błędy. Spróbuj ponownie i upewnij się, że
+            podano wszystkie potrzebne informacje. Jeśli błąd się powtarza,
+            skontaktuj się z pomocą techniczną pod adresem info@zetkin.org
+          title: Coś poszło nie tak i import został przerwany
+        unknownError:
+          description: Skontaktuj się z pomocą techniczną, jeśli potrzebujesz pomocy w
+            zrozumieniu problemu.
+          title: Wystąpił nieznany błąd
+        unknownPerson:
+          description: Kolumnę skonfigurowano jako ID Zetkin, ale zawiera ona ID, które
+            nie istnieją. Czy chodziło o zewnętrzne ID, a może część osób
+            usunięto po utworzeniu pliku?
+          title: Próba aktualizacji rekordów, które nie istnieją
+        validating: Sprawdzanie
+    steps:
+      configure: Konfiguracja
+      import: Import
+      upload: Przesyłanie
+      validate: Sprawdzenie
+    uploadDialog:
+      dialogButtons:
+        configure: Konfiguruj
+        restart: Zacznij od nowa
+      instructions: '{link} lub przeciągnij i upuść'
+      loading: Wczytywanie pliku...
+      release: Upuść plik tutaj
+      selectClick: Kliknij, aby przesłać
+      types: CSV, XLS lub XLSX
+      unsupportedFile: Nieobsługiwany format pliku.
+    validation:
+      messages: Komunikaty
+      people: '{numPeople, plural, =1 {osoba} one {osoba} few {osoby} many {osób}
+        other {osoby}}'
+      statusMessages:
+        create: Ten import utworzy {numCreated, plural, =1 {1 osobę} one {# osobę} few
+          {# osoby} many {# osób} other {# osoby}}.
+        createAndUpdate: Ten import utworzy {numCreated, plural, =1 {1 osobę} one {#
+          osobę} few {# osoby} many {# osób} other {# osoby}} i zaktualizuje
+          {numUpdated, plural, =1 {1 osobę} one {# osobę} few {# osoby} many {#
+          osób} other {# osoby}}.
+        error: Musisz poprawić błędy, zanim będzie można zaimportować dane
+        update: Ten import zaktualizuje {numUpdated, plural, =1 {1 osobę} one {# osobę}
+          few {# osoby} many {# osób} other {# osoby}}.
+  joinForms:
+    defaultTitle: Formularz bez nazwy
+    deleteJoinForm:
+      success: Usunięto „{title}”
+      title: Usuń formularz dołączenia
+      warning: Czy na pewno chcesz usunąć „{title}”?
+    embedding:
+      copyLink: Kopiuj adres URL do osadzenia
+      delete: Usuń
+      formSubmitted: Formularz wysłany
+      linkCopied: Skopiowano adres URL do osadzenia.
+      openLink: Otwórz teraz
+      submitButton: Wyślij
+    formPane:
+      labels:
+        addField: Dodaj pole
+        description: Opis
+        requireEmailVerification: Wymagaj weryfikacji adresu e-mail
+        shareWithSuborgs: Udostępnij podorganizacjom
+        title: Tytuł
+      title: Edytuj formularz
+    forms: Formularze
+    states:
+      accepted: Zatwierdzone
+      pending: Oczekujące
+    status: Status
+    submissionList:
+      approveButton: Zatwierdź
+      firstName: Imię
+      form: Formularz
+      lastName: Nazwisko
+      noFilteringResults: Filtrowanie nie dało żadnych wyników.
+      rejectButton: Odrzuć
+      timestamp: Data i godzina
+    submissionPane:
+      allForms: Wszystkie formularze
+      allStatuses: Wszystkie
+      approveButton: Zatwierdź
+      form: Formularz
+      rejectButton: Odrzuć
+    submissionVerifiedPage:
+      h: Dziękujemy!
+      info: Twoje zgłoszenie zostało zweryfikowane. Wkrótce rozpatrzą je osoby
+        organizujące działania w organizacji „{org}”.
+    submitToken:
+      copySubmitToken: Kopiuj token wysyłania
+      submitTokenCopied: Skopiowano token wysyłania.
+  journeys:
+    instance:
+      addAssigneeButton: Dodaj osobę odpowiedzialną
+      addSubjectButton: Dodaj osobę
+      addSubjectLabel: Dodaj osobę
+      assignPersonLabel: Przypisz osobę
+      closeButton:
+        dialog:
+          outcomeFieldPlaceholder: Opisz wynik ścieżki „{singularLabel}”
+          outcomeLabel: Wynik
+          outcomeTagsDescription: Dodaj tagi opisujące wynik.
+          outcomeTagsLabel: Tagi wyniku
+        error: Wystąpił błąd podczas zamykania ścieżki „{singularLabel}”
+        label: 'Zamknij: {singularLabel}'
+      collapseButton: Zwiń
+      createAndApplyTagButton: Utwórz i zastosuj
+      created: Utworzono {relative}
+      deadlineLabel: '(Termin minął: {date})'
+      dueDateInputClear: Wyczyść
+      dueDateInputLabel: Termin
+      editButton: Edytuj
+      ellipsisMenu:
+        convert: Zmień typ na…
+        deletion:
+          delete: Usuń „{instanceTitle}”
+          warning: Ścieżka „{instanceTitle}” zostanie usunięta. Tej czynności nie można
+            cofnąć.
+      expandButton: Rozwiń
+      markedCompleteLabel: Oznaczono jako ukończony {relativeTime}
+      newInstance:
+        draft: Szkic
+        openingNote: Notatka otwierająca
+        submitLabel: 'Utwórz nową ścieżkę: {journey}'
+        title: 'Nowa ścieżka: {journey}'
+      noMilestones: Brak etapów.
+      noOutcomeDetails: Nie podano szczegółów wyniku.
+      percentComplete: Ukończono {percentComplete}%
+      reopenButton:
+        error: Wystąpił błąd podczas ponownego otwierania ścieżki „{singularLabel}”
+        label: 'Otwórz ponownie: {singularLabel}'
+      sections:
+        assigned: Osoby odpowiedzialne
+        members: Osoby objęte ścieżką
+        milestones: Etapy
+        outcome: Ta ścieżka ({journeyTitle}) jest zamknięta.
+        summary: Podsumowanie
+        timeline: Notatki
+      summaryPlaceholder: Wpisz krótki opis stanu tej ścieżki ({journeyTitle}).
+      updated: ostatnia aktywność {relative}
+    instances:
+      columns:
+        assignees: Osoby odpowiedzialne
+        created: Utworzono
+        id: ID
+        nextMilestoneDeadline: Termin następnego etapu
+        nextMilestoneTitle: Następny etap
+        outcome: Notatki o wyniku
+        subjects: Osoby
+        summary: Podsumowanie
+        tagsFree: Tagi
+        title: Tytuł
+        updated: Ostatnia aktualizacja
+      export:
+        headers:
+          assignees: Osoby odpowiedzialne
+          closed: Zamknięto
+          created: Utworzono
+          id: ID
+          journey: Ścieżka
+          nextMilestone: Następny etap
+          nextMilestoneDeadline: Termin następnego etapu
+          outcome: Wynik
+          subjects: Osoby objęte ścieżką
+          summary: Podsumowanie
+          title: Tytuł
+          unsortedTags: Tagi bez grupy
+          updated: Zaktualizowano
+      filters:
+        doesNotHaveOperator: nie ma
+        doesNotIncludeOperator: nie zawiera
+        hasOperator: ma
+        includesOperator: zawiera
+        isEmptyOperator: jest puste
+        isNotOperator: nie jest
+        isOperator: jest
+        milestoneLabel: Etap
+        personLabel: Osoba
+        tagLabel: Tag
+      menu:
+        downloadCsv: 'Pobierz jako CSV: {pluralLabel}'
+        downloadXlsx: 'Pobierz jako Excel: {pluralLabel}'
+    journeys:
+      buttonClose: Zamknij
+      buttonOpen: Otwórz
+      cardCTA: Zobacz wszystkie
+      closedCount: 'Zamknięte: {numberClosed}'
+      conversionSnackbar:
+        error: Coś poszło nie tak podczas przekształcania ścieżki.
+        success: Ścieżka została przekształcona!
+      editJourneyTitleAlert:
+        error: Błąd. Nie zaktualizowano tytułu.
+        success: Zaktualizowano tytuł!
+      lastActivity: Ostatnia aktywność
+      menu:
+        downloadCsv: Pobierz wszystko jako CSV
+        downloadXlsx: Pobierz wszystko jako Excel
+      nextMilestone: Następny etap
+      openCount: 'Otwarte: {numberOpen}'
+      overview:
+        overviewTitle: Wszystkie ścieżki
+      statusClosed: Zamknięta
+      statusOpen: Otwarta
+      tabs:
+        closed: Zamknięte
+        manage: Zarządzanie
+        milestones: Etapy
+        open: Otwarte
+        overview: Przegląd
+        timeline: Oś czasu
+      title: Ścieżki
+  home:
+    activityList:
+      actions:
+        areaAssignment: Dołącz
+        call: Zacznij dzwonić
+        connectAndSignUp: Połącz konto i zgłoś się
+        details: Czytaj więcej
+        loginToSignUp: Zaloguj się, aby się zgłosić
+        signUp: Zgłoś się
+        undoSignup: Wycofaj zgłoszenie
+      emptyListMessage: Nie masz zgłoszeń na żadne działania
+      eventStatus:
+        booked: 'Zapisano cię na to wydarzenie i osoby organizujące na ciebie liczą.
+          Jeśli musisz zrezygnować, skontaktuj się z: {org}.'
+        needed: Potrzebujemy cię
+        signedUp: Twoje zgłoszenie zostało wysłane
+      filters:
+        call: Dzwonienie
+        canvass: Obszary
+        event: Wydarzenia
+    allEventsList:
+      emptyList:
+        message: Nie znaleziono żadnych wydarzeń
+        removeFiltersButton: Wyczyść filtry
+      filterButtonLabels:
+        organizations: '{numOrgs, plural, =0 {Organizacje} =1 {1 organizacja} one {#
+          organizacja} few {# organizacje} many {# organizacji} other {#
+          organizacji}}'
+        selectDate: Wybierz datę
+        thisWeek: W tym tygodniu
+        today: Dzisiaj
+        tomorrow: Jutro
+    defaultTitles:
+      areaAssignment: Akcja terenowa bez nazwy
+      callAssignment: Zdzwonka bez nazwy
+      event: Wydarzenie bez nazwy
+      noLocation: Brak fizycznej lokalizacji
+    footer:
+      privacyPolicy: Polityka prywatności
+    myOrgs:
+      followButton: Obserwuj
+      organizeButton: Organizuj
+      unfollowButton: Przestań obserwować
+    settings:
+      accountSettings:
+        email:
+          addInstructions: Dodaj adres e-mail do konta, aby móc logować się hasłem.
+          changeInstructions: Jeśli chcesz zmienić adres e-mail, napisz na info@zetkin.org.
+          errorText: Wystąpił błąd. Spróbuj ponownie lub skontaktuj się z Fundacją Zetkin,
+            aby uzyskać pomoc.
+          label: Adres e-mail
+          saveButton: Zapisz
+        header: Ustawienia konta
+      appPreferences:
+        header: Preferencje aplikacji
+        lang:
+          auto: Automatycznie (zgodnie z ustawieniami przeglądarki)
+          label: Język
+          saveButton: Zapisz i wczytaj ponownie
+    tabs:
+      feed: Wszystkie wydarzenia
+      home: Moje działania
+      orgs: Moje organizacje
+      settings: Ustawienia
+    title: Mój Zetkin
+    ics:
+      joinEvent: 'Dołącz do wydarzenia tutaj: {eventLink}'
+    newLandingPageAlert:
+      description: Jeśli szukasz stron dla osób organizujących, od teraz znajdziesz
+        je, klikając przycisk w nagłówku poniżej.
+      title: To twoja nowa strona startowa
+  organizations:
+    allEventsList:
+      emptyList:
+        message: Nie znaleziono żadnych wydarzeń
+        removeFiltersButton: Wyczyść filtry
+      filterButtonLabels:
+        locations: 'Lokalizacje: {count}'
+        organizations: '{numOrgs, plural, =0 {Organizacje} =1 {1 organizacja} one {#
+          organizacja} few {# organizacje} many {# organizacji} other {#
+          organizacji}}'
+        selectDate: Wybierz datę
+        thisWeek: W tym tygodniu
+        today: Dzisiaj
+        tomorrow: Jutro
+    authDialog:
+      cancelButton: Anuluj
+      content: Aby zgłaszać się na wydarzenia, potrzebujesz konta w Zetkinie.
+      label: Zgłoś się
+      loginButton: Zaloguj się i wróć
+    eventPage:
+      cancelSignup: Wycofaj zgłoszenie
+      cancelledHeader: To wydarzenie zostało odwołane
+      cancelledParagraph: Nie można już zgłaszać się na to wydarzenie. Jeśli masz już
+        zgłoszenie, nie oczekujemy twojej obecności.
+      contactPerson:
+        default: 'Osoba kontaktowa: {name}'
+        you: Jesteś osobą kontaktową
+      defaultTitle: Wydarzenie bez nazwy
+      haveAccount: Mam konto
+      loading: Wczytywanie...
+      noDescription: To wydarzenie nie ma opisu
+      noLocation: Brak fizycznej lokalizacji
+      partOfProject: Część projektu {projectLink}
+      participatingInfo: '{participatingCount, plural, =1 {# osoba bierze udział} one
+        {# osoba bierze udział} few {# osoby biorą udział} many {# osób bierze
+        udział} other {# osoby bierze udział}}'
+      today: Dzisiaj
+    gen3:
+      description: To nowa (trzecia generacja) aplikacja internetowa dla osób
+        organizujących. Jeśli znasz starą wersję, znajdziesz tu wiele nowych
+        funkcji i ulepszony interfejs. Jeśli jednak chcesz, przez jakiś czas
+        możesz nadal korzystać ze starej aplikacji.
+      gen2Button: Przejdź do starego interfejsu
+      title: Witamy w nowym Zetkinie!
+    home:
+      footer:
+        privacyPolicy: Polityka prywatności
+      header:
+        calendarLinkCopied: Skopiowano link do kalendarza
+        connect: Połącz konto
+        copyIcsUrl: Kopiuj adres URL subskrypcji kalendarza
+        follow: Obserwuj
+        login: Zaloguj się i połącz konto
+        organize: Organizuj
+        unfollow: Przestań obserwować
+        userMenu: Menu użytkownika ({initials})
+      map:
+        viewInList: Zobacz na liście
+        viewOnMap: Zobacz na mapie
+      menu:
+        logout: Wyloguj się
+        myZetkin: Mój Zetkin
+        organize: Organizuj
+        settings: Ustawienia
+      tabs:
+        calendar: Kalendarz
+        suborgs: Odkrywaj
+    noEventsBlurb:
+      description: '{org} nie ma nadchodzących wydarzeń.'
+      headline: Brak nadchodzących wydarzeń
+    notOrganizer:
+      description: Ta część Zetkin jest dostępna tylko dla osób, którym uprawniona
+        osoba z organizacji nadała dostęp organizatora. Obecnie nie masz
+        wystarczających uprawnień. Jeśli uważasz, że to pomyłka, skontaktuj się
+        z osobami odpowiedzialnymi za Zetkin w twojej organizacji lub z Fundacją
+        Zetkin.
+      myPageButton: Przejdź do portalu aktywistów
+      title: Nie masz dostępu organizatora
+    overview:
+      suborgs:
+        title: Podorganizacje
+    page:
+      title: 'Wybierz organizację:'
+    sidebar:
+      allOrganizations: Wszystkie organizacje
+      filter:
+        noResults: Brak organizacji pasujących do tego filtra
+        topLevel: Organizacja najwyższego poziomu
+      filtered: Przefiltrowane
+      recent:
+        clear: Wyczyść
+        title: Ostatnio używane organizacje
+    signupChoiceModal:
+      description: Użyj konta w Zetkinie, aby zgłosić się na wydarzenie. Jeśli nie
+        masz konta, nie martw się – możesz zgłosić się bez niego.
+      title: Jak chcesz się zgłosić?
+      withAccount: Z kontem
+      withoutAccount: Bez konta
+    subOrgEventBlurb:
+      description: W {orgsElem} {numOrgs, plural, =1 {podorganizacji} one
+        {podorganizacji} few {podorganizacjach} many {podorganizacjach} other
+        {podorganizacji}} {numEvents, plural, =1 {jest {eventsElem} dodatkowe
+        wydarzenie} one {jest {eventsElem} dodatkowe wydarzenie} few {są
+        {eventsElem} dodatkowe wydarzenia} many {jest {eventsElem} dodatkowych
+        wydarzeń} other {jest {eventsElem} dodatkowego wydarzenia}}.
+      headline: Dowiedz się więcej
+      showButton: Pokaż wszystkie wydarzenia
+  profile:
+    customFields:
+      notEditable: Twoja organizacja nie może edytować tego pola
+    delete:
+      button: Usuń osobę
+      confirm: Czy na pewno chcesz usunąć profil „{name}” z organizacji „{org}” i
+        wszystkich powiązanych organizacji? Tej czynności nie można cofnąć.
+      title: Usuń osobę
+      warning: Tego nie można cofnąć!
+    details:
+      title: Szczegóły
+    editButton: 'Edytuj: {title}'
+    editButtonClose: 'Zakończ edycję: {title}'
+    editButtonLabel: Edytuj szczegóły
+    editPersonHeader: 'Edytuj osobę: {person}'
+    ellipsisMenu:
+      merge: Scal z...
+    events:
+      noPast: Brak minionych wydarzeń
+      noUpcoming: Brak nadchodzących wydarzeń
+      past: Minione wydarzenia
+      upcoming: Nadchodzące wydarzenia
+    genders:
+      f: Kobieta
+      m: Mężczyzna
+      o: Inna
+      unknown: Nieznana
+    journeys:
+      addButton: Rozpocznij nową ścieżkę
+      title: Ścieżki
+    notes:
+      addNoteButton: Dodaj notatkę
+      cancelButton: Anuluj
+      note:
+        author: '{authorName} — dodano notatkę'
+        delete: Usuń
+        deleteWarningDescription: Czy na pewno chcesz usunąć tę notatkę dotyczącą
+          profilu „{name}”? Usunięcia notatki nie można cofnąć.
+        deleteWarningTitle: Usuń notatkę
+      placeHolder: Napisz notatkę
+      title: Notatki
+    numberOfChangesMessage: Aktualizacja obejmie {number, plural, =1 {1 pole} one {#
+      pole} few {# pola} many {# pól} other {# pola}}
+    organizations:
+      add: Dodaj nową podorganizację
+      addError: Nie udało się dodać tej organizacji
+      removeError: Nie udało się usunąć tej organizacji
+      title: Organizacje
+    resetButton: Resetuj
+    role:
+      noRole: Brak roli
+    saveButton: Zapisz
+    surveySubmissions:
+      showMore: + jeszcze {numExtra}
+      title: Wypełnione ankiety
+    tabs:
+      events: Wydarzenia
+      manage: Zarządzanie
+      profile: Profil
+    tags:
+      createAndApplyLabel: Utwórz i zastosuj
+    user:
+      hasAccount: Połączono z kontem w Zetkinie
+      noAccount: Brak połączenia z kontem w Zetkinie
+  projects:
+    activeProjects:
+      header: Aktywne
+    activitiesOverview:
+      button: Przeglądaj wszystkie działania
+      empty: Brak działań tego dnia
+      endsTomorrow: kończy się jutro
+      extraActivities: + jeszcze {numExtra}
+      goToActivities: Zobacz wszystkie nadchodzące działania.
+      noActivities: W tym tygodniu nie ma żadnych działań.
+      noDescription:
+        addOneNow: Dodaj go teraz.
+        text: Ten projekt nie ma jeszcze opisu. {addOneNow}
+      nothingTomorrow: Nic nie zaplanowano na jutro
+      startsTomorrow: zaczyna się jutro
+      subtitles:
+        endsLater: Kończy się {relative}
+        endsToday: Kończy się dzisiaj
+        sentEarlier: Wysłano {relative}
+        sentLater: Zostanie wysłany {relative}
+        startsLater: Zaczyna się {relative}
+        startsToday: Zaczyna się dzisiaj
+      thisWeekCard: Także w tym tygodniu
+      title: Nadchodzące działania
+      todayCard: Dzisiaj
+      tomorrowCard: Jutro
+    activityList:
+      eventItem:
+        contact: Nie przypisano osoby kontaktowej
+        locations: 'Lokalizacje: {count}'
+        reminders: '{numMissing, plural, =1 {Jedna osoba nie otrzymała jeszcze
+          przypomnienia} one {# osoba nie otrzymała jeszcze przypomnienia} few
+          {# osoby nie otrzymały jeszcze przypomnienia} many {# osób nie
+          otrzymało jeszcze przypomnienia} other {# osoby nie otrzymało jeszcze
+          przypomnienia}}'
+        signups: Są oczekujące zgłoszenia
+    all:
+      cardAriaLabel: Otwórz projekt „{title}”
+      cardCTA: Przejdź do projektu
+      create: Utwórz nowy projekt
+      filter:
+        areaAssignments: Akcje terenowe
+        calls: Zdzwonki
+        emails: E-maile
+        filter: Filtruj wyniki
+        standalones: Wydarzenia poza projektami
+        surveys: Ankiety
+      header: Projekty
+      indefinite: Bez terminu zakończenia
+      projectFilterPlaceholder: Wpisz, aby filtrować projekty
+      unsorted: Nieposortowane projekty
+      upcoming: 'Nadchodzące wydarzenia: {numEvents, number}.'
+    allProjects:
+      noActivities: Jeśli twoja organizacja ma działania, które nie należą do żadnego
+        projektu, pojawią się tutaj.
+      viewArchive: Zobacz archiwum
+    archivedProjects:
+      header: Zarchiwizowane
+      hideShowButton:
+        hide: Ukryj zarchiwizowane projekty
+        show: Pokaż zarchiwizowane projekty
+    assigneeActions: Działania przypisanych osób
+    calendarView: Zobacz wszystko w kalendarzu
+    changeProjectDialog:
+      moveButtonLabel: Przenieś
+    createButton:
+      createActivity: Utwórz
+      createAreaAssignment: Akcja terenowa
+      createCallAssignment: Zdzwonka
+      createEmail: E-mail
+      createEvent: Wydarzenie
+      createMultiShiftEvent: Wydarzenie z podziałem na zmiany
+      createSurvey: Ankieta
+      createTask: Zadanie
+    events: Wydarzenia
+    feedback:
+      copy: Zbieranie opinii (podczas zdzwonek lub osobno) może pomóc ci pracować
+        skuteczniej
+      create: Utwórz ankietę
+      heading: Opinie i ankiety (nie skonfigurowano)
+    form:
+      archiveProject:
+        archive: Zarchiwizuj projekt
+        unarchive: Przywróć z archiwum
+      createAreaAssignment:
+        defaultQuestion: Czy udało ci się wykonać zadanie?
+      createCallAssignment:
+        newCallAssignment: Moja zdzwonka
+      createEmail:
+        newEmail: E-mail bez nazwy
+      createProject:
+        create: Utwórz projekt
+        error: Wystąpił błąd podczas tworzenia projektu
+        newProject: Mój projekt
+      createSurvey:
+        newSurvey: Moja ankieta
+      createTask:
+        title: Utwórz zadanie
+      deleteProject:
+        cancel: Anuluj
+        error: Wystąpił błąd podczas usuwania projektu
+        submitButton: Potwierdź usunięcie
+        title: Usuń projekt
+        warning: Czy na pewno chcesz usunąć ten projekt? Tej czynności nie można cofnąć.
+      description: Opis
+      edit: Edytuj projekt
+      editProjectTitle:
+        error: Błąd podczas aktualizacji nazwy projektu
+        success: Zaktualizowano nazwę projektu
+      manager:
+        label: Osoba prowadząca projekt
+      name: Nazwa
+      requestError: Wystąpił błąd. Spróbuj ponownie.
+      required: Wymagane
+      status:
+        draft: Szkic
+        heading: Status
+        published: Opublikowany
+      visibility:
+        heading: Widoczność
+        private: Prywatny
+        public: Publiczny
+    indefinite: Bez określonego terminu zakończenia
+    layout:
+      activities: Działania
+      allProjects: Wszystkie projekty i działania
+      archive: Archiwum
+      calendar: Kalendarz
+      insights: Statystyki
+      overview: Przegląd
+    linkGroup:
+      createActivity: Utwórz
+      createAreaAssignment: Akcja terenowa
+      createCallAssignment: Zdzwonka
+      createEmail: E-mail
+      createEvent: Wydarzenie
+      createSurvey: Ankieta
+      createTask: Zadanie
+      public: Strona publiczna
+      settings: Edytuj ustawienia
+    mobilization:
+      copy: Zorganizowanie zdzwonki mobilizującej twoją organizację wielokrotnie
+        zwiększy udział
+      create: Utwórz zdzwonkę
+      heading: Mobilizacja i docieranie do ludzi (brak skonfigurowanych)
+    noManager: Brak osoby prowadzącej projekt
+    publicProjectPage:
+      calendarLinkCopied: Skopiowano link do kalendarza
+      copyIcsUrl: Kopiuj adres URL subskrypcji kalendarza
+      eventList:
+        emptyList:
+          message: Nie znaleziono żadnych wydarzeń
+          removeFiltersButton: Wyczyść filtry
+        filterButtonLabels:
+          locations: 'Lokalizacje: {count}'
+          selectDate: Wybierz datę
+          thisWeek: W tym tygodniu
+          today: Dzisiaj
+          tomorrow: Jutro
+        noEventsBlurb:
+          description: '{project} nie ma nadchodzących wydarzeń.'
+          headline: Brak nadchodzących wydarzeń
+      map:
+        viewInListButton: Zobacz na liście
+        viewOnMapButton: Zobacz na mapie
+    shared:
+      cta: Zobacz udostępnione działania
+      noActivities: Wszystkie bieżące działania udostępnione twojej organizacji
+        pojawią się tutaj.
+      noArchives: Wszystkie zakończone działania udostępnione twojej organizacji
+        pojawią się tutaj.
+      title: Udostępnione nam
+    sharedLayout:
+      alertMsg: Ten projekt zawiera wyłącznie działania udostępnione przez inne
+        organizacje – możesz go przeglądać, ale nie możesz go zmieniać.
+      subtitle: '{numOfActivities, plural, =1 {1 działanie} one {# działanie} few {#
+        działania} many {# działań} other {# działania}}'
+      tabs:
+        activities: Działania
+        archive: Archiwum
+        overview: Przegląd
+      title: Udostępnione nam
+    singleProject:
+      filterActivities: Wpisz, aby filtrować
+      noActivities: W tym projekcie nie ma jeszcze żadnych działań.
+      noSearchResults: Filtrowanie nie dało żadnych wyników.
+      showPublicPage: Pokaż publiczną stronę zgłoszeń
+      status:
+        archived: Zarchiwizowany
+        draft: Szkic
+        private: Prywatny
+        public: Publiczny
+      viewArchive: Zobacz archiwum
+    taskLayout:
+      tabs:
+        assignees: Przypisane osoby
+        insights: Statystyki
+        summary: Podsumowanie
+    tasks: Zadania
+    urlCard:
+      nowAccepting: Pod tym linkiem przyjmowane są teraz zgłoszenia
+      open: Otwarte na zgłoszenia
+      preview: Podgląd projektu
+      previewPortal: Podgląd projektu w portalu aktywistów
+      visitPortal: Otwórz projekt w portalu aktywistów
+      willAccept: Pod tym linkiem będą przyjmowane zgłoszenia
+  search:
+    error: Wystąpił błąd
+    groups:
+      callassignment: Zdzwonki
+      campaign: Projekty
+      journeyinstance: Ścieżki
+      person: Osoby
+      survey: Ankiety
+      task: Zadania
+      view: Listy
+    label: Szukaj
+    noResults: Brak wyników
+    placeholder: Wpisz, aby wyszukać
+    results:
+      project: Projekt
+    showOnly:
+      callassignment: Pokaż tylko zdzwonki
+      campaign: Pokaż tylko projekty
+      journeyinstance: Pokaż tylko ścieżki
+      person: Pokaż tylko osoby
+      survey: Pokaż tylko ankiety
+      task: Pokaż tylko zadania
+      view: Pokaż tylko listy
+  settings:
+    email:
+      themes:
+        addTheme: Utwórz nowy motyw
+        delete:
+          action: Usuń
+          confirmDialog:
+            confirmButton: Tak, usuń motyw {themeId}
+            title: Usunąć motyw {themeId}?
+            warningText: Czy na pewno chcesz usunąć motyw {themeId}? Nie można tego cofnąć.
+        duplicateTheme: Duplikuj motyw
+        overview:
+          description: Motyw określa ogólny wygląd i układ e-maili – od kolorów i czcionek
+            po odstępy, przyciski i bloki treści.
+          title: Motywy
+        themeCard:
+          duplicate: Duplikuj
+          edit: Edytuj
+          title: Motyw {themeId}
+        themeEditor:
+          jsonError: Nieprawidłowy JSON
+          previewTitle: Podgląd
+          saveButton: Zapisz
+          tabs:
+            block: Blok
+            css: CSS
+            frame: Ramka
+          title: Motyw {themeId}
+        themePreview:
+          button: Zarejestruj się tutaj
+          heading:
+            paragraphPart1: Cześć
+            paragraphPart2: Z radością zapraszamy cię na panel dyskusyjny 1 maja
+            paragraphPart3: 'Czego możesz się spodziewać:'
+          paragraph:
+            paragraph1: 'Widmo krąży po Europie — widmo komunizmu. Wszystkie potęgi starej
+              Europy zawiązały święte przymierze, by je wypędzić: papież i car,
+              Metternich i Guizot, francuscy radykałowie i niemieccy szpiedzy
+              policyjni.'
+            paragraph2: Której partii opozycyjnej rządzący przeciwnicy nie okrzyknęli
+              komunistyczną? Która opozycja nie odpłaciła piętnującym zarzutem
+              komunizmu zarówno bardziej postępowym partiom opozycyjnym, jak i
+              swoim reakcyjnym przeciwnikom?
+            paragraph3: 'Z faktu tego wynikają dwa wnioski:'
+            paragraph4: Wszystkie europejskie potęgi uznają już komunizm za potęgę samą w
+              sobie.
+            paragraph5: Najwyższy czas, by komuniści otwarcie, przed całym światem,
+              przedstawili swoje poglądy, cele i dążenia, a bajce o widmie
+              komunizmu przeciwstawili manifest samej partii.
+            paragraph6: 'Aby przeczytać cały manifest, kliknij '
+            paragraph7: tutaj
+        title: Motywy
+        unsavedChanges:
+          confirmLeaving: Wyjdź bez zapisywania
+          warning: Masz niezapisane zmiany. Czy na pewno chcesz wyjść?
+    fields:
+      access:
+        onlyThisOrg: Tylko ta organizacja
+        suborgRead: Podorganizacje mogą wyświetlać
+        suborgReadAndWrite: Podorganizacje mogą edytować
+      accessTypes:
+        onlyThisOrg: Nie
+        suborgRead: Tak, mogą wyświetlać dane
+        suborgReadAndWrite: Tak, mogą zarówno wyświetlać, jak i edytować dane
+      confirmDeletion:
+        confirmButton: Tak, usuń pole „{fieldTitle}”
+        title: Usunąć pole „{fieldTitle}”?
+        warningText: Czy na pewno chcesz usunąć pole „{fieldTitle}”? Tego nie można cofnąć.
+      create:
+        accessInput: Udostępnić podorganizacjom?
+        accessInputHelper: Administratorzy tej organizacji zawsze będą mogli wyświetlać
+          i edytować te dane osób.
+        createButton: Utwórz
+        errorMessage: Podczas tworzenia pola wystąpił nieoczekiwany błąd. Spróbuj
+          ponownie. Jeśli problem się powtarza, skontaktuj się z pomocą
+          techniczną.
+        optionsInput: Opcje (oddzielone przecinkami)
+        slugInput: Nazwa techniczna (slug)
+        slugInputHelper: Nazwa techniczna musi być unikatowa i zawierać wyłącznie znaki
+          a–z, 0–9 oraz _
+        title: Utwórz nowe pole
+        titleInput: Nazwa
+        typeInput: Typ
+      customFieldTypes:
+        date: Data
+        enum: Opcje
+        json: JSON
+        lnglat: Długość i szerokość geograficzna
+        text: Tekst
+        url: URL
+      edit:
+        cancelButton: Anuluj
+        deleteButton: Usuń pole
+        errorMessage: Nie udało się zaktualizować pola.
+        optionsInput: Opcje (oddzielone przecinkami)
+        saveButton: Zapisz
+        slugInput: Nazwa techniczna (slug)
+        title: Edycja pola „{fieldTitle}”
+        titleInput: Nazwa
+        typeInput: Typ
+      list:
+        editButton: Edytuj
+        headers:
+          access: Dostęp
+          slug: Nazwa techniczna
+          title: Nazwa
+          type: Typ
+        title: Pola
+    officials:
+      addPerson:
+        addAdmin: Dodaj administratora
+        addOrganizer: Dodaj organizatora
+        administrators: administratorzy
+        alreadyInList: Już na liście
+        organizers: organizatorzy
+        placeholder: 'Wpisz, aby dodać osobę do listy: {list}'
+      administrators:
+        columns:
+          name: Imię i nazwisko
+        description: Administratorzy mają pełne uprawnienia do tworzenia, edytowania i
+          usuwania wszystkich rodzajów treści.
+        empty: Nie dodano jeszcze żadnych administratorów.
+        roleInheritance: Administrator w
+        title: Administratorzy
+      organizers:
+        columns:
+          inheritance: Dziedziczenie roli
+          name: Imię i nazwisko
+        description: Organizatorzy mają uprawnienia wystarczające m.in. do organizowania
+          projektów i zarządzania istniejącymi zdzwonkami.
+        empty: Nie dodano jeszcze żadnych organizatorów.
+        roleInheritance: Organizator w
+        title: Organizatorzy
+      tableButtons:
+        demote: Obniż uprawnienia
+        promote: Zwiększ uprawnienia
+        remove: Usuń
+      urlCard:
+        linkToPub: Link do publicznej strony organizacji
+        subTitle: Użytkownicy muszą połączyć konto z organizacją, zanim uzyskają dostęp
+          do Zetkin w roli organizatora lub administratora.
+      you: Ty
+    settingsLayout:
+      access: Dostęp
+      email: E-mail
+      fields: Pola
+      title: Ustawienia
+  smartSearch:
+    buttonLabels:
+      add: Zapisz wybór
+      addNewFilter: Dodaj lub usuń osoby
+      cancel: Anuluj
+      close: Zamknij
+      goBack: Wróć do zapytania
+      save: Zapisz
+    filterGallery:
+      categories:
+        basicInformation:
+          description: Wybieraj na podstawie danych osobowych
+          title: Podstawowe informacje
+        crossReferencing:
+          description: Wybieraj na podstawie list i inteligentnych wyszukiwań
+          title: Zestawianie danych
+        email:
+          description: Znajdź osoby na podstawie danych zebranych podczas wysyłania e-maili.
+          title: E-maile
+        events:
+          description: Wybieraj na podstawie danych z wydarzeń
+          title: Wydarzenia
+        journey:
+          description: Wybieraj na podstawie danych ze ścieżek
+          title: Ścieżki
+        misc:
+          description: Inne sposoby wybierania osób
+          title: Różne
+        phoneBanking:
+          description: Wybierz na podstawie danych z rozmów telefonicznych
+          title: Zdzwonki
+        surveys:
+          description: Wybierz na podstawie wypełnionych ankiet
+          title: Ankiety
+        tasks:
+          description: Wybieraj na podstawie danych z zadań
+          title: Zadania
+      filters:
+        action_participation:
+          description: Kto się zgłosił lub został zapisany na konkretne wydarzenia?
+          title: Udział w konkretnym wydarzeniu
+        all:
+          description: Znajdź osoby na podstawie podorganizacji, do których należą.
+          title: Wszyscy w podorganizacji
+        area:
+          description: Szukaj na podstawie pól lokalizacji wewnątrz lub na zewnątrz
+            obszaru geograficznego
+          title: Lokalizacja (obszar)
+        call_history:
+          description: Znajdź osoby, do których dzwoniono, do których udało się dodzwonić
+            lub próbowano się dodzwonić.
+          title: Historia rozmów
+        caller:
+          description: Znajdź osoby przydzielone do dzwonienia.
+          title: Osoby dzwoniące
+        caller_participation:
+          description: Znajdź osoby, które zarejestrowały rozmowy jako osoby dzwoniące.
+          title: Osoby dzwoniące, które zarejestrowały rozmowy
+        campaign_participation:
+          description: Kto się zgłosił? Kogo zapisano? Kto nie? Znajdź ich!
+          title: Udział w wydarzeniach
+        email_blacklist:
+          description: Odrzucone wiadomości, błędne adresy, brak doręczenia — znajdziesz
+            je tutaj.
+          title: Osoby z zablokowaną wysyłką e-maili
+        email_click:
+          description: Kliknięto link czy nie?
+          title: Na podstawie interakcji z linkami w e-mailach.
+        email_history:
+          description: Co, kiedy i do kogo wysłano?
+          title: Na podstawie historii e-maili
+        joinform:
+          description: Znajdź osoby, które trafiły do bazy przez formularz dołączenia.
+          title: Na podstawie formularza dołączenia
+        journey_subjects:
+          description: Znajdź osoby objęte ścieżką lub takie, które już ją ukończyły
+          title: Osoby objęte ścieżką
+        official:
+          description: Znajdź osoby, które mają dostęp organizatora lub administratora w
+            organizacji
+          title: Na podstawie poziomu dostępu
+        person_data:
+          description: Imię i nazwisko, adres, e-mail i nie tylko!
+          title: Dane osobowe
+        person_field:
+          description: Jak podstawowe dane osobowe, ale przeszukuje pola niestandardowe
+            tej organizacji.
+          title: Pola niestandardowe
+        person_tags:
+          description: Do wyszukiwania osób z konkretnymi tagami lub bez nich.
+          title: Tagi
+        person_view:
+          description: Znajdź osoby obecne na danej liście lub takie, których na niej nie
+            ma.
+          title: Osoby z listy
+        random:
+          description: Losowo dodaj lub usuń osoby.
+          title: Losowy wybór
+        sub_query:
+          description: Użyj innego inteligentnego wyszukiwania, aby zawęzić to wyszukiwanie.
+          title: Osoby pasujące do zapisanego zapytania inteligentnego wyszukiwania
+        survey_option:
+          description: 'Wykorzystaj odpowiedzi na ankiety zgodnie z ich przeznaczeniem:
+            znajdź właściwe osoby!'
+          title: Odpowiedzi na pytania wielokrotnego wyboru
+        survey_response:
+          description: 'Wykorzystaj odpowiedzi na ankiety zgodnie z ich przeznaczeniem:
+            znajdź właściwe osoby!'
+          title: Odpowiedzi na pytania tekstowe
+        survey_submission:
+          description: Wysłano ankietę czy nie? Znajdź te osoby tutaj!
+          title: Wysłana ankieta
+        task:
+          description: Dodaj lub usuń osoby na podstawie ich udziału w zadaniach
+          title: Zadania
+        user:
+          description: Znajdź osoby połączone z kontem Zetkin lub takie, które nie mają
+            połączonego konta
+          title: Użytkownicy Zetkin
+    filters:
+      all:
+        inputString: Zacznij od {startWithSelect}.
+        startWithSelect:
+          'false': pustej listy
+          'true': listy wszystkich osób w organizacji
+      allInSuborg:
+        examples:
+          one: Dodaj wszystkie osoby należące do konkretnej podorganizacji Littleton Local
+            Branch
+          two: Usuń wszystkie osoby należące do dowolnej podorganizacji.
+        inputString:
+          any: '{addRemoveSelect} wszystkie osoby należące do {suborgScopeSelect}.'
+          multiple: '{addRemoveSelect} wszystkie osoby należące do {suborgScopeSelect}:
+            {multipleSuborgsSelect}'
+          single: '{addRemoveSelect} wszystkie osoby należące do {suborgScopeSelect}
+            {singleSuborgSelect}'
+        suborgScopeSelect:
+          any: dowolnej podorganizacji
+          multiple: dowolnej z następujących podorganizacji
+          single: konkretnej podorganizacji
+      area:
+        examples:
+          one: Dodaj osoby, których Lokalizacja domowa znajduje się wewnątrz obszaru Malmö
+          two: Usuń osoby, których Adres siedziby znajduje się na zewnątrz obszaru
+            Kopenhaga
+        inputString: '{addRemoveSelect} osoby, u których lokalizacja w polu
+          „{lnglatFieldSelect}” znajduje się {withinOutsideSelect} obszaru
+          „{areaSelect}”'
+        slice:
+          in: wewnątrz
+          out: na zewnątrz
+      callBlocked:
+        inputString: '{addRemoveSelect} osoby, do których z jakiegokolwiek powodu nie
+          można dzwonić'
+      callHistory:
+        assignmentSelect:
+          any: dowolnej zdzwonki
+          assignment: zdzwonki „{assignmentTitle}”
+          none: Ta organizacja nie ma jeszcze żadnych zdzwonek
+        callSelect:
+          called: dzwoniono
+          notreached: nie udało się dodzwonić
+          reached: udało się dodzwonić
+        examples:
+          one: Dodaj osoby, do których udało się dodzwonić co najmniej 2 razy w dowolnej
+            zdzwonce kiedykolwiek.
+          two: Usuń osoby, do których dzwoniono co najmniej 1 raz w zdzwonce „Aktywizacja
+            dawnych członków” w ciągu ostatnich 30 dni.
+        inputString: '{addRemoveSelect} osoby, do których {callSelect} {minTimes} w
+          ramach {assignmentSelect} {timeFrame}.'
+        minTimes: '{minTimes, plural, one {co najmniej raz} few {co najmniej # razy}
+          many {co najmniej # razy} other {co najmniej # raza}}'
+        minTimesInput: co najmniej {input} {minTimes, plural, one {raz} few {razy} many
+          {razy} other {raza}}
+      caller:
+        assignmentSelect:
+          any: dowolnej zdzwonki
+          assignment: zdzwonki „{assignmentTitle}”
+          none: Ta organizacja nie ma jeszcze żadnych zdzwonek
+        callerSelect:
+          assigned: są przydzielone do dzwonienia
+          notassigned: nie są przydzielone do dzwonienia
+        examples:
+          one: Dodaj osoby, które są obecnie przydzielone do dzwonienia.
+          two: Usuń osoby przydzielone do dzwonienia w ramach zdzwonki „Aktywizacja
+            dawnych członków”.
+        inputString: '{addRemoveSelect} osoby, które {callerSelect} w ramach
+          {assignmentSelect}.'
+        previewString: '{addRemoveSelect} osoby, które {callerSelect} w ramach
+          {assignmentSelect}.'
+      callerParticipation:
+        assignmentSelect:
+          any: dowolnej zdzwonki
+          assignment: zdzwonki „{assignmentTitle}”
+          none: Ta organizacja nie ma jeszcze żadnych zdzwonek
+        callCount:
+          edit:
+            between: '{callCountSelect} {minInput} do {maxInput} rozmów'
+            max: '{callCountSelect} {maxInput} {max, plural, one {rozmowę} few {rozmowy}
+              many {rozmów} other {rozmowy}}'
+            min: '{callCountSelect} {minInput} {min, plural, one {rozmowę} few {rozmowy}
+              many {rozmów} other {rozmowy}}'
+            once: '{callCountSelect} rozmowę'
+          labels:
+            between: od
+            max: co najwyżej
+            min: co najmniej
+            once: co najmniej jedną
+          preview:
+            between: od {min} do {max} rozmów
+            max: co najwyżej {max} {max, plural, one {rozmowę} few {rozmowy} many {rozmów}
+              other {rozmowy}}
+            min: co najmniej {min} {min, plural, one {rozmowę} few {rozmowy} many {rozmów}
+              other {rozmowy}}
+            once: co najmniej jedną rozmowę
+        examples:
+          one: Dodaj osoby, które zarejestrowały co najmniej 50 rozmów.
+          two: Usuń osoby, które zarejestrowały co najwyżej 5 rozmów w zdzwonce
+            „Aktywizacja dawnych członków”.
+        inputString: '{addRemoveSelect} osoby, które zarejestrowały {callCountSelect} w
+          ramach {assignmentSelect}.'
+        previewString: '{addRemoveSelect} osoby, które zarejestrowały {callCountSelect}
+          w ramach {assignmentSelect}.'
+      emailBlacklist:
+        inputString: '{addRemoveSelect} osoby, które nie otrzymają e-maili {reasonSelect}'
+        reasonSelect:
+          any: z dowolnego powodu
+          unsubOrg: z powodu wypisania się
+      emailClick:
+        inputString: '{addRemoveSelect} osoby, które {operatorSelect} {linkScopeSelect}
+          {emailSelect} {projectSelect} {timeFrame} {linkSelect}'
+        linkScopeSelect:
+          anyFollowingLinks: w dowolny z następujących linków w konkretnym e-mailu
+          anyLink: w dowolny link w dowolnym e-mailu
+          anyLinkInEmail: w dowolny link w konkretnym e-mailu
+          linkInEmailFromProject: w dowolny link w dowolnym e-mailu z konkretnego projektu
+        operatorSelect:
+          clicked: kliknęły
+          notClicked: nie kliknęły
+      emailHistory:
+        emailScopeSelect:
+          any: dowolny e-mail
+          email: konkretny e-mail
+          project: dowolny e-mail z projektu
+        inputString: '{addRemoveSelect} osoby, dla których {emailScopeSelect}
+          {emailSelect} {projectSelect} ma status: {operatorSelect} {timeFrame}'
+        operatorSelect:
+          notOpened: nieotwarty
+          notSent: niewysłany
+          opened: otwarty
+          sent: wysłany
+      eventParticipation:
+        bookedSelect:
+          booked: zostały zapisane
+          signed_up: zgłosiły się
+        error: Wystąpił błąd podczas wczytywania wydarzeń
+        example: Dodaj osoby, które zostały zapisane na wydarzenie i przyszły.
+        inputString: '{addRemoveSelect} osoby, które {bookedSelect} na wydarzenie
+          „{eventSelect}” {statusSelect}'
+        statusSelect:
+          any: bez względu na obecność
+          attended: i przyszły
+          cancelled: i zrezygnowały
+          noshow: i nie przyszły
+      joinForm:
+        anyForm: dowolny formularz dołączenia
+        form: „{title}”
+        inputString: '{addRemoveSelect} osoby, które dołączyły przez {formSelect}
+          {timeFrame}'
+      journey:
+        condition:
+          conditionSelect:
+            all: i ma wszystkie
+            any: i ma dowolny
+            none: i nie ma żadnego
+            regardlessTags: bez względu na tagi
+            some: i ma co najmniej
+          preview:
+            all: i ma wszystkie
+            any: i ma dowolny
+            none: i nie ma żadnego
+            regardlessTags: bez względu na tagi
+            some: i ma co najmniej {minMatching}
+        followingTags: z następujących tagów
+        inputString: '{addRemoveSelect} osoby objęte ścieżką „{journeySelect}”, która
+          została otwarta {openedTimeFrame} i {stateSelect} {closedTimeFrame}
+          {condition} {tagsDesc} {tags}'
+        stateOptions:
+          closed: została zamknięta
+          open: jest nadal otwarta
+      mostActive:
+        examples:
+          one: Dodaj 100 najbardziej aktywnych członków organizacji przed dzisiejszym
+            dniem.
+          two: Usuń 5 najbardziej aktywnych członków organizacji kiedykolwiek.
+        inputString: '{addRemoveSelect} najaktywniejsze osoby w organizacji {timeFrame}
+          — liczba: {numPeopleSelect} {numPeople}.'
+        numPeople: '{numPeople, plural, one {osoba} few {osoby} many {osób} other
+          {osoby}}'
+        numPeopleSelect: '{numPeopleSelect}'
+      official:
+        examples:
+          one: Dodaj wszystkie osoby z uprawnieniami organizatora lub administratora.
+          two: Usuń wszystkie osoby z uprawnieniami administratora.
+        inputString: '{addRemoveSelect} wszystkie osoby mające uprawnienia {roleSelect}.'
+        roleSelect:
+          admin: administratora
+          any: organizatora lub administratora
+          organizer: organizatora
+      personData:
+        ellipsis: ...
+        examples:
+          one: Dodaj osoby, u których imię to „Clara”, a nazwisko to „Zetkin”.
+          two: Usuń osoby, u których miejscowość to Sztokholm.
+        fieldMatches: pole „{field}” odpowiada wartości „{value}”
+        fieldSelect:
+          alt_phone: alternatywny numer telefonu
+          city: miejscowość
+          co_address: adres c/o
+          email: e-mail
+          first_name: imię
+          gender: płeć
+          last_name: nazwisko
+          phone: numer telefonu
+          remove: Usuń to kryterium
+          street_address: ulica i numer
+          zip_code: kod pocztowy
+        fieldTuple: '{first} i {second}'
+        genders:
+          f: żeńska
+          m: męska
+          o: inna
+          unknown: nieznana
+        inputString: '{addRemoveSelect} osoby, u których {criteria}.'
+      personField:
+        edit:
+          date: pole „{fieldSelect}” ma datę {timeFrame}
+          enum: pole „{fieldSelect}” ma wartość „{selectInput}”
+          none: Ta organizacja nie ma jeszcze żadnych pól niestandardowych.
+          text: pole „{fieldSelect}” odpowiada wartości „{freeTextInput}”
+          url: pole „{fieldSelect}” odpowiada wartości „{freeTextInput}”
+        fieldSelect:
+          any: pole niestandardowe
+        inputString: '{addRemoveSelect} osoby, u których {field}.'
+        preview:
+          date: pole „{fieldName}” ma datę {timeFrame}
+          enum: pole „{fieldName}” ma wartość „{searchTerm}”
+          text: pole „{fieldName}” odpowiada wartości „{searchTerm}”
+          url: pole „{fieldName}” odpowiada wartości „{searchTerm}”
+      personTags:
+        addAllFromGroupButton: Dodaj wszystkie
+        condition:
+          conditionSelect:
+            all: mają wszystkie
+            any: mają dowolny
+            none: nie mają żadnego
+            some: mają co najmniej
+          edit:
+            all: '{conditionSelect}'
+            any: '{conditionSelect}'
+            none: '{conditionSelect}'
+            some: '{conditionSelect} {minMatchingInput}'
+          preview:
+            all: mają wszystkie
+            any: mają dowolny
+            none: nie mają żadnego
+            some: mają co najmniej {minMatching}
+        examples:
+          one: 'Dodaj osoby, które mają co najmniej jeden z następujących tagów:
+            „Członek”, „Aktywista”'
+          two: 'Usuń osoby, które mają wszystkie z następujących tagów: „Członek zarządu”'
+        inputString: '{addRemoveSelect} osoby, które {condition} z następujących tagów:
+          {tags}'
+        noGroup: Bez grupy
+      personView:
+        examples:
+          one: Dodaj osoby, które są na liście „Aktywni członkowie 2022”.
+          two: Usuń osoby, które nie są na liście „Aktywni członkowie 2022”.
+        inSelect:
+          in: są
+          notin: nie są
+        inputString: '{addRemoveSelect} osoby, które {inSelect} na liście „{viewSelect}”.'
+        viewSelect:
+          none: Ta organizacja nie ma jeszcze żadnych list
+      projectParticipation:
+        activitySelect:
+          activity: typu „{activity}”
+          any: dowolnego typu
+        bookedSelect:
+          booked: zapisane
+          signed_up: zgłoszone
+        examples:
+          one: Dodaj osoby, które zgłosiły się na wydarzenia dowolnego typu w dowolnym
+            projekcie w lokalizacji „Dorfplatz” kiedykolwiek i przyszły
+          two: Usuń osoby, które nie były zapisane na wydarzenia typu „Rozwieszanie
+            plakatów” w dowolnym projekcie w dowolnej lokalizacji przed
+            dzisiejszym dniem, bez względu na obecność.
+        haveSelect:
+          in: były
+          notin: nie były
+        inputString: '{addRemoveSelect} osoby, które {haveSelect} {bookedSelect} na
+          wydarzenia {activitySelect} w {projectSelect} w {locationSelect}
+          {timeFrame} {statusSelect}'
+        locationSelect:
+          any: dowolnej lokalizacji
+          location: lokalizacji „{location}”
+        projectSelect:
+          any: dowolnym projekcie
+          project: projekcie „{project}”
+        statusSelect:
+          any: bez względu na obecność
+          attended: i przyszły
+          cancelled: i zrezygnowały
+          noshow: i nie przyszły
+      random:
+        addLimitRemoveSelect:
+          add: dodaj
+          limit: zostaw tylko
+          sub: usuń
+        examples:
+          one: Losowo dodaj 20 osób z organizacji.
+          two: Losowo usuń 15% osób z organizacji.
+        inputString: Losowo {addRemoveSelect} {quantity} z organizacji.
+      subQuery:
+        examples:
+          one: Usuń osoby, które pasują do zapytania inteligentnego wyszukiwania „Osoby
+            mieszkające w Sztokholmie”.
+          two: Dodaj osoby, które pasują do grupy docelowej zdzwonki „Pierwsza zdzwonka”.
+        inputString: '{addRemoveSelect} osoby, które {matchSelect} {query}.'
+        matchSelect:
+          in: pasują do
+          notin: nie pasują do
+        noSmartSearches: W tej organizacji nie ma jeszcze żadnych inteligentnych wyszukiwań.
+        query:
+          edit:
+            callassignment_goal: '{querySelect} zdzwonki „{titleSelect}”'
+            callassignment_target: '{querySelect} zdzwonki „{titleSelect}”'
+            email_target: '{querySelect} e-maila „{titleSelect}”'
+            none: '{querySelect}'
+            standalone: '{querySelect} „{titleSelect}”'
+          preview:
+            callassignment_goal: grupy osób spełniających kryteria ukończenia zdzwonki
+              „{queryTitle}”
+            callassignment_target: grupy docelowej zdzwonki „{queryTitle}”
+            email_target: grupy docelowej e-maila „{queryTitle}”
+            none: '{queryTitle}'
+            standalone: zapytania inteligentnego wyszukiwania „{queryTitle}”
+          selectLabel:
+            callassignment_goal: grupy osób spełniających kryteria ukończenia
+            callassignment_target: grupy docelowej
+            email_target: grupy docelowej
+            none: zapytania inteligentnego wyszukiwania
+            standalone: zapytania inteligentnego wyszukiwania
+          selectOptions:
+            callassignment_goal: grupy osób spełniających kryteria ukończenia zdzwonki
+            callassignment_target: grupy docelowej zdzwonki
+            email_target: grupy docelowej e-maila
+            none: Ta organizacja nie ma jeszcze żadnych zdzwonek ani zapytań inteligentnego
+              wyszukiwania.
+            standalone: samodzielnego zapytania inteligentnego wyszukiwania
+      surveyOption:
+        conditionSelect:
+          all: wybrały wszystkie
+          any: wybrały dowolną
+          none: nie wybrały żadnej
+          some: wybrały niektóre
+        examples:
+          one: 'Usuń wszystkie osoby, które w ankiecie „Ankieta członkowska 2020” (pytanie
+            „Pytanie pierwsze”) wybrały wszystkie z następujących opcji:
+            „Czasami”, „Nigdy”'
+          two: 'Dodaj wszystkie osoby, które w ankiecie „Ankieta członkowska” (pytanie
+            „Pytanie drugie”) wybrały dowolną z następujących opcji: „Opcja
+            druga”'
+        inputString: '{addRemoveSelect} osoby, które {conditionSelect} z następujących
+          opcji w {surveySelect} ({questionSelect}): {options}'
+        questionSelect:
+          any: pytanie
+          none: W tej ankiecie nie ma pytań wyboru
+          question: pytanie „{question}”
+        surveySelect:
+          any: ankiecie
+          none: Ta organizacja nie ma jeszcze ankiet
+          survey: ankiecie „{surveyTitle}”
+      surveyResponse:
+        examples:
+          one: Osoby, których odpowiedzi w ankiecie „Ankieta członkowska” (dowolne
+            pytanie) zawierają „organizować”.
+          two: Osoby, których odpowiedzi w ankiecie „Ankieta członkowska” (pytanie
+            „Pytanie pierwsze”) są identyczne z tekstem „organizować”.
+        inputString: '{addRemoveSelect} osoby, których odpowiedź w {surveySelect}
+          ({questionSelect}) {matchSelect} „{freeTextInput}”'
+        matchSelect:
+          eq: jest identyczna z
+          in: zawiera
+          noteq: jest inna niż
+          notin: nie zawiera
+        questionSelect:
+          any: dowolne pytanie
+          none: W tej ankiecie nie ma pytań tekstowych
+          question: pytanie „{question}”
+        surveySelect:
+          any: ankiecie
+          none: Ta organizacja nie ma jeszcze ankiet
+          survey: ankiecie „{surveyTitle}”
+      surveySubmission:
+        examples:
+          one: Osoby, które wysłały wypełnioną ankietę „Ankieta członkowska 2020” przed
+            dzisiejszym dniem.
+          two: Osoby, które wysłały wypełnioną ankietę „Ankieta członkowska 2020” w ciągu
+            ostatnich 30 dni.
+        inputString: '{addRemoveSelect} osoby, które wysłały wypełnioną {surveySelect}
+          {timeFrame}.'
+        surveySelect:
+          any: ankietę
+          none: Ta organizacja nie ma jeszcze ankiet
+          survey: ankietę „{surveyTitle}”
+      task:
+        examples:
+          one: Dodaj osoby, które ukończyły zadanie „Powiedz znajomym” co najmniej raz
+            kiedykolwiek
+          two: Dodaj osoby, które zignorowały dowolne zadanie w dowolnym projekcie od 2 do
+            5 razy przed dzisiejszym dniem
+        inputString: '{addRemoveSelect} osoby, które {taskStatusSelect}
+          {taskSelect}{projectSelect} {matchingSelect} {timeFrame}'
+        projectSelect:
+          any: dowolnym projekcie
+          in: ' w '
+          project: projekcie „{project}”
+        taskSelect:
+          any: dowolne zadanie
+          task: zadanie „{task}”
+        taskStatusSelect:
+          assigned: otrzymały
+          completed: ukończyły
+          ignored: zignorowały
+      user:
+        connectedSelect:
+          'false': nie są połączone
+          'true': są połączone
+        examples:
+          one: Usuń wszystkie osoby, które są połączone z kontem użytkownika Zetkin.
+          two: Dodaj wszystkie osoby, które nie są połączone z kontem użytkownika Zetkin.
+        inputString: '{addRemoveSelect} wszystkie osoby, które {connectedSelect} z
+          kontem użytkownika Zetkin.'
+    headers:
+      examples: Przykłady
+      gallery: Jak chcesz wybrać osoby?
+    matching:
+      edit:
+        between: '{matchingSelect} {minInput} do {maxInput} razy'
+        max: '{matchingSelect} {maxInput} {max, plural, one {raz} few {razy} many {razy}
+          other {raza}}'
+        min: '{matchingSelect} {minInput} {min, plural, one {raz} few {razy} many {razy}
+          other {raza}}'
+        once: '{matchingSelect}'
+      labels:
+        between: od
+        max: co najwyżej
+        min: co najmniej
+        once: co najmniej raz
+      options:
+        between: od … do
+        max: co najwyżej
+        min: co najmniej
+        once: co najmniej raz
+      preview:
+        between: od {min} do {max} razy
+        max: najwyżej {max} {max, plural, one {raz} few {razy} many {razy} other {raza}}
+        min: co najmniej {min} {max, plural, one {raz} few {razy} many {razy} other
+          {raza}}
+        once: co najmniej raz
+    misc:
+      noOptions: Brak pasujących tagów
+      noOptionsEmailNotSent: Wiadomość nie została wysłana. Jej linki pojawią się po wysłaniu.
+      noOptionsInvalidEmail: Nieprawidłowa wiadomość. Najpierw wybierz wiadomość.
+      noOptionsLinks: Brak pasujących linków
+    operators:
+      add: Dodaj
+      limit: Zostaw tylko
+      sub: Usuń
+    orgScope:
+      all: Wyszukiwanie we wszystkich organizacjach
+      few: 'Wyszukiwanie w: {first} i {last}'
+      many: 'Wyszukiwanie w: {first} i innych organizacjach ({additional})'
+      single: 'Wyszukiwanie w: {value}'
+      suborgs: Wyszukiwanie we wszystkich podorganizacjach
+    quantity:
+      edit:
+        integer: '{numInput} {quantitySelect}'
+        percent: '{numInput} {quantitySelect}'
+      preview:
+        integer: '{people} {people, plural, one {osobę} few {osoby} many {osób} other
+          {osoby}}'
+        percent: '{people}% osób'
+      quantitySelectLabel:
+        integer: '{people, plural, one {osobę} few {osoby} many {osób} other {osoby}}'
+        percent: '% osób'
+      quantitySelectOptions:
+        integer: liczbę osób
+        percent: odsetek osób
+    readOnly: To zapytanie inteligentnego wyszukiwania jest w trybie tylko do
+      odczytu i nie można go edytować.
+    resultHint:
+      countLabel: '{count, plural, =1 {jedną osobę} one {# osobę} few {# osoby} many
+        {# osób} other {# osoby}}'
+      hint: To inteligentne wyszukiwanie zwróci ci obecnie {count}.
+    smartSearch: Inteligentne wyszukiwanie
+    statsPopper:
+      change: zmiana
+      details: Inteligentne wyszukiwanie jest dynamiczne. Oznacza to, że z czasem
+        liczba wyników może się zmieniać. Inni użytkownicy mogą widzieć inne
+        wyniki, jeśli mają dostęp do większej lub mniejszej liczby osób.
+      exit: Wynik
+      headline: Wpływ wyboru
+      info: To dynamiczny wybór, a liczby mogą się z czasem zmieniać.
+      input: przed
+      matches: znaleziono
+      output: po
+    timeFrame:
+      edit:
+        afterDate: '{timeFrameSelect} {afterDateSelect}'
+        beforeDate: '{timeFrameSelect} {beforeDateSelect}'
+        beforeToday: '{timeFrameSelect}'
+        between: '{timeFrameSelect} {afterDateSelect} a {beforeDateSelect}'
+        ever: '{timeFrameSelect}'
+        future: '{timeFrameSelect}'
+        lastFew: '{timeFrameSelect} {daysInput} {days, plural, one {dzień} few {dni}
+          many {dni} other {dnia}}'
+        onDate: '{onTimeFrameSelect} {onDateSelect}'
+      preview:
+        afterDate: po {afterDate}
+        beforeDate: przed {beforeDate}
+        beforeToday: przed dzisiejszym dniem
+        between: między {afterDate} a {beforeDate}
+        ever: kiedykolwiek
+        future: w przyszłości
+        lastFew: '{days, plural, one {w ciągu ostatniego dnia} few {w ciągu ostatnich
+          {days} dni} many {w ciągu ostatnich {days} dni} other {w ostatnim
+          okresie: {days} dnia}}'
+        onDate: dnia {onDate}
+      timeFrameSelectLabel:
+        afterDate: po
+        beforeDate: przed
+        beforeToday: przed dzisiejszym dniem
+        between: między
+        ever: kiedykolwiek
+        future: w przyszłości
+        lastFew: 'w ostatnim okresie:'
+        onDate: dnia
+      timeFrameSelectOptions:
+        afterDate: po określonej dacie
+        beforeDate: przed określoną datą
+        beforeToday: przed dzisiejszym dniem
+        between: między dwiema datami
+        ever: kiedykolwiek
+        future: w przyszłości
+        lastFew: w ostatnim czasie
+        onDate: określonego dnia
+  surveys:
+    addBlocks:
+      choiceQuestionButton: Pytanie wyboru
+      openQuestionButton: Pytanie otwarte
+      textButton: Tekst
+      title: Wybierz typ bloku, aby dodać więcej treści do ankiety
+    alert:
+      editable: Ta ankieta należy do organizacji {orgTitle} i możesz ją edytować tylko
+        w jej pierwotnym miejscu.
+      goOriginal: Przejdź do oryginału
+      notEditable: Ta ankieta należy do organizacji {orgTitle} i nie możesz jej edytować.
+    autoLink:
+      close: Zamknij
+      columns:
+        matchedEmail: Dopasowany e-mail
+        matchedFirstName: Dopasowane imię
+        matchedLastName: Dopasowane nazwisko
+        submissionEmail: E-mail
+        submissionFirstName: Imię
+        submissionLastName: Nazwisko
+      error: Błąd podczas automatycznego łączenia. ({msg})
+      linkSelected: Połącz zaznaczone
+      success: Automatycznie połączono {count, plural, =1 {jedną wypełnioną ankietę}
+        one {# wypełnioną ankietę} few {# wypełnione ankiety} many {#
+        wypełnionych ankiet} other {# wypełnionej ankiety}}!
+      title: Przejrzyj wypełnione ankiety, które można połączyć automatycznie
+      tooltips:
+        notEnoughRowsSelected: Aby rozpocząć, zaznacz co najmniej jeden wiersz
+        startAutoLinking: Rozpocznij automatyczne łączenie
+    blocks:
+      choice:
+        addOption: Dodaj opcję
+        addOptionsBulk: Dodaj wiele opcji naraz
+        bulk:
+          cancelButton: Anuluj
+          placeholder: Wpisz lub wklej po jednej opcji w wierszu
+          submitButton: Dodaj wszystkie
+        description: Opis
+        emptyDescription: Opis
+        emptyOption: Pusta opcja
+        emptyQuestion: Tytuł
+        question: Pytanie
+        widget: Sposób wyświetlania
+        widgets:
+          checkbox: Wielokrotny wybór (pola wyboru)
+          radio: Jednokrotny wybór (przyciski opcji)
+          select: Jednokrotny wybór (lista rozwijana)
+      deleteBlockDialog:
+        title: Usuń pytanie
+        warningText: Czy na pewno chcesz usunąć to pytanie? Tej czynności nie można cofnąć.
+      deleteOptionDialog:
+        title: Usuń opcję
+        warningText: Czy na pewno chcesz usunąć tę opcję? Tej czynności nie można cofnąć.
+      open:
+        description: Opis
+        empty: Pytanie otwarte bez tytułu
+        fieldTypePreview: pole tekstowe
+        label: Tytuł
+        multiLine: Wielowierszowe
+        singleLine: Jednowierszowe
+        textFieldType: Typ pola tekstowego
+      text:
+        content: Opis
+        empty: Blok bez tytułu
+        header: Tytuł
+    chart:
+      header: Wypełnione ankiety
+      placeholder: Zacznij zbierać wypełnione ankiety, aby zobaczyć tutaj postęp
+      subheader: 'Łączna liczba wypełnionych ankiet {days, plural, =1 {z ostatniego
+        dnia} one {z ostatniego # dnia} few {z ostatnich # dni} many {z
+        ostatnich # dni} other {z ostatniego # dnia}}'
+      tooltip:
+        submissions: '{count, plural, =1 {1 wypełniona ankieta} one {# wypełniona
+          ankieta} few {# wypełnione ankiety} many {# wypełnionych ankiet} other
+          {# wypełnionej ankiety}}'
+    editWarning:
+      editing:
+        header: Ankieta odblokowana
+        safe:
+          bullet1: Poprawianie literówek
+          bullet2: Zmiana kolejności bloków
+          bullet3: Ukrywanie pytań
+          bullet4: Dodawanie pytań lub opcji
+          header: Bezpieczne
+        subheader: Uważaj, aby nie wprowadzić zmian, które mogą spowodować utratę lub
+          uszkodzenie danych z odpowiedzi.
+        unsafe:
+          bullet1: Usuwanie pytań (zamiast tego je ukryj)
+          bullet2: Zmiana treści pytań lub opcji zmieniająca ich znaczenie
+          header: Ryzykowne
+      locked:
+        header: Ankieta zablokowana
+        subheader: Zebrano już wypełnione ankiety. Edytowanie formularza teraz może
+          spowodować problemy z danymi. Zachowaj ostrożność.
+    insights:
+      error: Podczas wczytywania wystąpił nieznany błąd.
+      export:
+        errorUnknown: Podczas eksportowania wystąpił nieznany błąd.
+        toPdf: Eksportuj do PDF
+        toPng: Eksportuj do PNG
+      optionsFields:
+        displayInsights:
+          absoluteCount: Liczba
+          percentCount: Procent
+        subheader: Łącznie udzielono {answerCount, plural, =1 {1 odpowiedzi} one {#
+          odpowiedzi} few {# odpowiedzi} many {# odpowiedzi} other {#
+          odpowiedzi}} i zaznaczono {totalSelectedOptionsCount, plural, =1 {1
+          opcję} one {# opcję} few {# opcje} many {# opcji} other {# opcji}}.
+        tabs:
+          barPlot: Słupkowy
+          piePlot: Kołowy
+        warningMultipleSelectedOptionsPie: 'Uwaga: to pytanie pozwala wybrać więcej niż
+          jedną opcję i {respondentCount, plural, =1 {1 osoba tak zrobiła} one
+          {# osoba tak zrobiła} few {# osoby tak zrobiły} many {# osób tak
+          zrobiło} other {# osoby tak zrobiło}}. Przez to wykres kołowy może
+          wprowadzać w błąd.'
+      textFields:
+        copyResponse:
+          copy: Kopiuj do schowka
+          wasCopied: Skopiowano!
+        subheader: 'Łącznie: {answerCount, plural, =1 {1 odpowiedź} one {# odpowiedź}
+          few {# odpowiedzi} many {# odpowiedzi} other {# odpowiedzi}},
+          {totalWordCount, plural, =1 {1 słowo} one {# słowo} few {# słowa} many
+          {# słów} other {# słowa}}, w tym {totalUniqueWordCount, plural, =1 {1
+          unikatowe słowo} one {# unikatowe słowo} few {# unikatowe słowa} many
+          {# unikatowych słów} other {# unikatowego słowa}}.'
+        tabs:
+          responses: Odpowiedzi
+          wordCloud: Chmura
+          wordFrequencies: Słupkowy
+    layout:
+      actions:
+        createList: Utwórz listę osób z wypełnionych ankiet
+        delete: Usuń
+        duplicate: Duplikuj
+        move: Przenieś
+        publish: Opublikuj ankietę
+        unpublish: Cofnij publikację ankiety
+        warning: Ankieta „{surveyTitle}” zostanie usunięta.
+      stats:
+        questions: '{numQuestions, plural, one {1 pytanie} few {# pytania} many {#
+          pytań} other {# pytania}}'
+        submissions: '{numSubmissions, plural, one {1 wypełniona ankieta} few {#
+          wypełnione ankiety} many {# wypełnionych ankiet} other {# wypełnionej
+          ankiety}}'
+      unknownTitle: Ankieta bez nazwy
+    optionCollapse:
+      collapse: Zwiń
+      more: '{numOfOptions, plural, one {Pokaż jeszcze 1 opcję} few {Pokaż jeszcze #
+        opcje} many {Pokaż jeszcze # opcji} other {Pokaż jeszcze # opcji}}'
+    organizerActionPane:
+      subtitle: 'Notatki z rozmów z: {person}'
+      title: Potrzebne działanie osoby organizującej
+    overview:
+      noQuestions:
+        button: Utwórz pytania
+        title: W tej ankiecie nie ma jeszcze żadnych pytań
+    shareSuborgsCard:
+      caption: Po włączeniu tej opcji organizatorzy i administratorzy w
+        podorganizacjach mogą przeglądać i wyszukiwać ankiety wypełnione przez
+        osoby związane z ich organizacją.
+      title: Udostępnij podorganizacjom
+    state:
+      draft: Szkic
+      published: Opublikowana
+      scheduled: Zaplanowana
+      unpublished: Nieopublikowana
+    submissionPane:
+      anonymous: Anonimowa
+      hidden: Ukryte
+      linked: Połączona
+      subtitle: '{person} {date}'
+    submissions:
+      anonymous: Anonimowa
+      createPersonSubmit: Zapisz i połącz
+      createPersonTitle: Utwórz nową osobę
+      dateColumn: Data
+      delete: Usuń
+      deleteSuccess: Usunięto
+      deleteTitle: Usuń wypełnioną ankietę
+      deleteWarningText: Czy na pewno chcesz usunąć tę wypełnioną ankietę?
+      emailColumn: E-mail
+      firstNameColumn: Imię
+      lastNameColumn: Nazwisko
+      link: Połącz
+      personRecordColumn: Respondent
+      suggestedPeople: Sugerowane osoby
+      unlink: Odłącz
+    surveyChangeProjectDialog:
+      error: 'Błąd: nie udało się przenieść ankiety do wybranego projektu'
+      success: Ankietę „{surveyTitle}” przeniesiono do projektu „{projectTitle}”
+      title: Przenieś ankietę
+    surveyDialog:
+      add: Dodaj
+      cancel: Nie dodawaj
+      description: Właśnie połączona osoba nie ma adresu e-mail, ale podano go w
+        ankiecie. Czy chcesz dodać ten adres do danych osoby?
+      new: Nowy
+      old: Poprzedni
+      title: Dodaj adres e-mail
+    surveyDialogDifferentEmail:
+      description: Właśnie połączona osoba ma inny adres e-mail niż ten podany w
+        ankiecie. Czy chcesz zastąpić jej dotychczasowy adres adresem z ankiety?
+      keep: Nie, zachowaj poprzedni adres
+      title: Zaktualizuj adres e-mail
+      update: Tak, zaktualizuj adres
+    surveyDuplicated:
+      error: 'Błąd: nie udało się zduplikować ankiety'
+      success: Ankieta została zduplikowana.
+      title: Zduplikowano ankietę
+    surveyEditor:
+      required: Wymagaj odpowiedzi na to pytanie
+    surveyForm:
+      accept: Akceptuję poniższe warunki
+      error: Coś poszło nie tak podczas wysyłania odpowiedzi. Spróbuj ponownie
+        później.
+      policy:
+        text: Kliknij, aby przeczytać pełną politykę prywatności Zetkina
+      required: wymagane
+      sign:
+        anonymous: Podpisz anonimowo
+        nameAndEmail: Podpisz imieniem, nazwiskiem i adresem e-mail
+      submit: Wyślij
+      terms:
+        description: Po wysłaniu tej ankiety podane przez ciebie dane będą przechowywane
+          i przetwarzane w Zetkin przez organizację „{organization}” w celu
+          organizowania działań aktywistycznych, zgodnie z polityką prywatności
+          Zetkin.
+        title: Polityka prywatności
+    surveyFormSubmitted:
+      retakeSurvey: Wypełnij ankietę ponownie
+      text: Twoje odpowiedzi na ankietę „{title}” zostały wysłane.
+      title: Ankieta wysłana
+    surveySignature:
+      email:
+        email: E-mail
+        firstName: Imię
+        lastName: Nazwisko
+      title: Wybierz sposób podpisu
+      type:
+        anonymous: Podpisz anonimowo
+        email: Podpisz imieniem, nazwiskiem i adresem e-mail
+        user: 'Podpisz jako {person} (e-mail: {email})'
+    surveyToList:
+      error: Nie udało się utworzyć listy z wypełnionych ankiet z powodu nieznanego
+        błędu.
+      title: 'Wypełnione ankiety: „{surveyTitle}”'
+    tabs:
+      insights: Statystyki
+      overview: Przegląd
+      questions: Pytania
+      submissions: Wypełnione ankiety
+    unlinkedCard:
+      description: Gdy ktoś wysyła ankietę bez logowania, nie jest ona połączona z
+        profilem. Wyszukiwanie osób w Zetkin na podstawie odpowiedzi nie
+        uwzględnia ankiet niepołączonych z profilami.
+      header: Niepołączone ankiety
+      openLink: '{numUnlink, plural, one {Połącz ankietę teraz} few {Połącz ankiety
+        teraz} many {Połącz ankiety teraz} other {Połącz ankiety teraz}}'
+    unlinkedWarningAlert:
+      autoLink:
+        canBeAutoLinkedText: '{countStr, plural, =1 {1 ankietę można połączyć
+          automatycznie} one {# ankietę można połączyć automatycznie} few {#
+          ankiety można połączyć automatycznie} many {# ankiet można połączyć
+          automatycznie} other {# ankiety można połączyć automatycznie}}.'
+        openDialogButton: Połącz ankiety automatycznie
+      default:
+        description: '{numUnlink, plural, one {Jedna wypełniona ankieta nie jest
+          połączona z profilem Zetkin i nie zostanie uwzględniona w
+          wyszukiwaniu.} few {Niektóre wypełnione ankiety nie są połączone z
+          profilami Zetkin i nie zostaną uwzględnione w wyszukiwaniu.} many
+          {Niektóre wypełnione ankiety nie są połączone z profilami Zetkin i nie
+          zostaną uwzględnione w wyszukiwaniu.} other {Niektóre wypełnione
+          ankiety nie są połączone z profilami Zetkin i nie zostaną uwzględnione
+          w wyszukiwaniu.}}'
+        header: Niepołączone ankiety
+        viewUnlinked: Pokaż tylko niepołączone
+      filtered:
+        description: Lista jest przefiltrowana i pokazuje tylko podpisane ankiety, które
+          nie zostały połączone z profilem.
+        header: Wyświetlanie tylko niepołączonych
+        viewAll: Pokaż wszystkie
+    urlCard:
+      nowAccepting: Pod tym linkiem przyjmowane są teraz wypełnione ankiety
+      open: Przyjmowanie wypełnionych ankiet otwarte
+      preview: Podgląd ankiety
+      previewPortal: Podgląd ankiety w portalu aktywistów
+      visitPortal: Otwórz ankietę w portalu aktywistów
+      willAccept: Pod tym linkiem będą przyjmowane wypełnione ankiety
+  tags:
+    dialog:
+      colorErrorText: Podaj prawidłowy kod szesnastkowy koloru
+      colorLabel: Kolor
+      createTagButton: Utwórz
+      createTitle: Utwórz tag
+      deleteButtonLabel: Usuń
+      deleteWarning: Czy na pewno chcesz usunąć ten tag? Usunięcia tagu nie można cofnąć.
+      editTitle: Edytuj tag
+      groupCreatePrompt: Dodaj „{groupName}”
+      groupLabel: Grupa
+      groupSelectPlaceholder: Wpisz, aby wyszukać lub utworzyć grupę
+      titleErrorText: Nazwa tagu jest wymagana
+      titleLabel: Nazwa tagu
+      typeLabel: Typ tagu
+      types:
+        none: Podstawowy (bez wartości)
+        text: Wartości tekstowe
+      updateTagButton: Zaktualizuj
+    groupDialog:
+      deleteTitle: Usuń „{groupName}”
+      deleteWarning: Czy na pewno chcesz usunąć tę grupę? Usunięcia grupy nie można
+        cofnąć. Tagi z tej grupy nie zostaną usunięte, ale pozostaną bez grupy.
+      editButton: Edytuj
+      editTitle: Edytuj grupę
+      titleLabel: Nazwa grupy
+    manager:
+      addTag: Dodaj tag
+      addValue: Dodaj wartość tagu „{tag}”
+      createNamedTag: 'Utwórz tag: {name}'
+      createTag: Nowy tag
+      groupTags: Grupuj tagi
+      title: Tagi
+      ungroupedHeader: Bez grupy
+      valueTagForm:
+        typeHint: '{type, select, text {Wpisz tekst, który zostanie dołączony do tagu}
+          other {Wpisz wartość, która zostanie dołączona do tagu}}.'
+    tagsPage:
+      createTagButton: Utwórz
+      noTags: Twoja organizacja nie ma jeszcze żadnych tagów
+      overviewTabLabel: Przegląd
+      title: Tagi
+      ungroupedHeader: Bez grupy
+  tasks:
+    actions:
+      delete: Usuń
+      edit: Edytuj
+      move: Przenieś
+    assignees:
+      completedStates:
+        completed: Ukończono {time}
+        ignored: Zignorowano {time}
+        notCompleted: Jeszcze nie ukończono
+      links:
+        create: Utwórz inteligentne wyszukiwanie
+        edit: Edytuj inteligentne wyszukiwanie
+        readOnly: Zobacz inteligentne wyszukiwanie
+      queryStates:
+        assigned: To zadanie przypisano wszystkim osobom pasującym do zapytania
+          inteligentnego wyszukiwania określającego grupę docelową.
+        editable: Po opublikowaniu zadanie zostanie przypisane osobom pasującym do
+          zapytania inteligentnego wyszukiwania określającego grupę docelową.
+        new: To zadanie trafi do osób pasujących do zapytania inteligentnego
+          wyszukiwania. Przed publikacją musisz utworzyć grupę docelową za
+          pomocą inteligentnego wyszukiwania.
+        published: Trwa przypisywanie zadania wszystkim osobom pasującym do zapytania
+          inteligentnego wyszukiwania określającego grupę docelową…
+      title: Przypisane do {numPeople, plural, one {# osoby} few {# osób} many {#
+        osób} other {# osoby}}
+    common:
+      notSet: Nie ustawiono
+    configs:
+      collectDemographics:
+        fields:
+          demographic: Dane, o które prosimy
+          dempographicOptions:
+            city: Miejscowość
+            country: Kraj
+            email: Adres e-mail
+            gender: Tożsamość płciowa
+            streetAddress: Ulica i numer
+            zipCode: Kod pocztowy
+        title: Konfiguracja zbierania danych demograficznych
+      shareLink:
+        fields:
+          defaultMessage: Domyślna wiadomość wysyłana przez użytkownika
+          url: Adres URL do udostępnienia
+        title: Konfiguracja udostępniania linku
+      visitLink:
+        fields:
+          url: Adres URL do odwiedzenia
+        title: Konfiguracja odwiedzania linku
+    deleteTask:
+      cancel: Anuluj
+      error: Wystąpił błąd podczas usuwania zadania
+      submitButton: Potwierdź usunięcie
+      title: Usuń zadanie
+      warning: Czy na pewno chcesz usunąć to zadanie? Tej czynności nie można cofnąć.
+    editTask:
+      title: Edytuj zadanie
+    form:
+      fields:
+        deadline: Termin wykonania
+        expires: Data wygaśnięcia
+        instructions: Instrukcje
+        project: Projekt
+        published: Termin publikacji
+        reassignInterval: Przypisz ponownie po ukończeniu
+        reassignIntervalOptions:
+          days: '{days, plural, =1 {Następnego dnia} one {po # dniu} few {po # dniach}
+            many {po # dniach} other {po # dnia}}'
+          hours: Po {hours, plural, =1 {godzinie} one {# godzinie} few {# godzinach} many
+            {# godzinach} other {# godziny}}
+          noReassign: Nigdy nie przypisuj ponownie
+        reassignLimit: 'Maksymalna liczba (ponownych) przypisań:'
+        timeEstimate: Szacowany czas wykonania
+        timeEstimateOptions:
+          hoursAndMinutes: '{hours, plural, =0{} one{# godzina} few{# godziny} many{#
+            godzin} other{# godziny}} {minutes, plural, =0{} one {# minuta} few
+            {# minuty} many {# minut} other {# minuty}}'
+          lessThanOneMinute: Mniej niż minuta
+          noEstimate: Brak oszacowania czasu
+        timeValidationErrors:
+          deadlineNotSecond: Ten termin musi przypadać po publikacji, a przed wygaśnięciem
+          expiresNotThird: Ten termin musi być ostatni
+          publishedNotFirst: Ten termin musi być pierwszy
+        title: Tytuł
+        type: Typ zadania
+        types:
+          demographic: Zbieranie danych demograficznych
+          offline: Poza siecią
+          share_link: Udostępnienie linku
+          visit_link: Odwiedzenie linku
+          watch_video: Obejrzenie filmu
+      invalidUrl: Podaj prawidłowy adres URL
+      requestError: Wystąpił błąd. Spróbuj ponownie.
+      required: Wymagane
+      title: Utwórz nowe zadanie
+    noTasksCreatePrompt: Brak zadań... Kliknij tutaj, aby utworzyć zadanie.
+    publishButton:
+      publish: Opublikuj
+      tooltip:
+        alreadyPublished: Już opublikowano
+        missingAssignees: Brak przypisanych osób
+        missingFields: Brak wymaganych pól
+        missingFieldsAndAssignees: Brak wymaganych pól i przypisanych osób
+    publishTask:
+      cancel: Anuluj
+      submitButton: Opublikuj zadanie teraz
+      title: Opublikuj zadanie
+      warning: Potwierdź, że chcesz opublikować to zadanie. Zostanie ono wysłane do
+        wszystkich przypisanych osób.
+    showExpiredTasksPrompt: Pokaż wygasłe zadania...
+    statuses:
+      active: Aktywne
+      closed: Zamknięte
+      draft: Szkic
+      expired: Wygasłe
+      scheduled: Zaplanowane
+    taskChangeProjectDialog:
+      error: 'Błąd: nie udało się przenieść zadania do wybranego projektu'
+      success: Zadanie „{taskTitle}” przeniesiono do projektu „{projectTitle}”
+      title: Przenieś zadanie
+    taskDetails:
+      deadlineTime: Termin wykonania
+      editButton: Edytuj
+      expiresTime: Termin wygaśnięcia
+      instructionsLabel: Instrukcje
+      publishedTime: Termin publikacji
+      reassignInterval:
+        label: Czas do ponownego przypisania
+        value: Ponowne przypisanie {value, plural, =1{godzinę} one{# godzinę} few{#
+          godziny} many{# godzin} other{# godziny}} po ukończeniu
+      reassignLimit:
+        label: Limit ponownych przypisań
+        value: Powtarza się najwyżej {value, plural, =1 {jeden raz} one {# raz} few {#
+          razy} many {# razy} other {# raza}} na osobę
+      statusLabel: Status
+      timeEstimateLabel: Szacowany czas wykonania
+      title: Szczegóły zadania
+      titleLabel: Tytuł
+      typeLabel: Typ
+    taskLayout:
+      tabs:
+        assignees: Przypisane osoby
+        insights: Statystyki
+        summary: Podsumowanie
+    taskListItem:
+      relativeTimes:
+        active: Termin {time}
+        closed: Zamknięto {time}
+        expired: Wygasło {time}
+        expires: Wygasa {time}
+        indefinite: Opublikowano {time}
+        scheduled: Zostanie opublikowane {time}
+    taskPreview:
+      addImage: Dodaj obraz okładki
+      sectionTitle: Podgląd
+      timeEstimate: '{minutes, plural, =0 {Mniej niż minuta} =1 {Minuta} one {#
+        minuta} few {# minuty} many {# minut} other {# minuty}}'
+    taskTypeDetails:
+      demographic:
+        title: Ustawienia zbierania danych demograficznych
+      share_link:
+        title: Ustawienia udostępniania linku
+      visit_link:
+        title: Ustawienia odwiedzania linku
+    types:
+      demographic: Zbieranie danych demograficznych
+      offline: Poza siecią
+      share_link: Udostępnienie linku
+      visit_link: Odwiedzenie linku
+      watch_video: Obejrzenie filmu
+  views:
+    actions:
+      create: Utwórz
+      createFolder: Utwórz folder
+      createJoinForm: Utwórz formularz dołączenia
+      createPerson: Utwórz osobę
+      createView: Utwórz listę
+      importPeople: Importuj osoby
+    browser:
+      backToFolder: Wróć do folderu „{folder}”
+      backToRoot: Wróć do wszystkich list
+      confirmDelete:
+        folder:
+          title: Usuń folder i jego zawartość
+          warning: Usunięcia tego folderu i wszystkich znajdujących się w nim list nie
+            można cofnąć. Czy na pewno chcesz kontynuować?
+        view:
+          title: Usuń listę
+          warning: Usunięcia tej listy nie można cofnąć. Czy na pewno chcesz kontynuować?
+      menu:
+        delete: Usuń
+        duplicate: Duplikuj
+        move: Przenieś
+        rename: Zmień nazwę
+        viewCopy: '{viewName} – kopia'
+      moveToFolder: Przenieś do folderu „{folder}”
+      moveToRoot: Przenieś do wszystkich list
+    browserLayout:
+      tabs:
+        duplicates: Duplikaty
+        incoming: Przychodzące
+        joinForms: Formularze dołączenia
+        views: Listy
+      title: Osoby
+    cells:
+      localPerson:
+        alreadyInView: Już na liście
+        clearLabel: Usuń przypisanie
+        otherPeople: Inne osoby
+        restrictedMode: Nie można edytować na udostępnionych listach.
+        searchLabel: Wybierz osobę
+      organizerAction:
+        actionNeeded: Potrzebne działanie osoby organizującej
+        showDetails: Pokaż szczegóły
+        solvedIssues: '{count, plural, =1 {1 rozwiązany problem} one {# rozwiązany
+          problem} few {# rozwiązane problemy} many {# rozwiązanych problemów}
+          other {# rozwiązanego problemu}}'
+      personTag:
+        emptyValue: Pusta wartość
+    columnDialog:
+      categories:
+        basic:
+          description: Proste pola z informacjami o osobach.
+          title: Podstawowe informacje
+        categorizing:
+          description: Do grupowania, kategoryzowania lub wybierania osób – dowolnie albo
+            na podstawie danych w Zetkinie.
+          title: Kategoryzowanie
+        crossReferencing:
+          description: Zestawiaj z danymi w Zetkinie za pomocą inteligentnego wyszukiwania.
+          title: Zestawianie danych
+        outreach:
+          description: Planuj, przydzielaj i wykonuj działania służące docieraniu do
+            ludzi, a następnie składaj raporty
+          title: Docieranie do ludzi
+        surveys:
+          description: Przeglądaj, wyszukuj i filtruj na podstawie odpowiedzi na ankiety.
+          title: Ankiety
+        utility:
+          description: Niezawodne kolumny, które przydadzą się w wielu sytuacjach
+          title: Narzędzia
+      choices:
+        delegate:
+          columnTitleAssignee: Osoba przypisana
+          columnTitleContacted: Skontaktowano się
+          columnTitleNotes: Notatki
+          columnTitleResponded: Odpowiedziano
+          description: Dodaje zestaw kolumn służących do przydzielania osobom zadań
+            kontaktowania się z innymi.
+          title: Przydzielanie zadań
+        email:
+          description: Dodaj kolumnę z adresami e-mail
+          keywords: email e-mail adres poczta
+          title: Adres e-mail
+        firstName:
+          description: Dodaj kolumnę z imionami
+          keywords: imię
+          title: Imię
+        followUp:
+          columnTitleCheckbox: Pole wyboru
+          columnTitleNotes: Notatki
+          description: Dodaje kolumnę z polem wyboru i kolumnę z notatkami
+          title: Dalsze działania
+        fullName:
+          description: Dwie kolumny z imieniem i nazwiskiem
+          keywords: nazwisko
+          title: Imię i nazwisko
+        lastName:
+          description: Dodaj kolumnę z nazwiskami
+          keywords: nazwisko
+          title: Nazwisko
+        localPerson:
+          columnTitle: Osoba przypisana
+          description: Pozwala wybrać przypisaną osobę w każdym wierszu
+          title: Przypisana osoba
+        localQuery:
+          columnTitle: Pasuje do inteligentnego wyszukiwania?
+          description: Sprawdź, czy każda osoba pasuje do zapytania inteligentnego
+            wyszukiwania
+          title: Własne zestawienie
+        localText:
+          columnTitle: Notatki
+          description: Dodaj kolumnę do zapisywania notatek o osobie.
+          title: Notatki
+        personFields:
+          description: Dodaj wybrane kolumny, np. e-mail, numer telefonu itp.
+          keywords: adres kod pocztowy miejscowość miasto kraj
+          title: Wybierz pola
+        phone:
+          description: Dodaj kolumnę z numerami telefonów
+          keywords: telefon numer
+          title: Numer telefonu
+        queryBooked:
+          columnTitle: Zapisani
+          description: Czy są zapisani na jakieś przyszłe wydarzenia?
+          keywords: aktywni zapisani
+          title: Zapisy na przyszłe wydarzenia
+        queryParticipated:
+          columnTitle: Udział
+          description: Czy kiedykolwiek byli zapisani na wydarzenie?
+          keywords: aktywni zapisani
+          title: Kiedykolwiek uczestniczyli
+        queryReached:
+          columnTitle: Dodzwoniono się
+          description: Czy kiedykolwiek udało się do nich dodzwonić podczas zdzwonki?
+          keywords: telefon
+          title: Skuteczny kontakt telefoniczny
+        surveyResponse:
+          allOptions: Wszystkie opcje (jedna kolumna)
+          allOptionsHeader: Wszystkie opcje
+          allOptionsSeparated: Wszystkie opcje (osobne kolumny)
+          description: Dołącz odpowiedź na pytanie z dowolnej ankiety.
+          keywords: pole wielokrotny
+          oneOption: Jedna opcja
+          optionsLabel: Jakie kolumny chcesz dodać?
+          questionField: Pytania
+          surveyField: Ankiety
+          textField: Odpowiedzi mają postać tekstu i będą wyświetlane w jednej kolumnie
+          title: Pojedyncze pytanie z ankiety
+        surveyResponses:
+          description: Dołącz odpowiedzi na kilka pytań z ankiet.
+          keywords: pole wielokrotny
+          questionField: Pytania
+          surveyField: Ankiety
+          title: Kilka pytań
+        surveySubmitDate:
+          description: Sprawdź, czy i kiedy osoba wysłała ankietę
+          noSurveys: Twoja organizacja nie ma żadnych ankiet.
+          title: Data wysłania ankiety
+        tag:
+          description: Włączaj lub wyłączaj tag dla każdej osoby na liście
+          title: Tag
+        toggle:
+          columnTitle: Przełącznik
+          description: Kolumna z polem wyboru
+          title: Przełącznik
+      commonHeaders:
+        email: Adres e-mail
+        first_name: Imię
+        last_name: Nazwisko
+        phone: Numer telefonu
+      editor:
+        alreadyInView: Już na liście
+        buttonLabels:
+          addColumns: Dodaj {columns, plural, one {1 kolumnę} few {{columns} kolumny} many
+            {{columns} kolumn} other {{columns} kolumny}}
+          change: Zmień typ kolumny
+        defaultTitle: Nowa kolumna
+        fieldLabels:
+          field: Pole
+          question: Pytanie
+          smartSearch: Inteligentne wyszukiwanie
+          survey: Ankieta
+          tag: Tag
+      gallery:
+        add: Dodaj
+        alreadyInView: Już na liście
+        columns: Kolumny
+        configure: Konfiguruj
+        header: Dodaj kolumnę do listy
+        noSearchResults: Brak typów kolumn pasujących do „{searchString}”
+        searchPlaceholder: Znajdź kolumnę
+        searchResults: Wyniki dla „{searchString}”
+    columnMenu:
+      configure: Konfiguruj kolumnę
+      confirmDelete: Czy na pewno chcesz usunąć tę kolumnę? Zawiera dane, które
+        zostaną trwale usunięte. Tej czynności nie można cofnąć.
+      delete: Usuń kolumnę
+      rename: Zmień nazwę kolumny
+    columnRenameDialog:
+      save: Zapisz
+      title: Nazwa
+    customFilters:
+      choose: Wybierz
+      date:
+        dayOfMonth:
+          label: Dzień miesiąca
+        month:
+          label: Miesiąc
+          months:
+            January: Styczeń
+            February: Luty
+            March: Marzec
+            April: Kwiecień
+            May: Maj
+            June: Czerwiec
+            July: Lipiec
+            August: Sierpień
+            September: Wrzesień
+            October: Październik
+            November: Listopad
+            December: Grudzień
+    dataTableErrors:
+      create_column: Wystąpił błąd podczas tworzenia kolumny
+      delete_column: Wystąpił błąd podczas usuwania kolumny
+      modify_column: Wystąpił błąd podczas edytowania kolumny
+      remove_rows: Wystąpił błąd podczas usuwania co najmniej jednego wiersza
+    defaultColumnTitles:
+      journey_assignee: Przypisane ścieżki
+      local_bool: Przełącznik
+      local_person: Powiązana osoba
+      organizer_action: Oznaczone rozmowy
+      person_notes: Notatki
+    defaultViewTitles:
+      organizer_action: Potrzebne działanie osoby organizującej
+    deleteDialog:
+      error: Wystąpił błąd podczas usuwania listy
+      title: Usunąć listę?
+      warningText: Czy na pewno chcesz usunąć tę listę? Usunięte zostaną wszystkie
+        dane przechowywane na liście, takie jak notatki i przełączniki (ale
+        osoby nie zostaną usunięte z bazy danych).
+    deleteRowsDialog:
+      cancelButton: Anuluj
+      confirmButton: Usuń trwale {numPeople, plural, =1 {tę osobę} one {# osobę} few
+        {# osoby} many {# osób} other {# osoby}}
+      confirmationInputLabel: Nazwa organizacji
+      destructiveAlert: To działanie trwale usuwa dane i nie można go cofnąć. Przed
+        kontynuowaniem uważnie przeczytaj poniższe informacje.
+      instruction: Aby potwierdzić, że rozumiesz konsekwencje, wpisz {rootOrgSlug} w
+        polu tekstowym poniżej.
+      tagetOrgWarning: Wszystkie rekordy tych osób zostaną usunięte z organizacji
+        {rootOrgTitle} i wszystkich jej podorganizacji.
+      title: Usuń wszystkie dane {numPeople, plural, =1 {jednej osoby} one {# osoby}
+        few {# osób} many {# osób} other {# osoby}}
+    editViewTitleAlert:
+      error: Błąd. Nie zaktualizowano tytułu
+      success: Zaktualizowano tytuł!
+    empty:
+      dynamic:
+        configureButton: Konfiguruj
+        description: Utwórz listę dynamiczną, do której osoby są dodawane i z której są
+          usuwane automatycznie za pomocą inteligentnego wyszukiwania.
+        headline: Skonfiguruj listę z inteligentnym wyszukiwaniem
+      notice:
+        dynamic: To lista z inteligentnym wyszukiwaniem, ale żadne osoby nie pasują do
+          zapytania
+        static: Nie dodano jeszcze żadnych wierszy
+      static:
+        description: Dodaj pierwszą osobę, aby utworzyć listę statyczną, do której osoby
+          są dodawane i z której są usuwane ręcznie.
+        headline: Dodaj osoby ręcznie
+    filterOptions:
+      any: Dowolne
+      no: Nie
+      yes: Tak
+    folder:
+      summary:
+        empty: Pusty
+        folderCount: '{count, plural, =1 {1 folder} one {# folder} few {# foldery} many
+          {# folderów} other {# folderu}}'
+        viewCount: '{count, plural, =1 {1 lista} one {# lista} few {# listy} many {#
+          list} other {# listy}}'
+    footer:
+      addPlaceholder: Zacznij pisać, aby dodać osobę do listy
+      alreadyInView: Już na liście
+    moveViewDialog:
+      cancel: Anuluj
+      emptyFolder: Pusty folder
+      moveHere: Przenieś tutaj
+    newFolderTitle: Nowy folder
+    newViewFields:
+      title: Nowa lista
+    removeDialog:
+      action: Czy na pewno chcesz usunąć te wiersze z tej listy?
+      title: Usuń osoby z listy
+    shareDialog:
+      download:
+        buttons:
+          csv: Pobierz plik CSV
+          xlsx: Pobierz plik Excel
+        shareLink: bezpiecznie udostępniać dane
+        tabLabel: Pobierz
+        warning1: W miarę możliwości unikaj eksportowania danych z Zetkina, aby
+          wszystkie dane pozostały uporządkowane.
+        warning2: Możesz {shareLink} w Zetkinie. Eksport ma sens, gdy chcesz skopiować
+          dane do innego systemu.
+      share:
+        addPlaceholder: Dodaj osobę współpracującą
+        collabInstructions: Po dodaniu osób współpracujących skopiuj i wyślij im {viewLink}
+        showOfficials: Pokaż organizatorów i administratorów
+        statusLabel: Udostępniono {collaborators, plural, =1 {1 osobie współpracującej}
+          one {# osobie współpracującej} few {# osobom współpracującym} many {#
+          osobom współpracującym} other {# osoby współpracującej}}. {officials,
+          plural, =1 {1 osoba z uprawnieniami organizatora lub administratora ma
+          dostęp do wszystkich list} one {# osoba z uprawnieniami organizatora
+          lub administratora ma dostęp do wszystkich list} few {# osoby z
+          uprawnieniami organizatora lub administratora mają dostęp do
+          wszystkich list} many {# osób z uprawnieniami organizatora lub
+          administratora ma dostęp do wszystkich list} other {# osoby z
+          uprawnieniami organizatora lub administratora ma dostęp do wszystkich
+          list}}.
+        tabLabel: Udostępnij
+        viewLink: link z ograniczonym dostępem
+      title: Udostępnij „{title}”
+    suggested:
+      created: 'Autor: {name}'
+      sectionTitle: Sugerowane
+    surveyOptionCell:
+      notSelected: Nie zaznaczono
+      selected: Zaznaczono
+    surveyPreview:
+      mostRecent:
+        header: Najnowsza wypełniona ankieta
+        openButton: Pokaż całą wypełnioną ankietę
+      older:
+        header: Starsze wypełnione ankiety
+        openButton: Pokaż
+    toolbar:
+      bulk:
+        createList: Utwórz listę z zaznaczonych osób
+        delete: Usuń zaznaczone osoby z organizacji
+        handleSelection: Zarządzaj zaznaczeniem ({numSelected})
+        removeFromList: Usuń zaznaczone osoby z listy
+      createColumn: Nowa kolumna
+    viewLayout:
+      actions:
+        share: Udostępnij
+      ellipsisMenu:
+        delete: Usuń listę
+        duplicate: Duplikuj
+        editQuery: Edytuj zapytanie inteligentnego wyszukiwania
+        makeDynamic: Przekształć w listę z inteligentnym wyszukiwaniem
+        makeStatic:
+          confirmDialogInfo: Jeśli przekształcisz tę listę w listę statyczną, inteligentne
+            wyszukiwanie zostanie usunięte, a wszystkie osoby zwrócone przez to
+            wyszukiwanie znikną z listy.
+          confirmDialogSubmitLabel: Przekształć
+          confirmDialogTitle: Przekształć w listę statyczną
+          label: Przekształć w listę statyczną
+      jumpMenu:
+        placeholder: Zacznij pisać, aby znaleźć listę
+      subtitle:
+        collaborators: '{count, plural, =1 {1 zewnętrzna osoba współpracująca} one {#
+          zewnętrzna osoba współpracująca} few {# zewnętrzne osoby
+          współpracujące} many {# zewnętrznych osób współpracujących} other {#
+          zewnętrznej osoby współpracującej}}'
+        columns: '{count, plural, =0 {Brak kolumn} =1 {1 kolumna} one {# kolumna} few {#
+          kolumny} many {# kolumn} other {# kolumny}}'
+        people: '{count, plural, =0 {Pusta} =1 {1 osoba} one {# osoba} few {# osoby}
+          many {# osób} other {# osoby}}'
+    viewsList:
+      columns:
+        created: Data utworzenia
+        owner: Właściciel
+        title: Nazwa
+      empty: Nie utworzono jeszcze żadnych list.
+zui:
+  timeline:
+    addNotePlaceholder: Wpisz tekst, aby dodać notatkę
+    email:
+      headers:
+        cc: DW
+        from: Od
+        to: Do
+    expand: pokaż całą oś czasu
+    fileUploadErrorMessage: Nie udało się dodać notatki. Może być za długa
+    filter:
+      byType:
+        all: Wszystko
+        files: Pliki
+        journey: Ścieżka
+        milestones: Etapy
+        notes: Notatki
+        people: Osoby
+        tags: Tagi
+      filterSelectLabel: 'Pokaż: {filter}'
+      warning: Oś czasu jest filtrowana. Kliknij tutaj, aby usunąć filtr.
+    updates:
+      any:
+        addtags: '{actor} — dodano {count, plural, =1 {tag} one {# tag} few {# tagi}
+          many {# tagów} other {# tagu}}'
+        removetags: '{actor} — usunięto {count, plural, =1 {tag} one {# tag} few {#
+          tagi} many {# tagów} other {# tagu}}'
+      journeyinstance:
+        addassignee: '{actor} — przypisano: {assignee}'
+        addnote: '{actor} — dodano notatkę'
+        addsubject: '{actor} — dodano: {subject}'
+        close:
+          header: '{actor} — zamknięto ścieżkę'
+        convert: '{actor} — zmieniono typ ścieżki z „{oldLabel}” na „{newLabel}”'
+        create:
+          header: '{actor} — rozpoczęto nową ścieżkę'
+        open: '{actor} — ponownie otwarto ścieżkę'
+        removeassignee: '{actor} — cofnięto przypisanie: {assignee}'
+        removesubject: '{actor} — usunięto: {subject}'
+        update:
+          readMore: Czytaj więcej
+          summary: '{actor} — zmieniono podsumowanie'
+          title: '{actor} — zmieniono tytuł'
+        updatemilestone:
+          complete: '{actor} — ukończono etap'
+          deadline: '{actor} — zmieniono termin etapu'
+          deadlineRemove: termin został usunięty
+          deadlineUpdate: 'nowy termin: {datetime}'
+          incomplete: '{actor} — oznaczono etap jako nieukończony'
+  accessList:
+    added: '{sharer} — udostępniono {updated}'
+    removeAccess: Odbierz dostęp
+  autocomplete:
+    noOptionsDefaultText: Brak opcji pasujących do wyszukiwania
+  breadcrumbs:
+    showMore: jeszcze {number}...
+  collapse:
+    collapse: Zwiń
+    expand: Rozwiń
+  confirmDialog:
+    button: Potwierdź
+    defaultTitle: Potwierdź
+    defaultWarningText: Czy na pewno chcesz wykonać tę czynność? Nie można jej cofnąć.
+  copyToClipboard:
+    copied: Skopiowano
+    copiedValue: Skopiowano „{value}”
+    copy: Kopiuj
+  createPerson:
+    cancel: Anuluj
+    createBtn: Utwórz
+    defaultitle: Utwórz osobę
+    enumFields:
+      noneOption: Brak
+    genders:
+      f: Kobieta
+      m: Mężczyzna
+      o: Inna
+      unknown: Nieznana
+    location:
+      dialog:
+        clearButton: Wyczyść lokalizację
+        doneButton: Gotowe
+        helperText: Współrzędne geograficzne (szerokość i długość)
+        mapInfo: Przeciągnij mapę, aby ją przesunąć. Zmieniaj skalę gestem dwóch palców
+          lub przewijaniem. Kliknij lub dotknij mapy, aby wybrać lokalizację.
+      helperText: Współrzędne geograficzne (szerokość i długość)
+      mapIconTooltip: Edytuj na mapie
+    showAllFields: Pokaż wszystkie pola
+    submitLabel:
+      add: Utwórz i dodaj
+      assign: Utwórz i przypisz
+      default: Utwórz
+    tagCreateAndApplyLabel: Utwórz i zastosuj
+    title:
+      addToJourney: Utwórz osobę i dodaj do ścieżki „{journey}”
+      addToList: Utwórz osobę i dodaj do listy „{list}”
+      assignToAreaAssignment: Utwórz osobę i przypisz do akcji terenowej „{areaAss}”
+      assignToJourney: Utwórz osobę i przypisz do ścieżki „{journey}”
+      caller: Utwórz osobę i dodaj jako osobę dzwoniącą
+      contact: Utwórz osobę i ustaw jako osobę kontaktową
+      default: Utwórz osobę
+      participant: Utwórz osobę i dodaj do uczestników
+    validationWarning:
+      email: Podaj prawidłowy adres e-mail
+      name: To pole nie może być puste
+      phone: Podaj prawidłowy numer telefonu
+      url: Podaj prawidłowy adres URL
+  dataTableSearch:
+    button: Szukaj
+    placeholder: 'Wpisz, aby wyszukać (min. liczba znaków: {minSearchLength})'
+    placeholderWithIdSearch: 'Szukaj – użyj # dla ID, np. wpisz #123 (min. liczba
+      znaków: {minSearchLength})'
+    title: Szukaj
+  dataTableSorting:
+    addButton: Dodaj kolumnę sortowania
+    ascending: Rosnąco
+    button: Sortuj
+    descending: Malejąco
+    hint: 'Wskazówka: przytrzymaj {shiftKeyIcon}, klikając kilka kolumn'
+    title: Sortuj
+  dateRange:
+    draft: Brak daty rozpoczęcia
+    end: Koniec
+    finite: Widoczne od {start} do {end}
+    indefinite: Widoczne od {start}
+    invisible: Niewidoczne i niezaplanowane
+    start: Początek
+  dateSpan:
+    multiDay: '{startDate} – {endDate}'
+    multiDayEndsToday: '{startDate} – dzisiaj'
+    multiDayToday: Dzisiaj – {endDate}
+    singleDay: '{date}'
+    singleDayToday: Dzisiaj
+  drawerModal:
+    close: Zamknij
+  duration:
+    days: '{n, plural, =1 {1 dzień} one {# dzień} few {# dni} many {# dni} other {#
+      dnia}}'
+    h: '{n} godz.'
+    m: '{n} min'
+    ms: '{n} ms'
+    s: '{n} s'
+  editTextInPlace:
+    tooltip:
+      edit: Kliknij, aby edytować
+      noEmpty: To pole nie może być puste
+  editableImage:
+    add: Kliknij, aby dodać obraz
+  ellipsisMenu:
+    ariaLabel: Więcej opcji
+  eventWarningIcons:
+    contact: Nie przypisano osoby kontaktowej
+    reminders: '{numMissing, plural, =1 {Jedna osoba nie otrzymała jeszcze
+      przypomnienia} one {# osoba nie otrzymała jeszcze przypomnienia} few {#
+      osoby nie otrzymały jeszcze przypomnienia} many {# osób nie otrzymało
+      jeszcze przypomnienia} other {# osoby nie otrzymało jeszcze
+      przypomnienia}}'
+    signUps: Są oczekujące zgłoszenia
+  expandableText:
+    showLess: Pokaż mniej
+    showMore: Pokaż więcej
+  footer:
+    privacyPolicy: Polityka prywatności
+  futures:
+    errorLoading: Wystąpił błąd podczas wczytywania danych.
+  header:
+    collapseButton:
+      collapse: Zwiń
+      expand: Rozwiń
+  lists:
+    showMore: Pokaż więcej...
+  mobileOrganizeHeader:
+    sideBarMenuButtonDescription: Otwórz menu boczne
+    userMenuButtonDescription: Otwórz menu użytkownika
+  orgScopeSelect:
+    orgPlaceholder: Wybierz organizacje
+    orgSelectionLabel: 'Wybrano: {count}'
+    scope:
+      all: '{org} i wszystkie podorganizacje'
+      specific: Wybrane organizacje
+      suborgs: Tylko podorganizacje
+      this: Tylko {org}
+  organizeSidebar:
+    collapse: Zwiń pasek boczny
+    expand: Rozwiń pasek boczny
+    filter: Wpisz, aby filtrować
+    filterLabel: Filtruj organizacje
+    geography: Geografia
+    home: Strona główna
+    journeys: Ścieżki
+    myPagesInfoText: Przejdź do moich stron
+    myPagesMenuItemLabel: Moje strony
+    mySettingsMenuItemLabel: Moje ustawienia
+    organizationAvatarAltText: Ikona organizacji
+    organizationSwitcher:
+      hide: Ukryj przełącznik organizacji
+      show: Pokaż przełącznik organizacji
+    overview: Przegląd
+    people: Osoby
+    projects: Projekty i działania
+    search: Szukaj
+    settings: Ustawienia
+    signOut: Wyloguj się
+    tags: Tagi
+    userSettings: Ustawienia użytkownika
+  personGridEditCell:
+    keepTyping: Pisz dalej...
+    noResult: Nie znaleziono pasującej osoby
+    otherPeople: Inne osoby
+    restrictedMode: Nie można edytować na udostępnionych listach.
+    searchResults: Wyniki wyszukiwania
+  personSelect:
+    bulkAdd:
+      backButton: Wstecz
+      cancelButton: Anuluj
+      confirmMessage: '{entityToAddTo, select, undefined {Liczba osób do dodania:
+        {count, number, integer}. Czy na pewno chcesz kontynuować?} other
+        {Liczba osób do dodania do „{entityToAddTo}”: {count, number, integer}.
+        Czy na pewno chcesz kontynuować?}}'
+      confirmTitle: Potwierdź dodanie osób
+      fromView: Z listy „{viewTitle}”
+      openButton: Dodaj zbiorczo
+      submitButton: '{numSelected, plural, =0 {Wybierz} =1 {Wybierz 1 osobę} one
+        {Wybierz {numSelected, number, integer} osobę} few {Wybierz
+        {numSelected, number, integer} osoby} many {Wybierz {numSelected,
+        number, integer} osób} other {Wybierz {numSelected, number, integer}
+        osoby}}'
+      title: '{entityToAddTo, select, undefined {Dodaj osoby} other {Dodaj osoby do
+        „{entityToAddTo}”}}'
+    keepTyping: Pisz dalej, aby rozpocząć wyszukiwanie
+    noResult: Nie znaleziono pasującej osoby
+    search: Zacznij pisać, aby wyszukać
+    searching: Wyszukiwanie...
+  privacyPolicyLink: https://zetkin.org/privacy
+  publicFooter:
+    hostingOrganization: 'Hosting i zarządzanie tą instancją Zetkin: {name}.'
+    links:
+      foundation: Fundacja Zetkin
+      privacy: Polityka prywatności
+    text: Zetkin to platforma do organizowania działań aktywistycznych. Rozwija ją
+      Fundacja Zetkin, której misją jest działanie na rzecz radykalnej zmiany
+      społecznej w duchu socjalizmu, feminizmu, antyrasizmu i zrównoważonego
+      rozwoju.
+  signUpChip:
+    booked: Zapisano cię
+    callSignUp: '{name} — zgłoszenie wysłane'
+    needed: Potrzebujemy cię
+    signedUp: Twoje zgłoszenie zostało wysłane
+  snackbar:
+    error: Ojej, coś poszło nie tak
+    success: Udało się!
+    warning: Uwaga!
+  statusChip:
+    cancelled: Odwołane
+    closed: Zamknięte
+    draft: Szkic
+    ended: Zakończone
+    published: Opublikowane
+    scheduled: Zaplanowane
+  submitOrCancel:
+    cancel: Anuluj
+    submit: Wyślij
+  suffixedNumber:
+    thousands: '{num} tys.'
+  timeSpan:
+    multiDay: '{startDate}, {start} – {endDate}, {end}'
+    multiDayEndsToday: '{startDate}, {start} – dzisiaj, {end}'
+    multiDayToday: Dzisiaj, {start} – {endDate}, {end}
+    singleDay: '{date}, {start} – {end}'
+    singleDayAllDay: Dzisiaj przez cały dzień
+    singleDayToday: Dzisiaj, {start} – {end}
+  timeZonePicker:
+    gmt: GMT
+    noOptionsText: Brak lokalizacji pasujących do wyszukiwania
+    placeholder: Wpisz, aby wyszukać lokalizację
+    timeZone: Strefa czasowa

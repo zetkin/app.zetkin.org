@@ -197,8 +197,8 @@ export type ZetkinEmailRecipient = {
     id: number;
     title: string;
   };
-  email_address: null;
-  error: null;
+  email_address: string | null;
+  error: string | null;
   id: number;
   opened: string | null;
   person: {
@@ -207,8 +207,20 @@ export type ZetkinEmailRecipient = {
     last_name: string;
   };
   sent: string | null;
-  status: 'pending' | 'sent' | 'opened';
+  status: 'pending' | 'sent' | 'delivered' | 'opened' | 'failed' | 'bounced';
 };
+
+export type DeliveryLogRecipient = Pick<
+  ZetkinEmailRecipient,
+  | 'delivered'
+  | 'email_address'
+  | 'error'
+  | 'id'
+  | 'opened'
+  | 'person'
+  | 'sent'
+  | 'status'
+>;
 
 export type ZetkinEmailLink = {
   email: {
@@ -248,4 +260,50 @@ export type ZetkinEmailStats = {
   num_opened: number;
   num_sent: number;
   num_target_matches: number;
+};
+
+export const zetkinChannelPublishedStatuses = [
+  'public',
+  'recipient_only',
+] as const;
+
+export type ZetkinChannelPublishedStatus =
+  (typeof zetkinChannelPublishedStatuses)[number];
+
+export const zetkinChannelArchivedStatuses = ['active', 'archived'];
+
+export type ZetkinChannelArchivedStatus =
+  (typeof zetkinChannelArchivedStatuses)[number];
+
+export type ZetkinChannel = {
+  archived?: string;
+  archived_by_user_id?: number;
+  archived_status: ZetkinChannelArchivedStatus;
+  description?: string;
+  domain: string;
+  id: number;
+  organization_id: number;
+  published?: string;
+  published_status: ZetkinChannelPublishedStatus;
+  sender_email: string;
+  sender_name: string;
+  title?: string;
+};
+
+export type ZetkinChannelPatchBody = Partial<
+  Pick<
+    ZetkinChannel,
+    | 'title'
+    | 'description'
+    | 'sender_name'
+    | 'published_status'
+    | 'archived_status'
+  >
+>;
+
+export type ZetkinChannelPostBody = Pick<
+  ZetkinChannel,
+  'domain' | 'title' | 'description' | 'sender_name' | 'sender_email'
+> & {
+  published_status?: ZetkinChannelPublishedStatus;
 };

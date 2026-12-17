@@ -1,13 +1,21 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-import { EmailInsights, EmailTheme, ZetkinEmailStats } from './types';
+import {
+  DeliveryLogRecipient,
+  EmailInsights,
+  EmailTheme,
+  ZetkinChannel,
+  ZetkinEmailStats,
+} from './types';
 import {
   RemoteItem,
   remoteItem,
+  remoteItemDeleted,
+  remoteItemUpdated,
   RemoteList,
   remoteList,
 } from 'utils/storeUtils';
-import { ZetkinEmail, ZetkinEmailConfig, ZetkinLink } from 'utils/types/zetkin';
+import { ZetkinEmail, ZetkinLink } from 'utils/types/zetkin';
 
 type SerializedError = {
   message: string;
@@ -15,10 +23,11 @@ type SerializedError = {
 };
 
 export interface EmailStoreSlice {
-  configList: RemoteList<ZetkinEmailConfig>;
+  activeChannelsList: RemoteList<ZetkinChannel>;
   emailList: RemoteList<ZetkinEmail>;
   themeList: RemoteList<EmailTheme>;
   linksByEmailId: Record<number, RemoteList<ZetkinLink>>;
+  recipientsByEmailId: Record<number, RemoteList<DeliveryLogRecipient>>;
   statsById: Record<number, RemoteItem<ZetkinEmailStats>>;
   insightsByEmailId: Record<number, RemoteItem<EmailInsights>>;
   themeUpdateError: SerializedError | null;
@@ -27,10 +36,11 @@ export interface EmailStoreSlice {
 }
 
 const initialState: EmailStoreSlice = {
-  configList: remoteList(),
+  activeChannelsList: remoteList(),
   emailList: remoteList(),
   insightsByEmailId: {},
   linksByEmailId: {},
+  recipientsByEmailId: {},
   statsById: {},
   themeEditorValue: { block_attributes: '', css: '', frame_mjml: '' },
   themeJsonError: { block_attributes: false, css: false, frame_mjml: false },
@@ -42,20 +52,45 @@ const emailsSlice = createSlice({
   initialState,
   name: 'emails',
   reducers: {
-    configCreate: (state) => {
-      state.configList.isLoading = true;
+    activeChannelsError: (state, action: PayloadAction<string>) => {
+      state.activeChannelsList.error = action.payload;
+      state.activeChannelsList.isLoading = false;
+      state.activeChannelsList.loaded = new Date().toISOString();
     },
-    configCreated: (state, action: PayloadAction<ZetkinEmailConfig>) => {
-      const config = action.payload;
-      state.configList.isLoading = false;
-      state.configList.items.push(remoteItem(config.id, { data: config }));
+    activeChannelsLoad: (state) => {
+      state.activeChannelsList.isLoading = true;
     },
-    configsLoad: (state) => {
-      state.configList.isLoading = true;
+    activeChannelsLoaded: (state, action: PayloadAction<ZetkinChannel[]>) => {
+      state.activeChannelsList = remoteList(action.payload);
+      state.activeChannelsList.loaded = new Date().toISOString();
     },
-    configsLoaded: (state, action: PayloadAction<ZetkinEmailConfig[]>) => {
-      state.configList = remoteList(action.payload);
-      state.configList.loaded = new Date().toISOString();
+    channelCreate: (state) => {
+      state.activeChannelsList.isLoading = true;
+    },
+    channelCreateError: (state) => {
+      state.activeChannelsList.isLoading = false;
+    },
+    channelCreated: (state, action: PayloadAction<ZetkinChannel>) => {
+      const channel = action.payload;
+      state.activeChannelsList.isLoading = false;
+      state.activeChannelsList.items.push(
+        remoteItem(channel.id, { data: channel })
+      );
+    },
+    channelUpdate: (state) => {
+      state.activeChannelsList.isLoading = true;
+    },
+    channelUpdateError: (state) => {
+      state.activeChannelsList.isLoading = false;
+    },
+    channelUpdated: (state, action: PayloadAction<ZetkinChannel>) => {
+      const channel = action.payload;
+      if (channel.archived_status === 'archived') {
+        remoteItemDeleted(state.activeChannelsList, channel.id);
+        return;
+      }
+
+      remoteItemUpdated(state.activeChannelsList, channel);
     },
     emailCreate: (state) => {
       state.emailList.isLoading = true;
@@ -122,13 +157,13 @@ const emailsSlice = createSlice({
       const item = state.emailList.items.find((item) => item.id == email.id);
       const statsItem = state.statsById[email.id];
 
-      //Only set stats as stale if query or locked state has updated
-      if (
-        statsItem &&
-        (email.locked != item?.data?.locked ||
-          JSON.stringify(email.target.filter_spec) !=
-            JSON.stringify(item?.data?.target.filter_spec))
-      ) {
+      const lockedStateChanged = email.locked != item?.data?.locked;
+      const targetFilterChanged =
+        !!email.target?.filter_spec &&
+        JSON.stringify(email.target.filter_spec) !==
+          JSON.stringify(item?.data?.target?.filter_spec);
+
+      if (statsItem && (lockedStateChanged || targetFilterChanged)) {
         statsItem.isStale = true;
       }
 
@@ -166,6 +201,26 @@ const emailsSlice = createSlice({
         data: insights,
         loaded: new Date().toISOString(),
       });
+    },
+    recipientsError: (state, action: PayloadAction<[number, string]>) => {
+      const [emailId, error] = action.payload;
+      const recipients = state.recipientsByEmailId[emailId];
+      recipients.error = error;
+      recipients.isLoading = false;
+      recipients.loaded = new Date().toISOString();
+    },
+    recipientsLoad: (state, action: PayloadAction<number>) => {
+      const emailId = action.payload;
+      state.recipientsByEmailId[emailId] = remoteList<DeliveryLogRecipient>();
+      state.recipientsByEmailId[emailId].isLoading = true;
+    },
+    recipientsLoaded: (
+      state,
+      action: PayloadAction<[number, DeliveryLogRecipient[]]>
+    ) => {
+      const [emailId, recipients] = action.payload;
+      state.recipientsByEmailId[emailId] = remoteList(recipients);
+      state.recipientsByEmailId[emailId].loaded = new Date().toISOString();
     },
     statsLoad: (state, action: PayloadAction<number>) => {
       const id = action.payload;
@@ -313,10 +368,15 @@ const emailsSlice = createSlice({
 
 export default emailsSlice;
 export const {
-  configCreate,
-  configCreated,
-  configsLoad,
-  configsLoaded,
+  channelCreate,
+  channelCreateError,
+  channelCreated,
+  activeChannelsLoad,
+  activeChannelsError,
+  activeChannelsLoaded,
+  channelUpdate,
+  channelUpdateError,
+  channelUpdated,
   emailCreate,
   emailCreated,
   emailCreatedNoRedirect,
@@ -331,6 +391,9 @@ export const {
   emailsLoaded,
   insightsLoad,
   insightsLoaded,
+  recipientsError,
+  recipientsLoad,
+  recipientsLoaded,
   themeCreate,
   themeCreated,
   themeDeleted,
