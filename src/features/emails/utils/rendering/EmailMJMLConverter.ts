@@ -7,6 +7,7 @@ import {
   EmailContent,
   EmailContentInlineNode,
   EmailTheme,
+  SignatureData,
 } from 'features/emails/types';
 
 export default class EmailMJMLConverter {
@@ -31,14 +32,17 @@ export default class EmailMJMLConverter {
 
         blockChildren.push({
           tagName: 'mj-text',
-          attributes: block.data.signature
-            ? {
-                'font-size': '12px',
-                'line-height': '16px',
-                padding: '10px 25px',
-              }
-            : {},
-          content: block.data.signature ? contentHtml : `<p>${contentHtml}</p>`,
+          attributes: {},
+          content: `<p>${contentHtml}</p>`,
+        });
+      } else if (block.kind == 'signature') {
+        blockChildren.push({
+          tagName: 'mj-text',
+          attributes: {
+            'line-height': '16px',
+            padding: '10px 25px',
+          },
+          content: signatureToHTML(block.data),
         });
       } else if (block.kind == 'button') {
         let href = escapeAttribute(block.data.href);
@@ -114,6 +118,21 @@ export default class EmailMJMLConverter {
       ],
     };
   }
+}
+
+function signatureToHTML(signature: SignatureData): string {
+  const details = [
+    signature.title,
+    signature.organization,
+    signature.email,
+    signature.phone,
+  ]
+    .filter((value): value is string => !!value)
+    .map(escapeHTMLContent);
+
+  return [`<b>${escapeHTMLContent(signature.name)}</b>`, ...details].join(
+    '<br>'
+  );
 }
 
 function inlineNodesToPlainHTML(nodes: EmailContentInlineNode[]): string {

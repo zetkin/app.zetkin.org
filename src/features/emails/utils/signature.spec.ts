@@ -4,10 +4,15 @@ import blockProblems from '../components/EmailEditor/EmailSettings/utils/blockPr
 import editorjsBlocksToZetkinBlocks from './editorjsBlocksToZetkinBlocks';
 import renderEmailHtml from './rendering/renderEmailHtml';
 import EmailContentTraverser from './rendering/EmailContentTraverser';
-import signatureToParagraph from './signatureToParagraph';
 import { ZetkinEmail } from 'utils/types/zetkin';
 import zetkinBlocksToEditorjsBlocks from './zetkinBlocksToEditorjsBlocks';
-import { BLOCK_TYPES, BlockKind, BlockProblem, SignatureData } from '../types';
+import {
+  BLOCK_TYPES,
+  BlockKind,
+  BlockProblem,
+  EmailContent,
+  SignatureData,
+} from '../types';
 
 const signature: SignatureData = {
   email: 'alex@example.org',
@@ -22,29 +27,11 @@ const signatureWithTitleAndOrganization: SignatureData = {
 };
 
 describe('signature blocks', () => {
-  it('preserves signature metadata when traversing email content', () => {
-    const content = { blocks: [signatureToParagraph(signature)] };
+  it('preserves signature data when traversing email content', () => {
+    const content: EmailContent = {
+      blocks: [{ data: signature, kind: BlockKind.SIGNATURE }],
+    };
     expect(new EmailContentTraverser(content).traverse({})).toEqual(content);
-  });
-
-  it('keeps readable paragraph content if metadata is removed', () => {
-    const paragraph = signatureToParagraph(signature);
-    delete paragraph.data.signature;
-    const reopened = zetkinBlocksToEditorjsBlocks([paragraph]);
-    expect(reopened[0].type).toEqual(BLOCK_TYPES.PARAGRAPH);
-    expect(reopened[0].data.text).toEqual(
-      '<b>Alex Organizer</b><br>alex@example.org<br>+49 123 456789'
-    );
-    const html = renderEmailHtml(
-      {
-        content: JSON.stringify({ blocks: [paragraph] }),
-        theme: null,
-      } as ZetkinEmail,
-      {}
-    );
-    expect(html).toContain(
-      '<p><b>Alex Organizer</b><br>alex@example.org<br>+49 123 456789</p>'
-    );
   });
 
   it.each([
@@ -57,8 +44,8 @@ describe('signature blocks', () => {
     ]);
     expect(savedBlocks).toEqual([
       {
-        data: { content: expect.any(Array), signature: data },
-        kind: BlockKind.PARAGRAPH,
+        data,
+        kind: BlockKind.SIGNATURE,
       },
     ]);
     expect(
@@ -67,15 +54,15 @@ describe('signature blocks', () => {
   });
 
   it('renders the title and organization after the name', () => {
-    const paragraph = signatureToParagraph(signatureWithTitleAndOrganization);
-    delete paragraph.data.signature;
-    expect(zetkinBlocksToEditorjsBlocks([paragraph])[0].data.text).toEqual(
-      '<b>Alex Organizer</b><br>Organizer<br>Example Organization<br>alex@example.org<br>+49 123 456789'
-    );
     const html = renderEmailHtml(
       {
         content: JSON.stringify({
-          blocks: [signatureToParagraph(signatureWithTitleAndOrganization)],
+          blocks: [
+            {
+              data: signatureWithTitleAndOrganization,
+              kind: BlockKind.SIGNATURE,
+            },
+          ],
         }),
         theme: null,
       } as ZetkinEmail,
@@ -110,14 +97,14 @@ describe('signature blocks', () => {
       const html = renderEmailHtml(
         {
           content: JSON.stringify({
-            blocks: [signatureToParagraph(data)],
+            blocks: [{ data, kind: BlockKind.SIGNATURE }],
           }),
           theme: null,
         } as ZetkinEmail,
         {}
       );
       expect(html).toContain('<b>Alex Organizer</b><br>alex@example.org');
-      expect(html).toContain('font-size:12px');
+      expect(html).not.toContain('font-size:12px');
       expect(html).toContain('line-height:16px');
       if (data.phone) {
         expect(html).toContain('<br>+49 123 456789');
@@ -133,13 +120,16 @@ describe('signature blocks', () => {
       {
         content: JSON.stringify({
           blocks: [
-            signatureToParagraph({
-              email: '<img src=x onerror=alert(1)>',
-              name: '<script>alert(1)</script>',
-              organization: '<i>Organization</i>',
-              phone: '<b>123</b>',
-              title: '<b>Organizer</b>',
-            }),
+            {
+              data: {
+                email: '<img src=x onerror=alert(1)>',
+                name: '<script>alert(1)</script>',
+                organization: '<i>Organization</i>',
+                phone: '<b>123</b>',
+                title: '<b>Organizer</b>',
+              },
+              kind: BlockKind.SIGNATURE,
+            },
           ],
         }),
         theme: null,

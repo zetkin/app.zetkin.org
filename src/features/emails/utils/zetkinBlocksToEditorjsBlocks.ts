@@ -3,6 +3,8 @@ import { OutputBlockData } from '@editorjs/editorjs';
 import inlineNodesToHtml from './inlineNodesToHtml';
 import { BLOCK_TYPES, BlockKind, EmailContentBlock } from '../types';
 
+const createId = () => Math.random().toString(36).substring(2, 10);
+
 export default function zetkinBlocksToEditorjsBlocks(
   zetkinBlocks: EmailContentBlock[]
 ) {
@@ -16,7 +18,7 @@ export default function zetkinBlocksToEditorjsBlocks(
           tag: block.data.tag,
           url: block.data.href,
         },
-        id: Math.random().toString(36).substring(2, 10),
+        id: createId(),
         type: BLOCK_TYPES.BUTTON,
       });
     } else if (block.kind === BlockKind.HEADER) {
@@ -25,7 +27,7 @@ export default function zetkinBlocksToEditorjsBlocks(
           level: block.data.level,
           text: inlineNodesToHtml(block.data.content),
         },
-        id: Math.random().toString(36).substring(2, 10),
+        id: createId(),
         type: BLOCK_TYPES.HEADER,
       });
     } else if (block.kind === BlockKind.IMAGE) {
@@ -35,18 +37,22 @@ export default function zetkinBlocksToEditorjsBlocks(
           fileName: block.data.alt,
           url: block.data.src,
         },
-        id: Math.random().toString(36).substring(2, 10),
+        id: createId(),
         type: BLOCK_TYPES.LIBRARY_IMAGE,
       });
     } else if (block.kind === BlockKind.PARAGRAPH) {
       editorjsBlocks.push({
-        data: block.data.signature || {
+        data: {
           text: inlineNodesToHtml(block.data.content),
         },
-        id: Math.random().toString(36).substring(2, 10),
-        type: block.data.signature
-          ? BLOCK_TYPES.SIGNATURE
-          : BLOCK_TYPES.PARAGRAPH,
+        id: createId(),
+        type: BLOCK_TYPES.PARAGRAPH,
+      });
+    } else if (block.kind === BlockKind.SIGNATURE) {
+      editorjsBlocks.push({
+        data: block.data,
+        id: createId(),
+        type: BLOCK_TYPES.SIGNATURE,
       });
     }
   });

@@ -42,7 +42,7 @@ export default class Signature {
     const container = document.createElement('div');
     this._root = createRoot(container);
     this._root.render(
-      <Box sx={{ fontSize: '12px', lineHeight: '16px', py: '10px' }}>
+      <Box sx={{ lineHeight: '16px', py: '10px' }}>
         <Box component="strong">{this._data.name || this._placeholder}</Box>
         {this._data.title && <Box>{this._data.title}</Box>}
         {this._data.organization && <Box>{this._data.organization}</Box>}

@@ -22,6 +22,7 @@ export enum BlockKind {
   HEADER = 'header',
   IMAGE = 'image',
   PARAGRAPH = 'paragraph',
+  SIGNATURE = 'signature',
 }
 
 export type StringNode = {
@@ -92,7 +93,6 @@ export type ImageBlock = {
 export type ParagraphBlock = {
   data: {
     content: EmailContentInlineNode[];
-    signature?: SignatureData;
   };
   kind: BlockKind.PARAGRAPH;
 };
@@ -105,11 +105,17 @@ export type SignatureData = {
   title?: string;
 };
 
+export type SignatureBlock = {
+  data: SignatureData;
+  kind: BlockKind.SIGNATURE;
+};
+
 export type EmailContentBlock =
   | ButtonBlock
   | HeaderBlock
   | ImageBlock
-  | ParagraphBlock;
+  | ParagraphBlock
+  | SignatureBlock;
 
 export type EmailContent = {
   blocks: EmailContentBlock[];
