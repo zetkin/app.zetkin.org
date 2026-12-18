@@ -248,7 +248,9 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
             control={
               <Checkbox
                 checked={requiresChannelSubscription}
-                disabled={joinForm.channels.length === 0}
+                disabled={
+                  joinForm.channels.length === 0 && !requiresChannelSubscription
+                }
                 onChange={(evt) =>
                   updateFormDebounced({
                     requires_channel_subscription: evt.target.checked,
