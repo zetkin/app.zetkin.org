@@ -23,16 +23,18 @@ export default makeMessages('feat.joinForms', {
   formPane: {
     channels: {
       empty: m('There are no email channels in this organization yet.'),
-      requiredHelperText: m('At least one channel must remain selected.'),
+      requiredHelperText: m('The form must contain at least one channel.'),
       selectLabel: m('Subscribe to email channels'),
-      unknownChannel: m<{ id: number }>('Channel #{id}'),
+      untitled: m('Untitled channel'),
     },
     labels: {
       addField: m('Add field'),
       description: m('Description'),
-      requireChannelSubscription: m('Require at least 1 subscription'),
       requireEmailVerification: m('Require e-mail verification'),
       shareWithSuborgs: m('Share with sub-organizations'),
+      subscriptionsOptionalLabel: m(
+        'Person filling in form have to subscribe to at least one channel'
+      ),
       title: m('Title'),
     },
     title: m('Edit form'),
