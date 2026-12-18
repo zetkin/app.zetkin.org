@@ -4,7 +4,6 @@ import {
   Box,
   Button,
   Card,
-  CircularProgress,
   Divider,
   Typography,
   useTheme,
@@ -173,10 +172,7 @@ const EmailTargets: FC<EmailTargetsProps> = ({
                 </Box>
               )}
               {isLoading && (
-                <Button
-                  startIcon={<CircularProgress size="1em" />}
-                  variant="outlined"
-                >
+                <Button loading={true} variant="outlined">
                   <Msg id={messageIds.targets.loading} />
                 </Button>
               )}
