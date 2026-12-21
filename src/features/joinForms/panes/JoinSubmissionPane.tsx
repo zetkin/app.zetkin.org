@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import NextLink from 'next/link';
-import { Check } from '@mui/icons-material';
-import { Avatar, Box, Button, Link, Typography } from '@mui/material';
+import { Check, HorizontalRule } from '@mui/icons-material';
+import { Avatar, Box, Button, Link, Stack, Typography } from '@mui/material';
 
 import globalMessageIds from 'core/i18n/messageIds';
 import messageIds from '../l10n/messageIds';
@@ -125,28 +125,22 @@ const JoinSubmissionPane: FC<Props> = ({ orgId, submissionId }) => {
         })}
       </Box>
       {joinSubmission.channels.length > 0 && (
-        <Box mt={2}>
-          <Typography variant="body2">
+        <Box my={1}>
+          <Typography sx={{ paddingBottom: 1 }} variant="body2">
             {messages.submissionPane.channels.title()}
           </Typography>
-          {joinSubmission.channels.map((channel) => (
-            <Box
-              key={channel.channel_id}
-              alignItems="center"
-              display="flex"
-              mt={1}
-            >
+          <Stack gap={1}>
+            {joinSubmission.channels.map((channel) => (
               <Box
-                alignItems="center"
-                display="flex"
-                justifyContent="center"
-                sx={{ width: 24 }}
+                key={channel.channel_id}
+                sx={{ alignItems: 'center', display: 'flex', gap: 1 }}
               >
-                {channel.subscribed && <Check fontSize="small" />}
+                {channel.subscribed && <Check />}
+                {!channel.subscribed && <HorizontalRule />}
+                <Typography variant="body1">{channel.title}</Typography>
               </Box>
-              <Typography variant="body1">{channel.title}</Typography>
-            </Box>
-          ))}
+            ))}
+          </Stack>
         </Box>
       )}
     </>
