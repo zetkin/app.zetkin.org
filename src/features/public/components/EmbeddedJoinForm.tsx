@@ -35,6 +35,9 @@ const EmbeddedJoinForm: FC<Props> = ({
 }) => {
   const globalMessages = useMessages(globalMessageIds);
   const [missingSubscription, setMissingSubscription] = useState(false);
+  const [selectedChannelIds, setSelectedChannelIds] = useState<number[]>(
+    channels.map((channel) => channel.channel_id)
+  );
 
   const [status, action] = useFormState<EmbeddedJoinFormStatus, FormData>(
     submitJoinForm,
@@ -115,7 +118,10 @@ const EmbeddedJoinForm: FC<Props> = ({
                           required={
                             field.s == 'first_name' ||
                             field.s == 'last_name' ||
-                            field.s == 'email'
+                            (field.s == 'email' &&
+                              requiresChannelSubscription) ||
+                            (field.s === 'email' &&
+                              selectedChannelIds.length > 0)
                           }
                           type={field.s === 'email' ? 'email' : 'text'}
                         />
@@ -171,6 +177,20 @@ const EmbeddedJoinForm: FC<Props> = ({
                       }
                       defaultChecked
                       name="__channel_subscriptions"
+                      onChange={(ev) => {
+                        const checked = ev.target.checked;
+                        const channelId = +ev.target.value;
+                        if (checked) {
+                          setSelectedChannelIds([
+                            ...selectedChannelIds,
+                            channelId,
+                          ]);
+                        } else {
+                          setSelectedChannelIds(
+                            selectedChannelIds.filter((id) => id !== channelId)
+                          );
+                        }
+                      }}
                       type="checkbox"
                       value={channel.channel_id}
                     />{' '}
