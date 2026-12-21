@@ -8,8 +8,12 @@ export default makeMessages('feat.joinForms', {
     warning: m<{ title: string }>('Are you sure you want to delete "{title}"?'),
   },
   embedding: {
-    channelSubscriptionOptional: m('Choose an email subscription'),
-    channelSubscriptionRequired: m('Choose at least one email subscription'),
+    channelSubscriptionOptional: m<{ numChannels: number }>(
+      '{numChannels, plural, =1 {You can subscribe to our newsletter} other {Select what you want to subscribe to}}'
+    ),
+    channelSubscriptionRequired: m<{ numChannels: number }>(
+      '{numChannels, plural, =1 {} other {Select at least one to subscribe to}}'
+    ),
     copyLink: m('Copy embed URL'),
     delete: m('Delete'),
     formSubmitted: m('Form submitted'),
@@ -24,7 +28,9 @@ export default makeMessages('feat.joinForms', {
   formPane: {
     channels: {
       empty: m('There are no email channels in this organization yet.'),
-      requiredHelperText: m('The form must contain at least one channel.'),
+      requiredHelperText: m(
+        'You cannot remove the last channel if subscribing to at least one channel is required.'
+      ),
       selectLabel: m('Subscribe to email channels'),
       untitled: m('Untitled channel'),
     },
@@ -33,8 +39,8 @@ export default makeMessages('feat.joinForms', {
       description: m('Description'),
       requireEmailVerification: m('Require e-mail verification'),
       shareWithSuborgs: m('Share with sub-organizations'),
-      subscriptionsOptionalLabel: m(
-        'Person filling in form have to subscribe to at least one channel'
+      subscriptionRequiredlLabel: m(
+        'Require subscribing to at least one channel'
       ),
       title: m('Title'),
     },

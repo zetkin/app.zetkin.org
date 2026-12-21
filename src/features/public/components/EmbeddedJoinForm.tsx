@@ -146,9 +146,15 @@ const EmbeddedJoinForm: FC<Props> = ({
             <div className="zetkin-joinform__field zetkin-joinform__channels">
               <label>
                 {requiresChannelSubscription ? (
-                  <Msg id={messageIds.embedding.channelSubscriptionRequired} />
+                  <Msg
+                    id={messageIds.embedding.channelSubscriptionRequired}
+                    values={{ numChannels: channels.length }}
+                  />
                 ) : (
-                  <Msg id={messageIds.embedding.channelSubscriptionOptional} />
+                  <Msg
+                    id={messageIds.embedding.channelSubscriptionOptional}
+                    values={{ numChannels: channels.length }}
+                  />
                 )}
               </label>
               {channels.map((channel) => (
@@ -158,6 +164,11 @@ const EmbeddedJoinForm: FC<Props> = ({
                 >
                   <label>
                     <input
+                      checked={
+                        channels.length === 1 && requiresChannelSubscription
+                          ? true
+                          : undefined
+                      }
                       defaultChecked
                       name="__channel_subscriptions"
                       type="checkbox"

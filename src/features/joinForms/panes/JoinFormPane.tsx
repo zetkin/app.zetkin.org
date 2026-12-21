@@ -258,7 +258,7 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
                 }
               />
             }
-            label={messages.formPane.labels.subscriptionsOptionalLabel()}
+            label={messages.formPane.labels.subscriptionRequiredlLabel()}
           />
         </Box>
         <Divider />
