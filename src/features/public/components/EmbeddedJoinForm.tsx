@@ -56,9 +56,11 @@ const EmbeddedJoinForm: FC<Props> = ({
     }
   }, [status]);
 
+  const showErrorMessage = status === 'errorSubmitting' || missingSubscription;
+
   return (
     <div>
-      {status == 'editing' && (
+      {status !== 'submitted' && (
         <form
           action={actionWhileTrickingTypescript}
           onChange={() => setMissingSubscription(false)}
@@ -111,9 +113,11 @@ const EmbeddedJoinForm: FC<Props> = ({
                         <input
                           name={field.s}
                           required={
-                            field.s == 'first_name' || field.s == 'last_name'
+                            field.s == 'first_name' ||
+                            field.s == 'last_name' ||
+                            field.s == 'email'
                           }
-                          type="text"
+                          type={field.s === 'email' ? 'email' : 'text'}
                         />
                       )}
                       {field.s == 'gender' && (
@@ -170,9 +174,14 @@ const EmbeddedJoinForm: FC<Props> = ({
               ))}
             </div>
           )}
-          {missingSubscription && (
+          {showErrorMessage && (
             <p className="zetkin-joinform__error">
-              <Msg id={messageIds.embedding.missingChannelSubscription} />
+              {missingSubscription && (
+                <Msg id={messageIds.embedding.missingChannelSubscription} />
+              )}
+              {status === 'errorSubmitting' && (
+                <Msg id={messageIds.embedding.submitError} />
+              )}
             </p>
           )}
           <button className="zetkin-joinform__submit-button" type="submit">

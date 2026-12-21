@@ -86,4 +86,7 @@ export type EmbeddedJoinFormData = {
   token: string;
 };
 
-export type EmbeddedJoinFormStatus = 'editing' | 'submitted';
+export type EmbeddedJoinFormStatus =
+  | 'editing'
+  | 'submitted'
+  | 'errorSubmitting';

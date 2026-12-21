@@ -19,6 +19,7 @@ export default makeMessages('feat.joinForms', {
     ),
     openLink: m('Visit now'),
     submitButton: m('Submit'),
+    submitError: m('There was an error submitting the form, please try again!'),
   },
   formPane: {
     channels: {

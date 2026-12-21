@@ -46,14 +46,18 @@ export default async function submitJoinForm(
     ])
   );
 
-  await apiClient.post(
-    `/api/orgs/${joinFormInfo.orgId}/join_forms/${joinFormInfo.formId}/submissions`,
-    {
-      channel_subscriptions: channelSubscriptions,
-      form_data: outputFormData,
-      submit_token: joinFormInfo.token,
-    }
-  );
+  try {
+    await apiClient.post(
+      `/api/orgs/${joinFormInfo.orgId}/join_forms/${joinFormInfo.formId}/submissions`,
+      {
+        channel_subscriptions: channelSubscriptions,
+        form_data: outputFormData,
+        submit_token: joinFormInfo.token,
+      }
+    );
+  } catch (err) {
+    return 'errorSubmitting';
+  }
 
   return 'submitted';
 }
