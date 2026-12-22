@@ -37,7 +37,9 @@ const EmailChannelSection: FC<Props> = ({ email, onChangeChannel, state }) => {
         renderRightHeaderContent={() => (
           <ZUIButton
             disabled={
-              state === EmailState.SCHEDULED || state === EmailState.SENT
+              state === EmailState.SCHEDULED ||
+              state === EmailState.SENT ||
+              !!email.locked
             }
             endIcon={ExpandMore}
             label={messages.channels.changeButton()}
