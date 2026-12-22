@@ -11,6 +11,7 @@ import {
   remoteListLoaded,
 } from 'utils/storeUtils';
 import { ZetkinJoinForm, ZetkinJoinSubmission } from './types';
+import { channelUpdated } from 'features/emails/store';
 
 export interface JoinFormsStoreSlice {
   formList: RemoteList<ZetkinJoinForm>;
@@ -23,6 +24,20 @@ const initialState: JoinFormsStoreSlice = {
 };
 
 const joinFormsSlice = createSlice({
+  extraReducers: (builder) =>
+    builder.addCase(channelUpdated, (state, action) => {
+      const updatedChannel = action.payload;
+      if (updatedChannel.archived_status === 'archived') {
+        const formItemsWithArchivedChannel = state.formList.items.filter(
+          (item) =>
+            item.data?.channels
+              ?.map((channel) => channel.channel_id)
+              .includes(updatedChannel.id)
+        );
+
+        formItemsWithArchivedChannel.forEach((item) => (item.isStale = true));
+      }
+    }),
   initialState: initialState,
   name: 'joinForms',
   reducers: {

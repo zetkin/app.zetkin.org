@@ -1,6 +1,6 @@
 'use client';
 
-import { FC, useEffect } from 'react';
+import { FC, useEffect, useState } from 'react';
 // Type definitions for the new experimental stuff like useFormState in
 // react-dom are lagging behind the implementation so it's necessary to silence
 // the TypeScript error about the lack of type definitions here in order to
@@ -10,6 +10,7 @@ import { FC, useEffect } from 'react';
 import { useFormState } from 'react-dom';
 
 import {
+  EmbeddedJoinFormChannel,
   EmbeddedJoinFormData,
   EmbeddedJoinFormStatus,
 } from 'features/joinForms/types';
@@ -20,12 +21,23 @@ import messageIds from 'features/joinForms/l10n/messageIds';
 import { CUSTOM_FIELD_TYPE } from 'utils/types/zetkin';
 
 type Props = {
+  channels: EmbeddedJoinFormChannel[];
   encrypted: string;
   fields: EmbeddedJoinFormData['fields'];
+  requiresChannelSubscription: boolean;
 };
 
-const EmbeddedJoinForm: FC<Props> = ({ encrypted, fields }) => {
+const EmbeddedJoinForm: FC<Props> = ({
+  channels,
+  encrypted,
+  fields,
+  requiresChannelSubscription,
+}) => {
   const globalMessages = useMessages(globalMessageIds);
+  const [missingSubscription, setMissingSubscription] = useState(false);
+  const [selectedChannelIds, setSelectedChannelIds] = useState<number[]>(
+    channels.map((channel) => channel.channel_id)
+  );
 
   const [status, action] = useFormState<EmbeddedJoinFormStatus, FormData>(
     submitJoinForm,
@@ -47,10 +59,28 @@ const EmbeddedJoinForm: FC<Props> = ({ encrypted, fields }) => {
     }
   }, [status]);
 
+  const showErrorMessage = status === 'errorSubmitting' || missingSubscription;
+
   return (
     <div>
-      {status == 'editing' && (
-        <form action={actionWhileTrickingTypescript}>
+      {status !== 'submitted' && (
+        <form
+          action={actionWhileTrickingTypescript}
+          onChange={() => setMissingSubscription(false)}
+          onSubmit={(evt) => {
+            if (requiresChannelSubscription) {
+              const formData = new FormData(evt.currentTarget);
+              const selectedChannels = formData.getAll(
+                '__channel_subscriptions'
+              );
+
+              if (selectedChannels.length === 0) {
+                evt.preventDefault();
+                setMissingSubscription(true);
+              }
+            }
+          }}
+        >
           <input name="__joinFormData" type="hidden" value={encrypted} />
           {fields.map((field) => {
             const isCustom = 'l' in field;
@@ -86,9 +116,14 @@ const EmbeddedJoinForm: FC<Props> = ({ encrypted, fields }) => {
                         <input
                           name={field.s}
                           required={
-                            field.s == 'first_name' || field.s == 'last_name'
+                            field.s == 'first_name' ||
+                            field.s == 'last_name' ||
+                            (field.s == 'email' &&
+                              requiresChannelSubscription) ||
+                            (field.s === 'email' &&
+                              selectedChannelIds.length > 0)
                           }
-                          type="text"
+                          type={field.s === 'email' ? 'email' : 'text'}
                         />
                       )}
                       {field.s == 'gender' && (
@@ -113,6 +148,73 @@ const EmbeddedJoinForm: FC<Props> = ({ encrypted, fields }) => {
               );
             }
           })}
+          {channels.length > 0 && (
+            <div className="zetkin-joinform__field zetkin-joinform__channels">
+              <label>
+                {requiresChannelSubscription ? (
+                  <Msg
+                    id={messageIds.embedding.channelSubscriptionRequired}
+                    values={{ numChannels: channels.length }}
+                  />
+                ) : (
+                  <Msg
+                    id={messageIds.embedding.channelSubscriptionOptional}
+                    values={{ numChannels: channels.length }}
+                  />
+                )}
+              </label>
+              {channels.map((channel) => (
+                <div
+                  key={channel.channel_id}
+                  className="zetkin-joinform__channel"
+                >
+                  <label>
+                    <input
+                      checked={
+                        channels.length === 1 && requiresChannelSubscription
+                          ? true
+                          : undefined
+                      }
+                      defaultChecked
+                      name="__channel_subscriptions"
+                      onChange={(ev) => {
+                        const checked = ev.target.checked;
+                        const channelId = +ev.target.value;
+                        if (checked) {
+                          setSelectedChannelIds([
+                            ...selectedChannelIds,
+                            channelId,
+                          ]);
+                        } else {
+                          setSelectedChannelIds(
+                            selectedChannelIds.filter((id) => id !== channelId)
+                          );
+                        }
+                      }}
+                      type="checkbox"
+                      value={channel.channel_id}
+                    />{' '}
+                    {channel.title}
+                  </label>
+                  {channel.description && (
+                    <div className="zetkin-joinform__channel-description">
+                      {channel.description}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+          {showErrorMessage && (
+            <p className="zetkin-joinform__error">
+              {missingSubscription && (
+                <Msg id={messageIds.embedding.missingChannelSubscription} />
+              )}
+              {status === 'errorSubmitting' && (
+                <Msg id={messageIds.embedding.submitError} />
+              )}
+            </p>
+          )}
           <button className="zetkin-joinform__submit-button" type="submit">
             <Msg id={messageIds.embedding.submitButton} />
           </button>

@@ -25,7 +25,7 @@ export default async function submitJoinForm(
   const outputFormData: Record<string, string | null> = {};
 
   joinFormInfo.fields.forEach((field) => {
-    const value = inputFormData.get(field.s)?.toString() || '';
+    const value = inputFormData.get(field.s)?.toString() || null;
     if (field.s == 'gender' && value == 'unspecified') {
       outputFormData[field.s] = null;
     } else {
@@ -33,13 +33,31 @@ export default async function submitJoinForm(
     }
   });
 
-  await apiClient.post(
-    `/api/orgs/${joinFormInfo.orgId}/join_forms/${joinFormInfo.formId}/submissions`,
-    {
-      form_data: outputFormData,
-      submit_token: joinFormInfo.token,
-    }
+  const subscribedChannelIds = new Set(
+    inputFormData
+      .getAll('__channel_subscriptions')
+      .map((value) => value.toString())
   );
+
+  const channelSubscriptions = Object.fromEntries(
+    (joinFormInfo.channels ?? []).map((channel) => [
+      channel.channel_id.toString(),
+      subscribedChannelIds.has(channel.channel_id.toString()),
+    ])
+  );
+
+  try {
+    await apiClient.post(
+      `/api/orgs/${joinFormInfo.orgId}/join_forms/${joinFormInfo.formId}/submissions`,
+      {
+        channel_subscriptions: channelSubscriptions,
+        form_data: outputFormData,
+        submit_token: joinFormInfo.token,
+      }
+    );
+  } catch (err) {
+    return 'errorSubmitting';
+  }
 
   return 'submitted';
 }

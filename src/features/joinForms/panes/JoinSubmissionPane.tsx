@@ -1,6 +1,7 @@
 import { FC } from 'react';
 import NextLink from 'next/link';
-import { Avatar, Box, Button, Link, Typography } from '@mui/material';
+import { Check, HorizontalRule } from '@mui/icons-material';
+import { Avatar, Box, Button, Link, Stack, Typography } from '@mui/material';
 
 import globalMessageIds from 'core/i18n/messageIds';
 import messageIds from '../l10n/messageIds';
@@ -112,7 +113,7 @@ const JoinSubmissionPane: FC<Props> = ({ orgId, submissionId }) => {
         </Box>
       )}
       <Box>
-        {Object.keys(joinSubmission.person_data).map((slug) => {
+        {joinSubmission.form.fields.map((slug) => {
           const value = joinSubmission.person_data[slug];
           return (
             <AttributeWithValue
@@ -123,6 +124,25 @@ const JoinSubmissionPane: FC<Props> = ({ orgId, submissionId }) => {
           );
         })}
       </Box>
+      {joinSubmission.channels.length > 0 && (
+        <Box my={1}>
+          <Typography sx={{ paddingBottom: 1 }} variant="body2">
+            {messages.submissionPane.channels.title()}
+          </Typography>
+          <Stack gap={1}>
+            {joinSubmission.channels.map((channel) => (
+              <Box
+                key={channel.channel_id}
+                sx={{ alignItems: 'center', display: 'flex', gap: 1 }}
+              >
+                {channel.subscribed && <Check />}
+                {!channel.subscribed && <HorizontalRule />}
+                <Typography variant="body1">{channel.title}</Typography>
+              </Box>
+            ))}
+          </Stack>
+        </Box>
+      )}
     </>
   );
 };
