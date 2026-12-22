@@ -17,11 +17,14 @@ const Pane: FC<PaneProps> = ({ children, onClose }) => {
       }}
     >
       <Box
-        sx={{
+        sx={(theme) => ({
+          backgroundColor: theme.palette.background.paper,
+          borderRadius: '100%',
           position: 'absolute',
-          right: 0,
-          top: 0,
-        }}
+          right: 8,
+          top: 8,
+          zIndex: 1000,
+        })}
       >
         <IconButton onClick={() => onClose()}>
           <Close />
