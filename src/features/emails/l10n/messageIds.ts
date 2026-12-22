@@ -54,6 +54,13 @@ export default makeMessages('feat.emails', {
     willSend: m<{ datetime: ReactElement }>('Will send at {datetime}'),
   },
   editor: {
+    header: {
+      fromInputLabel: m('From'),
+      senderInfo: m(
+        'If you want to send from a different channel, go to the Overview tab and change the channel the email is sent from.'
+      ),
+      subjectInputLabel: m('Subject'),
+    },
     readOnlyModeInfo: m(
       'This email is in read-only mode because it is scheduled for delivery, or has already been sent. If it is scheduled for delivery and you want to make changes, you need to cancel the delivery first.'
     ),
@@ -74,12 +81,6 @@ export default makeMessages('feat.emails', {
           sendButton: m('Send'),
           sendTo: m('The email will be sent to this address:'),
           title: m('Preview'),
-        },
-        settings: {
-          senderAddressInputLabel: m('Sender address'),
-          senderInputLabel: m('Sender'),
-          subjectInputLabel: m('Subject'),
-          title: m('Settings'),
         },
         theme: {
           themeTitle: m<{ themeId: number }>('Theme {themeId}'),
