@@ -25,7 +25,7 @@ export default async function submitJoinForm(
   const outputFormData: Record<string, string | null> = {};
 
   joinFormInfo.fields.forEach((field) => {
-    const value = inputFormData.get(field.s)?.toString() || '';
+    const value = inputFormData.get(field.s)?.toString() || null;
     if (field.s == 'gender' && value == 'unspecified') {
       outputFormData[field.s] = null;
     } else {
