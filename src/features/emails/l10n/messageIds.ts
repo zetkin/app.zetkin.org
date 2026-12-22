@@ -10,6 +10,9 @@ export default makeMessages('feat.emails', {
     title: m('Blocked'),
     unsubscribed: m('Unsubscribed'),
   },
+  channels: {
+    changeButton: m('Change channel'),
+  },
   deliveryLog: {
     columns: {
       datetime: m('Time'),
@@ -51,6 +54,13 @@ export default makeMessages('feat.emails', {
     willSend: m<{ datetime: ReactElement }>('Will send at {datetime}'),
   },
   editor: {
+    header: {
+      fromInputLabel: m('From'),
+      senderInfo: m(
+        'If you want to send from a different channel, go to the Overview tab and change the channel the email is sent from.'
+      ),
+      subjectInputLabel: m('Subject'),
+    },
     readOnlyModeInfo: m(
       'This email is in read-only mode because it is scheduled for delivery, or has already been sent. If it is scheduled for delivery and you want to make changes, you need to cancel the delivery first.'
     ),
@@ -71,12 +81,6 @@ export default makeMessages('feat.emails', {
           sendButton: m('Send'),
           sendTo: m('The email will be sent to this address:'),
           title: m('Preview'),
-        },
-        settings: {
-          senderAddressInputLabel: m('Sender address'),
-          senderInputLabel: m('Sender'),
-          subjectInputLabel: m('Subject'),
-          title: m('Settings'),
         },
         theme: {
           themeTitle: m<{ themeId: number }>('Theme {themeId}'),
@@ -210,8 +214,8 @@ export default makeMessages('feat.emails', {
     missingEmailsDescription: m<{ numPeople: number }>(
       'There {numPeople, plural, one {is a person} other {are people}} with a missing email address in the target group. If you resolve it they will be included in the target group.'
     ),
+    readySubtitle: m('Targets currently available for delivery'),
     sentSubtitle: m('Targets that were available for delivery'),
-    subtitle: m('Targets currently available for delivery'),
     title: m('Ready'),
   },
   state: {
@@ -258,9 +262,12 @@ export default makeMessages('feat.emails', {
       ),
     },
     title: m('Targets'),
-    unlockAlert: m(
-      'Unlocking may add or remove people from the target group depending on what results the Smart Search will produce.'
-    ),
+    unlockAlert: {
+      description: m(
+        'Unlocking may add or remove people from the target group depending on what results the Smart Search will produce.'
+      ),
+      title: m('Targets are locked'),
+    },
     unlockButton: m('Unlock'),
     viewButton: m('View target group'),
   },
@@ -289,11 +296,13 @@ export default makeMessages('feat.emails', {
     ),
   },
   urlCard: {
+    copied: m('Copied!'),
+    copy: m('Copy'),
     nowAccepting: m('Everyone can view the email at this link'),
     open: m('Public view'),
     preview: m('Future direct link'),
-    previewPortal: m('Preview email'),
-    visitPortal: m('Visit email'),
+    previewPortal: m<{ icon: JSX.Element }>('{icon} Preview email'),
+    visitPortal: m<{ icon: JSX.Element }>('{icon} Visit email'),
     willAccept: m('Everyone will be able to view the email at this link'),
   },
   varDefaults: {

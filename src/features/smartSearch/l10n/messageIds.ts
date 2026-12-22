@@ -409,6 +409,7 @@ export default makeMessages('feat.smartSearch', {
         anyChannel: m('any channel'),
         anyOf: m('any of the following channels'),
       },
+      untitledChannel: m('Untitled channel'),
     },
     emailBlacklist: {
       inputString: m<{

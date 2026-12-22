@@ -58,7 +58,10 @@ const ZUILink: FC<ZUILinkProps> = ({
             ? 'inherit'
             : theme.palette.text.primary,
         },
+        alignItems: 'center',
         color: inheritColor ? 'inherit' : theme.palette.text.primary,
+        display: 'flex',
+        gap: 1,
         textDecorationColor: inheritColor
           ? 'inherit'
           : theme.palette.text.primary,

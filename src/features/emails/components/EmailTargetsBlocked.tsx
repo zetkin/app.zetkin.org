@@ -1,9 +1,12 @@
 import { FC } from 'react';
-import { Box, Card, Divider, Typography, useTheme } from '@mui/material';
+import { Box } from '@mui/material';
 
 import messageIds from '../l10n/messageIds';
-import { Msg } from 'core/i18n';
+import { Msg, useMessages } from 'core/i18n';
+import ZUISection from 'zui/components/ZUISection';
+import ZUIText from 'zui/components/ZUIText';
 import ZUIAnimatedNumber from 'zui/ZUIAnimatedNumber';
+import ZUIDataChip from 'zui/components/ZUIDataChip';
 
 interface EmailTargetsBlockedProps {
   blacklisted: number;
@@ -18,114 +21,79 @@ const EmailTargetsBlocked: FC<EmailTargetsBlockedProps> = ({
   total,
   unsubscribed,
 }) => {
-  const theme = useTheme();
+  const messages = useMessages(messageIds);
   return (
-    <Card>
-      <Box
-        alignItems="flex-start"
-        display="flex"
-        justifyContent="space-between"
-        padding={2}
-      >
-        <Box>
-          <Typography variant="h4">
-            <Msg id={messageIds.blocked.title} />
-          </Typography>
-          <Typography color="secondary">
-            <Msg id={messageIds.blocked.subtitle} />
-          </Typography>
-        </Box>
+    <ZUISection
+      renderContent={() => (
+        <>
+          <Box
+            alignItems="flex-start"
+            display="flex"
+            justifyContent="space-between"
+            width="100%"
+          >
+            <Box display="flex" flexDirection="column">
+              <ZUIText color="secondary">
+                <Msg id={messageIds.blocked.missingEmail} />
+              </ZUIText>
+              <ZUIAnimatedNumber value={missingEmail || 0}>
+                {(animatedValue) => {
+                  return (
+                    <ZUIText>{missingEmail > 0 ? animatedValue : '-'}</ZUIText>
+                  );
+                }}
+              </ZUIAnimatedNumber>
+            </Box>
+          </Box>
+          <Box
+            alignItems="flex-start"
+            display="flex"
+            justifyContent="space-between"
+            width="100%"
+          >
+            <Box display="flex" flexDirection="column">
+              <ZUIText color="secondary">
+                <Msg id={messageIds.blocked.unsubscribed} />
+              </ZUIText>
+              <ZUIAnimatedNumber value={unsubscribed || 0}>
+                {(animatedValue) => (
+                  <ZUIText>{unsubscribed > 0 ? animatedValue : '-'}</ZUIText>
+                )}
+              </ZUIAnimatedNumber>
+            </Box>
+          </Box>
+          <Box
+            alignItems="flex-start"
+            display="flex"
+            justifyContent="space-between"
+            width="100%"
+          >
+            <Box display="flex" flexDirection="column">
+              <ZUIText color="secondary">
+                <Msg id={messageIds.blocked.blacklisted} />
+              </ZUIText>
+              <ZUIAnimatedNumber value={blacklisted || 0}>
+                {(animatedValue) => (
+                  <ZUIText>{blacklisted > 0 ? animatedValue : '-'}</ZUIText>
+                )}
+              </ZUIAnimatedNumber>
+            </Box>
+          </Box>
+        </>
+      )}
+      renderRightHeaderContent={() => (
         <ZUIAnimatedNumber value={total}>
           {(animatedValue) => (
-            <Box
-              sx={{
-                backgroundColor:
-                  parseInt(animatedValue) > 0
-                    ? theme.palette.statusColors.orange
-                    : theme.palette.statusColors.grey,
-                borderRadius: '1em',
-                color:
-                  parseInt(animatedValue) > 0
-                    ? 'white'
-                    : theme.palette.text.secondary,
-                display: 'flex',
-                flexShrink: 0,
-                fontSize: '1.8em',
-                lineHeight: 'normal',
-                marginRight: '0.1em',
-                overflow: 'hidden',
-                padding: '0.2em 0.7em',
-              }}
-            >
-              {parseInt(animatedValue) > 0 ? animatedValue : 0}
-            </Box>
+            <ZUIDataChip
+              color="main"
+              value={parseInt(animatedValue) > 0 ? parseInt(animatedValue) : 0}
+            />
           )}
         </ZUIAnimatedNumber>
-      </Box>
-      <Divider />
-      <Box
-        alignItems="flex-start"
-        display="flex"
-        justifyContent="space-between"
-        padding={2}
-        width="100%"
-      >
-        <Box display="flex" flexDirection="column">
-          <Typography color="secondary" variant="h5">
-            <Msg id={messageIds.blocked.missingEmail} />
-          </Typography>
-          <ZUIAnimatedNumber value={missingEmail || 0}>
-            {(animatedValue) => {
-              return (
-                <Typography variant="h3">
-                  {missingEmail > 0 ? animatedValue : '-'}
-                </Typography>
-              );
-            }}
-          </ZUIAnimatedNumber>
-        </Box>
-      </Box>
-      <Box
-        alignItems="flex-start"
-        display="flex"
-        justifyContent="space-between"
-        padding={2}
-        width="100%"
-      >
-        <Box display="flex" flexDirection="column">
-          <Typography color="secondary" variant="h5">
-            <Msg id={messageIds.blocked.unsubscribed} />
-          </Typography>
-          <ZUIAnimatedNumber value={unsubscribed || 0}>
-            {(animatedValue) => (
-              <Typography variant="h3">
-                {unsubscribed > 0 ? animatedValue : '-'}
-              </Typography>
-            )}
-          </ZUIAnimatedNumber>
-        </Box>
-      </Box>
-      <Box
-        alignItems="flex-start"
-        display="flex"
-        justifyContent="space-between"
-        padding={2}
-        width="100%"
-      >
-        <Box display="flex" flexDirection="column">
-          <Typography color="secondary" variant="h5">
-            <Msg id={messageIds.blocked.blacklisted} />
-          </Typography>
-          <ZUIAnimatedNumber value={blacklisted || 0}>
-            {(animatedValue) => (
-              <Typography variant="h3">
-                {blacklisted > 0 ? animatedValue : '-'}
-              </Typography>
-            )}
-          </ZUIAnimatedNumber>
-        </Box>
-      </Box>
-    </Card>
+      )}
+      subtitle={messages.blocked.subtitle()}
+      title={messages.blocked.title()}
+    />
   );
 };
 

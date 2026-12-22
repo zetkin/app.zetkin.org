@@ -4,12 +4,13 @@ import {
   Box,
   Divider,
   FormControl,
-  MenuItem,
   TextField,
+  Tooltip,
   useTheme,
 } from '@mui/material';
 import EditorJS, { OutputBlockData, OutputData } from '@editorjs/editorjs';
-import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { FC, useEffect, useRef, useState } from 'react';
+import { InfoOutline } from '@mui/icons-material';
 
 import editorjsBlocksToZetkinBlocks from 'features/emails/utils/editorjsBlocksToZetkinBlocks';
 import EmailSettings from './EmailSettings';
@@ -18,7 +19,6 @@ import { Msg, useMessages } from 'core/i18n';
 import zetkinBlocksToEditorjsBlocks from 'features/emails/utils/zetkinBlocksToEditorjsBlocks';
 import { ZetkinEmail, ZetkinEmailPostBody } from 'utils/types/zetkin';
 import useDebounce from 'utils/hooks/useDebounce';
-import useChannels from 'features/emails/hooks/useChannels';
 
 const EmailEditorFrontend = dynamic(() => import('./EmailEditorFrontend'), {
   ssr: false,
@@ -35,16 +35,6 @@ const EmailEditor: FC<EmailEditorProps> = ({ email, onSave }) => {
   const apiRef = useRef<EditorJS | null>(null);
   const [selectedBlockIndex, setSelectedBlockIndex] = useState(0);
   const [subject, setSubject] = useState(email.subject || '');
-  const activeChannels = useChannels(email.organization.id).data;
-  const channels = useMemo(() => {
-    if (!activeChannels) {
-      return [email.config];
-    }
-    if (!activeChannels.some((c) => c.id === email.config.id)) {
-      return [email.config, ...activeChannels];
-    }
-    return activeChannels;
-  }, [activeChannels, email.config]);
 
   const zetkinInitialContent = email.content
     ? JSON.parse(email.content)
@@ -95,33 +85,32 @@ const EmailEditor: FC<EmailEditorProps> = ({ email, onSave }) => {
       <Box display="flex" height="100%">
         <Box flex={1} sx={{ overflowY: 'auto' }}>
           <Box mx={2}>
-            <Box display="flex" gap={2} py={2}>
-              <FormControl fullWidth sx={{ flex: 2 }}>
-                <TextField
-                  disabled={readOnly}
-                  fullWidth
-                  label={messages.editor.settings.tabs.settings.senderInputLabel()}
-                  onChange={(ev) => {
-                    const configId = parseInt(ev.target.value);
-                    if (!isNaN(configId)) {
-                      onSave({ config_id: configId });
-                    }
-                  }}
-                  select
-                  size="small"
-                  value={email.config.id}
-                >
-                  {channels.map((channel) => (
-                    <MenuItem key={channel.id} value={channel.id}>
-                      {`${channel.sender_name} (${channel.sender_email})`}
-                    </MenuItem>
-                  ))}
-                </TextField>
-              </FormControl>
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 2,
+                paddingY: 2,
+              }}
+            >
+              <Box sx={{ alignItems: 'center', display: 'flex', gap: 1 }}>
+                <FormControl fullWidth sx={{ flex: 2 }}>
+                  <TextField
+                    disabled
+                    fullWidth
+                    label={messages.editor.header.fromInputLabel()}
+                    size="small"
+                    value={`${email.config.sender_name} (${email.config.sender_email})`}
+                  />
+                </FormControl>
+                <Tooltip title={messages.editor.header.senderInfo()}>
+                  <InfoOutline />
+                </Tooltip>
+              </Box>
               <TextField
                 disabled={readOnly}
                 fullWidth
-                label={messages.editor.settings.tabs.settings.subjectInputLabel()}
+                label={messages.editor.header.subjectInputLabel()}
                 onChange={(event) => {
                   setSubject(event.target.value);
                   debouncedFinishedTyping(event.target.value);

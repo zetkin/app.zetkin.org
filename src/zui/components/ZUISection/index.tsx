@@ -223,11 +223,11 @@ const ZUISection: FC<SectionProps> = (props) => {
     hasSubSections && props.subSectionOrientation == 'vertical';
 
   const showVerticalDivider =
-    (hasRightHeaderContent && !!props.dataPoint) || hasFullWidthHeaderContent;
+    (hasRightHeaderContent && typeof props.dataPoint === 'number') ||
+    hasFullWidthHeaderContent;
 
   return (
     <Box
-      border={2}
       sx={(theme) => ({
         backgroundColor: theme.palette.common.white,
         border: borders ? `0.063rem solid ${theme.palette.dividers.main}` : '',
@@ -289,7 +289,7 @@ const ZUISection: FC<SectionProps> = (props) => {
               <ZUIDivider flexItem orientation="vertical" />
             </Box>
           )}
-          {hasRightHeaderContent && props.dataPoint && (
+          {hasRightHeaderContent && typeof props.dataPoint === 'number' && (
             <Typography
               sx={(theme) => ({
                 color: theme.palette.data.main,
