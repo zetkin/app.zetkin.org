@@ -70,7 +70,7 @@ const EmailPage: PageWithLayout = () => {
       <ThemeProvider theme={theme}>
         <Box>
           <Grid columnSpacing={1} container rowSpacing={1}>
-            <Grid size={{ md: 4.5 }}>
+            <Grid size={{ md: 4, xs: 12 }}>
               <EmailChannelSection
                 email={email}
                 onChangeChannel={(channelId) => {
@@ -93,7 +93,7 @@ const EmailPage: PageWithLayout = () => {
                 state={emailState}
               />
             </Grid>
-            <Grid size={{ md: 4.5 }}>
+            <Grid size={{ md: 4, xs: 12 }}>
               <EmailTargets
                 isLoading={mutating.includes('locked')}
                 isLocked={isLocked}
@@ -105,14 +105,14 @@ const EmailPage: PageWithLayout = () => {
                 targets={numTargetMatches}
               />
             </Grid>
-            <Grid size={{ md: 3 }}>
+            <Grid size={{ md: 4, xs: 12 }}>
               <EmailURLCard
                 emailId={emailId}
                 isOpen={emailState == EmailState.SENT}
                 orgId={orgId}
               />
             </Grid>
-            <Grid size={{ md: 6 }}>
+            <Grid size={{ md: 6, xs: 12 }}>
               <EmailTargetsBlocked
                 blacklisted={numBlocked.blacklisted}
                 missingEmail={numBlocked.noEmail}
@@ -120,7 +120,7 @@ const EmailPage: PageWithLayout = () => {
                 unsubscribed={numBlocked.unsubscribed}
               />
             </Grid>
-            <Grid size={{ md: 6 }}>
+            <Grid size={{ md: 6, xs: 12 }}>
               <EmailTargetsReady
                 lockedReadyTargets={lockedReadyTargets}
                 missingEmail={numBlocked.noEmail}
