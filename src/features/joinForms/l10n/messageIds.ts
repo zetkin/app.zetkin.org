@@ -34,6 +34,12 @@ export default makeMessages('feat.joinForms', {
       selectLabel: m('Subscribe to email channels'),
       untitled: m('Untitled channel'),
     },
+    error: {
+      closeButton: m('Close'),
+      description: m(
+        'There was an error updating the join form, please reload the page and try again'
+      ),
+    },
     labels: {
       addField: m('Add field'),
       description: m('Description'),

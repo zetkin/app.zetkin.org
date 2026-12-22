@@ -1,7 +1,9 @@
-import { FC, HTMLAttributes } from 'react';
+import { FC, HTMLAttributes, useState } from 'react';
 import {
+  Alert,
   Autocomplete,
   Box,
+  Button,
   Checkbox,
   Chip,
   Divider,
@@ -19,7 +21,8 @@ import useCustomFields from 'features/profile/hooks/useCustomFields';
 import useDebounce from 'utils/hooks/useDebounce';
 import useJoinForm from '../hooks/useJoinForm';
 import useJoinFormMutations from '../hooks/useJoinFormMutations';
-import { useMessages } from 'core/i18n';
+import { Msg, useMessages } from 'core/i18n';
+import { ZetkinJoinFormPatchBody } from '../types';
 
 type Props = {
   formId: number;
@@ -37,6 +40,8 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
   const publicChannels = channels.filter(
     (channel) => channel.published_status === 'public'
   );
+
+  const [error, setError] = useState(false);
 
   const nativePersonFields = Object.values(NATIVE_PERSON_FIELDS).filter(
     (field) =>
@@ -68,16 +73,44 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
     }
   }
 
+  const handleUpdate = async (body: ZetkinJoinFormPatchBody) => {
+    try {
+      setError(false);
+      await updateFormDebounced(body);
+    } catch {
+      setError(true);
+    }
+  };
+
+  const emailFieldIsRequired =
+    requiresChannelSubscription || !!joinForm.channels?.length;
+
   return (
     <>
       <PaneHeader title={messages.formPane.title()} />
+      {error && (
+        <Box sx={{ paddingY: 2 }}>
+          <Alert
+            action={
+              <Button onClick={() => setError(false)}>
+                <Msg id={messageIds.formPane.error.description} />
+              </Button>
+            }
+            severity="error"
+          >
+            <Msg id={messageIds.formPane.error.description} />
+          </Alert>
+        </Box>
+      )}
       <Stack gap={2}>
         <Box>
           <TextField
             defaultValue={joinForm.title}
             fullWidth
             label={messages.formPane.labels.title()}
-            onChange={(evt) => updateFormDebounced({ title: evt.target.value })}
+            onChange={async (evt) =>
+              await handleUpdate({ title: evt.target.value })
+            }
           />
         </Box>
         <Box>
@@ -85,8 +118,8 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
             defaultValue={joinForm.description}
             fullWidth
             label={messages.formPane.labels.description()}
-            onChange={(evt) =>
-              updateFormDebounced({ description: evt.target.value })
+            onChange={async (evt) =>
+              await handleUpdate({ description: evt.target.value })
             }
           />
         </Box>
@@ -98,15 +131,19 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
             // This gets the label for selected options.
             getOptionLabel={slugToLabel}
             multiple
-            onChange={(ev, values) => {
+            onChange={async (ev, values) => {
               if (values.length > 0) {
-                updateFormDebounced({
+                await handleUpdate({
                   fields: values,
                 });
               }
               if (values.length === 0) {
-                updateFormDebounced({
-                  fields: ['first_name', 'last_name'],
+                await handleUpdate({
+                  fields: [
+                    'first_name',
+                    'last_name',
+                    ...(emailFieldIsRequired ? ['email'] : []),
+                  ],
                 });
               } else {
                 return;
@@ -146,7 +183,7 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
                     {...tagProps}
                     disabled={
                       ((joinForm.requires_email_verification ||
-                        joinForm.channels.length > 0) &&
+                        (joinForm.channels && joinForm.channels.length > 0)) &&
                         option === NATIVE_PERSON_FIELDS.EMAIL) ||
                       option === NATIVE_PERSON_FIELDS.FIRST_NAME ||
                       option === NATIVE_PERSON_FIELDS.LAST_NAME
@@ -158,117 +195,115 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
             value={joinForm.fields}
           />
         </Box>
-        <Box>
-          <Autocomplete
-            disableCloseOnSelect
-            fullWidth
-            getOptionLabel={(channel) => {
-              return channel.title || messages.formPane.channels.untitled();
-            }}
-            multiple
-            onChange={(ev, values) => {
-              const joinformChannels = values;
+        <Autocomplete
+          disableCloseOnSelect
+          fullWidth
+          getOptionDisabled={(option) =>
+            !!joinForm.channels
+              ?.map((channel) => channel.channel_id)
+              .includes(option.channel_id)
+          }
+          getOptionLabel={(channel) => {
+            return channel.title || messages.formPane.channels.untitled();
+          }}
+          multiple
+          onChange={async (ev, values) => {
+            const joinformChannels = values;
 
-              if (
-                requiresChannelSubscription &&
-                joinformChannels.length === 0
-              ) {
-                return;
-              }
+            if (requiresChannelSubscription && joinformChannels.length === 0) {
+              return;
+            }
 
-              const needsEmailField =
-                joinformChannels.length > 0 &&
-                !formFields.includes(NATIVE_PERSON_FIELDS.EMAIL);
+            const needsEmailField =
+              joinformChannels.length > 0 &&
+              !formFields.includes(NATIVE_PERSON_FIELDS.EMAIL);
 
-              updateFormDebounced({
-                channels: Array.from(
-                  new Set(
-                    joinformChannels.map((channel) => ({
-                      channel_id: channel.channel_id,
-                    }))
-                  )
-                ),
-                fields: needsEmailField
-                  ? [...formFields, NATIVE_PERSON_FIELDS.EMAIL]
-                  : undefined,
-              });
-            }}
-            options={publicChannels.map((channel) => ({
-              channel_id: channel.id,
-              description: channel.description,
-              title: channel.title,
-            }))}
-            renderInput={(params) => {
-              let helperText = '';
-              if (publicChannels.length === 0) {
-                helperText = messages.formPane.channels.empty();
-              } else if (
-                requiresChannelSubscription &&
-                joinForm.channels.length === 1
-              ) {
-                helperText = messages.formPane.channels.requiredHelperText();
-              }
+            await handleUpdate({
+              channels: Array.from(
+                new Set(
+                  joinformChannels.map((channel) => ({
+                    channel_id: channel.channel_id,
+                  }))
+                )
+              ),
+              fields: needsEmailField
+                ? [...formFields, NATIVE_PERSON_FIELDS.EMAIL]
+                : undefined,
+            });
+          }}
+          options={publicChannels.map((channel) => ({
+            channel_id: channel.id,
+            description: channel.description,
+            title: channel.title,
+          }))}
+          renderInput={(params) => {
+            let helperText = '';
+            if (publicChannels.length === 0) {
+              helperText = messages.formPane.channels.empty();
+            } else if (
+              requiresChannelSubscription &&
+              joinForm.channels?.length === 1
+            ) {
+              helperText = messages.formPane.channels.requiredHelperText();
+            }
 
+            return (
+              <TextField
+                {...params}
+                helperText={helperText}
+                label={messages.formPane.channels.selectLabel()}
+              />
+            );
+          }}
+          renderTags={(tagValue, getTagProps) =>
+            tagValue.map((option, index) => {
+              const { key, ...tagProps } = getTagProps({ index });
+
+              const channel = publicChannels.find(
+                (channel) => channel.id === option.channel_id
+              );
               return (
-                <TextField
-                  {...params}
-                  helperText={helperText}
-                  label={messages.formPane.channels.selectLabel()}
+                <Chip
+                  key={key}
+                  label={
+                    channel?.title || messages.formPane.channels.untitled()
+                  }
+                  {...tagProps}
+                  onDelete={
+                    requiresChannelSubscription && tagValue.length === 1
+                      ? undefined
+                      : tagProps.onDelete
+                  }
                 />
               );
-            }}
-            renderTags={(tagValue, getTagProps) =>
-              tagValue.map((option, index) => {
-                const { key, ...tagProps } = getTagProps({ index });
-
-                const channel = publicChannels.find(
-                  (channel) => channel.id === option.channel_id
-                );
-                return (
-                  <Chip
-                    key={key}
-                    label={
-                      channel?.title || messages.formPane.channels.untitled()
-                    }
-                    {...tagProps}
-                    onDelete={
-                      requiresChannelSubscription && tagValue.length === 1
-                        ? undefined
-                        : tagProps.onDelete
-                    }
-                  />
-                );
-              })
-            }
-            value={joinForm.channels}
-          />
-        </Box>
-        <Box>
-          <FormControlLabel
-            control={
-              <Checkbox
-                checked={requiresChannelSubscription}
-                disabled={
-                  joinForm.channels.length === 0 && !requiresChannelSubscription
-                }
-                onChange={(evt) =>
-                  updateFormDebounced({
-                    requires_channel_subscription: evt.target.checked,
-                  })
-                }
-              />
-            }
-            label={messages.formPane.labels.subscriptionRequiredlLabel()}
-          />
-        </Box>
+            })
+          }
+          value={joinForm.channels}
+        />
+        <FormControlLabel
+          control={
+            <Checkbox
+              checked={requiresChannelSubscription}
+              disabled={
+                joinForm.channels?.length === 0 && !requiresChannelSubscription
+              }
+              onChange={async (evt) =>
+                await handleUpdate({
+                  requires_channel_subscription: evt.target.checked,
+                })
+              }
+            />
+          }
+          label={messages.formPane.labels.subscriptionRequiredlLabel()}
+        />
         <Divider />
         <Box>
           <FormControlLabel
             control={
               <Checkbox
                 checked={joinForm.requires_email_verification}
-                onChange={(evt) =>
-                  updateFormDebounced({
+                onChange={async (evt) =>
+                  await handleUpdate({
                     fields:
                       evt.target.checked &&
                       !joinForm?.fields.includes(NATIVE_PERSON_FIELDS.EMAIL)
@@ -288,8 +323,8 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
             control={
               <Checkbox
                 checked={joinForm.org_access == 'suborgs'}
-                onChange={(evt) =>
-                  updateFormDebounced({
+                onChange={async (evt) =>
+                  await handleUpdate({
                     org_access: evt.target.checked ? 'suborgs' : 'sameorg',
                   })
                 }

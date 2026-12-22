@@ -12,7 +12,7 @@ export type ZetkinJoinFormChannel = {
 };
 
 export type ZetkinJoinForm = {
-  channels: ZetkinJoinFormChannel[];
+  channels?: ZetkinJoinFormChannel[];
   description: string;
   embeddable: boolean;
   fields: string[];
