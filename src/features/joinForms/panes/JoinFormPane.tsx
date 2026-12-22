@@ -1,6 +1,7 @@
 import { FC, HTMLAttributes, useState } from 'react';
 import {
   Alert,
+  AlertTitle,
   Autocomplete,
   Box,
   Button,
@@ -10,6 +11,7 @@ import {
   FormControlLabel,
   Stack,
   TextField,
+  Typography,
 } from '@mui/material';
 
 import globalMessageIds from 'core/i18n/messageIds';
@@ -41,7 +43,7 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
     (channel) => channel.published_status === 'public'
   );
 
-  const [error, setError] = useState(false);
+  const [updateError, setUpdateError] = useState(false);
 
   const nativePersonFields = Object.values(NATIVE_PERSON_FIELDS).filter(
     (field) =>
@@ -75,30 +77,72 @@ const JoinFormPane: FC<Props> = ({ orgId, formId }) => {
 
   const handleUpdate = async (body: ZetkinJoinFormPatchBody) => {
     try {
-      setError(false);
+      setUpdateError(false);
       await updateFormDebounced(body);
     } catch {
-      setError(true);
+      setUpdateError(true);
     }
   };
 
   const emailFieldIsRequired =
     requiresChannelSubscription || !!joinForm.channels?.length;
 
+  const archivedLastChannelError =
+    requiresChannelSubscription && joinForm.channels?.length === 0;
+
   return (
     <>
       <PaneHeader title={messages.formPane.title()} />
-      {error && (
+      {archivedLastChannelError && (
         <Box sx={{ paddingY: 2 }}>
-          <Alert
-            action={
-              <Button onClick={() => setError(false)}>
-                <Msg id={messageIds.formPane.error.description} />
+          <Alert severity="error">
+            <AlertTitle>
+              <Msg id={messageIds.formPane.error.archivedChannelError.title} />
+            </AlertTitle>
+            <Box
+              sx={{
+                alignItems: 'flex-start',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 1,
+              }}
+            >
+              <Typography>
+                <Msg
+                  id={
+                    messageIds.formPane.error.archivedChannelError
+                      .descriptionPart1
+                  }
+                />
+              </Typography>
+              <Typography>
+                <Msg
+                  id={
+                    messageIds.formPane.error.archivedChannelError
+                      .descriptionPart2
+                  }
+                />
+              </Typography>
+              <Button
+                onClick={async () =>
+                  await handleUpdate({ requires_channel_subscription: false })
+                }
+                variant="outlined"
+              >
+                <Msg
+                  id={
+                    messageIds.formPane.error.archivedChannelError.buttonLabel
+                  }
+                />
               </Button>
-            }
-            severity="error"
-          >
-            <Msg id={messageIds.formPane.error.description} />
+            </Box>
+          </Alert>
+        </Box>
+      )}
+      {updateError && (
+        <Box sx={{ paddingY: 2 }}>
+          <Alert onClose={() => setUpdateError(false)} severity="error">
+            <Msg id={messageIds.formPane.error.updateError.description} />
           </Alert>
         </Box>
       )}

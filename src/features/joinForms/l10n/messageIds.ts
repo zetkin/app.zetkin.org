@@ -35,10 +35,21 @@ export default makeMessages('feat.joinForms', {
       untitled: m('Untitled channel'),
     },
     error: {
-      closeButton: m('Close'),
-      description: m(
-        'There was an error updating the join form, please reload the page and try again'
-      ),
+      archivedChannelError: {
+        buttonLabel: m('Make subscribing optional'),
+        descriptionPart1: m(
+          'You have archived the only email channel that was in this form, but the form requires the person filling it in to subscribe to at least one email channel to be able to submit.'
+        ),
+        descriptionPart2: m(
+          'To solve this, either add at least one email channel to subscribe to, or make it optional to subscribe.'
+        ),
+        title: m('This join form is invalid'),
+      },
+      updateError: {
+        description: m(
+          'There was an error updating the join form, please reload the page and try again'
+        ),
+      },
     },
     labels: {
       addField: m('Add field'),
